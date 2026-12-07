@@ -1,0 +1,854 @@
+/* ==========================================================================
+   数据层
+   三类来源，站内逐条标注：
+     dataStatus: "confirmed"   → 官方前瞻 / 官方公告 / 官方情报汇总
+     dataStatus: "beta"        → 测试期第三方资料整理，公测数值可能已调整
+     dataStatus: "unconfirmed" → 官方尚未披露，不做推测填充
+   配队思路为本站按官方已确认机制推导，非官方推荐
+   ========================================================================== */
+
+window.SP_DATA = {
+  meta: {
+    updated: "2026-12-07",
+    launchDate: "2026-12-14T10:00:00+08:00",
+    predownload: "2026-12-11",
+    versionEnd: "2027-01-24"
+  },
+
+  /* ---------------- 角色 ---------------- */
+  characters: [
+    {
+      id: "detective",
+      name: { zh: "侦探", en: "Detective" },
+      title: { zh: "乌鸦的利爪 · 代号「鸦喙」", en: "The Raven's Talon" },
+      rarity: 5,
+      role: { zh: "英雄", en: "Hero" },
+      element: "重力",
+      elementEn: "Gravitas",
+      source: { zh: "主角 · 初始可用", en: "Protagonist · Starter" },
+      weapon: { zh: "变形武装 / 枪械（液银驱动）", en: "Morphing arms / firearms (Silverium-driven)" },
+      desc: {
+        zh: "玩家扮演的侦探本人，也是队伍的战术核心。战斗里有两项专属能力：「观察」能让时间停住，用来读清敌人的动作；「洞悉」则用来在证人或嫌疑人身上看出破绽。实战中主要负责给敌人挂弱点标记、帮队友攒切换能量，同时用枪械补中距离伤害。案件推进同样靠这套能力。",
+        en: "The Detective you play, and the tactical centre of the squad. Two abilities are unique to this role: Observe freezes time so you can read what an enemy is doing, while Insight picks out details on a witness or suspect. In a fight the Detective marks weak points, feeds switch energy to the rest of the team and covers mid-range with firearms. The same toolkit drives the investigation side."
+      },
+      kit: {
+        zh: ["弱点标记：标出敌人破绽，同时为全队累积切换能量", "能量转化：官方提到转化率上限约 50%，可以嵌进连招里", "探案四件套：观察（时停）、洞悉、线索板、思维空间"],
+        en: ["Weak-point mark: exposes openings while building switch energy for the team", "Energy conversion: officially capped at roughly 50%, and it can be woven into combos", "Investigative kit: Observe (time stop), Insight, clue board and Mind Space"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "cinderella",
+      name: { zh: "灰姑娘", en: "Cinderella" },
+      title: { zh: "蝼蚁的复仇", en: "The Ant's Revenge" },
+      rarity: 5,
+      role: { zh: "凶手", en: "Killer" },
+      element: "燃烧",
+      elementEn: "Combustion",
+      source: { zh: "1.0 上半 · 限时剧目限定", en: "1.0 Phase 1 · Limited Banner" },
+      weapon: { zh: "机械南瓜战车 / 机关枪 / 水晶鞋", en: "Mechanical pumpkin chariot / machine gun / glass slipper" },
+      desc: {
+        zh: "1.0 上半限定，正面硬刚型输出。玩法上是一条资源循环：普攻命中攒资源 → 技能把资源换成爆发。绝技开启后进入「淬火」状态，这段时间招式是强化版，结束时有一波收尾爆发——排轴的关键就是让这波收尾落在敌人虚弱窗口里。燃烧属性，可站激燃路线的燃烧位。",
+        en: "The 1.0 Phase 1 limited unit and a head-on brawler. Her play pattern is a resource loop: basics bank resource, skills convert it into burst. The ultimate opens a Tempered state where moves are upgraded, with a finishing burst on exit — the whole rotation question is landing that burst inside an enemy's Stagger window. Combustion puts her on the burn side of an Ignition line."
+      },
+      kit: {
+        zh: ["资源循环：普攻攒资源 → 技能把资源换成扫射", "绝技「淬火」：招式换成强化版，收尾战车冲场引爆", "排轴要点：让战车的爆发对齐敌人虚弱窗口", "专属处决：特定敌人有单独演出"],
+        en: ["Resource loop: basics bank resource, skills convert it into barrages", "Ultimate Tempered: upgraded moves, chariot detonation on exit", "Rotation tip: line the chariot burst up with an enemy's Stagger window", "Unique finisher: certain enemies get their own execution scene"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "redrose",
+      name: { zh: "红蔷薇", en: "Red Rose" },
+      title: { zh: "舞者", en: "Dancer" },
+      rarity: 5,
+      role: { zh: "救星", en: "Savior" },
+      element: "燃烧",
+      elementEn: "Combustion",
+      source: { zh: "1.0 下半 · 限时剧目限定", en: "1.0 Phase 2 · Limited Banner" },
+      weapon: { zh: "藏在鞋中的双枪 / 玫瑰花瓣", en: "Twin pistols hidden in her shoes / rose petals" },
+      desc: {
+        zh: "高机动连击型输出，1.0 下半限定。她的特点是位移和输出不冲突——移动过程中连段不断，这在需要频繁躲预警的战斗里比站桩输出更稳。燃烧属性让她能站在激燃路线的燃烧位上。剧情方面，她与杀手家族「绯落拉」的关系是「私人委托」里的一条线，抽到角色后才能看到。",
+        en: "A high-mobility combo dealer and the 1.0 Phase 2 limited unit. Her defining trait is that movement and damage do not conflict — strings continue while she repositions, which holds up better than stationary damage in fights full of telegraphs. Combustion puts her on the burn side of an Ignition line. Story-wise, her tie to the Fellora assassin family runs through her Private Commission, which you only see after pulling her."
+      },
+      kit: {
+        zh: ["舞步机动：高速位移的同时不中断输出", "枪械 + 花瓣连击：多段连段", "情报网络：私人委托剧情里揭开绯落拉这条线"],
+        en: ["Dance mobility: reposition at speed without dropping damage", "Gun and petal strings: multi-hit combos", "Spy network: her Private Commission arc opens the Fellora thread"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "cynthia",
+      name: { zh: "馨西亚二世", en: "Cynthia II" },
+      title: { zh: "千金", en: "Heiress" },
+      rarity: 5,
+      role: { zh: "证人", en: "Witness" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "十四日推演 · 14 天签到免费获取", en: "14-Day Deduction · free via login event" },
+      weapon: { zh: "回旋镖", en: "Boomerang" },
+      desc: {
+        zh: "公测最划算的一项福利——累计登录 14 天就能免费拿到手，她的专属五星动机卡「午间梦之谜」也一起送。战斗定位偏辅助：回旋镖打出去会给一片区域挂增伤，切到别的角色后这个效果还在；被动带护盾，能减少队伍减员。",
+        en: "The most generous launch giveaway: 14 days of logins and she is yours, bundled with her signature 5-star Motive 'The Midday Dream Mystery'. She leans support — her boomerang tags an area with damage amplification that outlives her time on field, and a passive shield cuts the odds of losing a squad member."
+      },
+      kit: {
+        zh: ["回旋镖范围增伤：切人后效果继续生效", "被动护盾：降低减员风险", "专属动机卡「午间梦之谜」随签到一起送"],
+        en: ["Boomerang area amplification: still active after she swaps out", "Passive shield: lowers the risk of losing a unit", "Signature Motive 'The Midday Dream Mystery' included with the login event"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "rex",
+      name: { zh: "雷可司", en: "Rex" },
+      title: { zh: "英雄", en: "Hero" },
+      rarity: 5,
+      role: { zh: "英雄", en: "Hero" },
+      element: "电激",
+      elementEn: "Electro",
+      source: { zh: "首演剧目（新手池）", en: "Debut Performance (beginner banner)" },
+      weapon: { zh: "双短棍 / 长棍", en: "Twin batons / long staff" },
+      desc: {
+        zh: "电激属性的主力输出。双短棍普攻频率高，适合快速攒能量；等敌人露出破绽再换成长棍打蓄力横扫，附带的雷伤能稳定给目标挂上感电。",
+        en: "The main Electro damage dealer. Twin batons hit fast and build energy quickly; when an opening appears she switches to the long staff for a charged sweep whose lightning reliably applies Electrified."
+      },
+      kit: {
+        zh: ["双短棍高频普攻：攒能量快", "长棍蓄力横扫：破绽窗口里打爆发", "感电挂载：给电激反应铺路"],
+        en: ["Fast twin-baton basics: quick energy gain", "Charged staff sweep: burst inside an opening", "Electrified application: sets up Electro reactions"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "gratia",
+      name: { zh: "库拉蒂", en: "Gratia" },
+      title: { zh: "护卫", en: "Guardian" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "首演剧目（新手池）", en: "Debut Performance (beginner banner)" },
+      weapon: { zh: "盾牌", en: "Shield" },
+      desc: {
+        zh: "站前排扛伤害的位置。盾牌冲锋能打断敌人正在放的招式，给输出位让出一段安全时间，同时顶住精英怪的强攻。",
+        en: "A front-line damage sponge. Her shield charge interrupts whatever an enemy is winding up, buying the damage dealers a safe window while she absorbs elite pressure."
+      },
+      kit: {
+        zh: ["盾牌冲锋：打断敌方招式", "承伤定位：顶住精英怪强攻"],
+        en: ["Shield charge: interrupts enemy attacks", "Tank role: absorbs elite pressure"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "tinsley",
+      name: { zh: "汀思黎", en: "Tinsley" },
+      title: { zh: "优等生", en: "Star Student" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "纯化",
+      elementEn: "Purify",
+      source: { zh: "基础剧目（常驻）/ 首演剧目", en: "Basic Performance / Debut Performance" },
+      weapon: { zh: "可变形长兵器（近战 ⇄ 枪炮）", en: "Morphing polearm (melee ⇄ cannon)" },
+      desc: {
+        zh: "双形态角色，同一套装备覆盖两种交战距离。贴身时用近战形态，敌人拉开距离就切枪炮形态继续输出——这个特点让她在需要频繁拉扯的战斗里比单一形态的角色更省一个位置。纯化属性目前同样没有已公开的反应搭档。",
+        en: "A two-form unit whose single weapon covers both engagement ranges. Up close she fights in melee form; when the enemy backs off she switches to cannon form and keeps the damage going — which saves a squad slot in fights that demand constant repositioning. Her Purify tag likewise has no publicly confirmed reaction partner."
+      },
+      kit: {
+        zh: ["形态切换：近战 ⇄ 枪炮", "纯化属性：反应釜标签为纯化"],
+        en: ["Form swap: melee ⇄ cannon", "Purify attribute: her Reactor tag is Purify"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "morgane",
+      name: { zh: "摩戈", en: "Morgane" },
+      title: { zh: "守墓人", en: "Gravekeeper" },
+      rarity: 5,
+      role: { zh: "亡者", en: "Deceased" },
+      element: "腐化",
+      elementEn: "Corrupt",
+      source: { zh: "基础剧目（常驻）/ 首演剧目", en: "Basic Performance / Debut Performance" },
+      weapon: { zh: "轮椅（藤蔓 · 枯木 · 液银）", en: "Wheelchair (vines, deadwood, Silverium)" },
+      desc: {
+        zh: "范围型角色，输出靠操纵植物铺场。绝技是她的核心：轮椅会变形把她抬离地面，进入一段时间的持续轰炸——这是全队最长的站桩输出窗口之一，需要队友在这段期间把敌人留在她的落点范围里。腐化属性意味着她目前没有已公开的反应搭档，配队时按位置而非属性考虑。",
+        en: "An area-oriented unit whose damage comes from laying plant fields. Her ultimate is the centrepiece: the chair transforms and lifts her off the ground for a sustained bombardment — one of the longest stationary damage windows in the game, and it needs teammates to keep enemies inside her landing zone for the duration. Her Corrupt tag has no publicly confirmed reaction partner yet, so build around the role rather than the attribute."
+      },
+      kit: {
+        zh: ["铺场输出：植物范围覆盖", "绝技：升空后持续轰炸，窗口长但需要队友留人", "腐化属性：暂无已公开的反应组合"],
+        en: ["Field damage: plant-based area coverage", "Ultimate: airborne sustained bombardment — long window, needs allies to hold targets", "Corrupt: no publicly confirmed reaction pairing yet"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "susan",
+      name: { zh: "梭闪", en: "Susan" },
+      title: { zh: "信使", en: "Messenger" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "重力",
+      elementEn: "Gravitas",
+      source: { zh: "固定剧目（常驻）", en: "Fixed Performance (standard)" },
+      weapon: { zh: "可变形机械弓（弓 ⇄ 双刃）", en: "Morphing mech bow (bow ⇄ twin blades)" },
+      desc: {
+        zh: "和汀思黎同属双形态角色，但她的两种形态更偏进攻：弓形态处理中远距离，双刃形态贴身打连段。区别在于汀思黎的切换更像换距离，梭闪的切换更像换打法。重力属性是主角和多名护卫携带的标签，属性本身不构成她的独有优势。",
+        en: "Another two-form unit, but both of her forms lean offensive: the bow handles mid-to-long range, the twin blades chain combos up close. Where Tinsley's swap mainly changes distance, Susan's swap changes her whole approach. Gravitas is shared with the Detective and several Guardians, so the tag gives her no exclusive edge."
+      },
+      kit: {
+        zh: ["弓形态：远程输出", "双刃形态：近战", "重力属性"],
+        en: ["Bow form: ranged damage", "Twin-blade form: melee", "Gravitas attribute"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "feys",
+      name: { zh: "菲斯", en: "Feys" },
+      title: { zh: "招待", en: "Host" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "重力",
+      elementEn: "Gravitas",
+      source: { zh: "固定剧目（常驻）", en: "Fixed Performance (standard)" },
+      weapon: { zh: "手提箱（冲锋枪 / 水枪 / 短刃）", en: "Suitcase (SMGs / water gun / short blades)" },
+      desc: {
+        zh: "队里的续航位，同时提供护盾和治疗两种保障——这两项在官方给出的「稳妥结构」里只占一格，所以她的价值在于省位置。开荒期如果抽到，可以直接把队伍编成官方说的 1 坦控 + 2 输出 + 1 治疗，不必再找单独的护盾角色。",
+        en: "The sustain slot: she supplies both shields and healing. Since those two things share a single cell in the official 'steady' team shape, her value is slot economy. Pull her early and you can run the official 1 tank-control + 2 damage + 1 healer structure without hunting for a separate shield unit."
+      },
+      kit: {
+        zh: ["护盾：降低减员风险", "治疗：续航支撑", "重力属性"],
+        en: ["Shields: lowers the risk of losing a unit", "Healing: sustain support", "Gravitas attribute"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "cordelia",
+      name: { zh: "考狄莱", en: "Cordelia" },
+      title: { zh: "坏学生", en: "Delinquent" },
+      rarity: 4,
+      role: { zh: "亡者", en: "Deceased" },
+      element: "燃烧",
+      elementEn: "Combustion",
+      source: { zh: "预约里程碑奖励 · 免费四星", en: "Pre-registration milestone · free 4-star" },
+      weapon: { zh: "改造巨型电锯（园艺工具）", en: "Modified giant chainsaw (gardening tool)" },
+      desc: {
+        zh: "预约里程碑送的四星，零成本入手。她是突进型角色，靠高机动直接冲进敌阵——这在开荒期有两个实际用途：清小怪时进场快，以及补燃烧属性位（如果你打算走电激 + 燃烧的激燃路线）。四星数值上限低于五星，定位是过渡而非主力。",
+        en: "The free 4-star from the pre-registration milestone, so she costs nothing. She is a diver who engages with high mobility, which has two practical uses early on: fast entry when clearing trash, and filling a Combustion slot if you plan to run the Electro + Combustion Ignition line. A 4-star ceiling sits below 5-stars, so treat her as a bridge rather than a carry."
+      },
+      kit: {
+        zh: ["骑锯冲阵：高机动突进", "燃烧属性：可与雷系触发激燃反应"],
+        en: ["Chainsaw charge: high-mobility engage", "Combustion: pairs with Electro for Ignition"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "bunsen",
+      name: { zh: "蓝舌", en: "Bunsen" },
+      title: { zh: "卫生员", en: "Sanitiser" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "重力",
+      elementEn: "Gravitas",
+      source: { zh: "后续版本「旧愿与新雪」限定", en: "Later version 'Of Bygone Dreams and First Snow' · Limited" },
+      weapon: { zh: "吸尘器「维多利亚女王」", en: "Vacuum cleaner 'Queen Vactoria'" },
+      desc: {
+        zh: "在联合矿物公司（UMI）做卫生员，武器是一台叫「维多利亚女王」的吸尘器——大概是全角色里最离谱的一把。绝技会召出液银形态的维多利亚女王，对敌人做五次俯冲攻击。专属动机卡叫「降神会之谜」，题材取自声称能跟死者对话的降神会。",
+        en: "A Sanitiser on UMI's payroll whose weapon is a vacuum cleaner named Queen Vactoria — comfortably the strangest in the roster. Her ultimate calls up a Silverium Queen Vactoria for five plunging strikes. Her signature Motive is 'The Seance Mystery', drawn from séances that claim to speak with the dead."
+      },
+      kit: {
+        zh: ["绝技：召出液银女王做五次俯冲", "专属动机卡「降神会之谜」", "重力属性 · 护卫定位"],
+        en: ["Ultimate: five plunging attacks from a Silverium Queen", "Signature Motive 'The Seance Mystery'", "Gravitas · Guardian role"]
+      },
+      dataStatus: "confirmed"
+    },
+    {
+      id: "bansheng",
+      name: { zh: "绊生", en: "Bansheng" },
+      title: { zh: "联合矿物公司 · 清道夫", en: "UMI · Sweeper" },
+      rarity: 5,
+      role: { zh: "未定", en: "TBA" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "后续版本「旧愿与新雪」新角色", en: "New character in 'Of Bygone Dreams and First Snow'" },
+      weapon: { zh: "未公开", en: "Unannounced" },
+      desc: {
+        zh: "至银日庆典版本「旧愿与新雪」里实装的新角色，身份是联合矿物公司的清道夫。具体战斗机制官方还没公布。",
+        en: "A new character arriving with the Silver Day version 'Of Bygone Dreams and First Snow', introduced as a UMI Sweeper. No combat details have been published."
+      },
+      kit: { zh: ["机制未公开"], en: ["Mechanics unannounced"] },
+      dataStatus: "unconfirmed"
+    },
+    {
+      id: "er",
+      name: { zh: "尔阁", en: "Er" },
+      title: { zh: "控场 / 减抗", en: "Control / Shred" },
+      rarity: 5,
+      role: { zh: "支援", en: "Support" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "测试期可玩角色", en: "Playable in beta tests" },
+      weapon: { zh: "干扰装置", en: "Disruption devices" },
+      desc: {
+        zh: "测试期出现过的控场型角色。核心手段是投掷干扰装置：落点范围造成眩晕，同时削减敌人的抗性。满足特定线索条件时自身移速会提高；搭配神经毒素、鸡尾酒这类装备能把减益覆盖面铺得更开。整体和线索系统有联动。",
+        en: "A control-oriented unit seen during the beta. The core tool is a thrown disruption device that stuns an area and strips enemy resistance. Meeting certain clue conditions raises his move speed, and neurotoxin or cocktail gear widens how far the debuffs reach. It all ties back into the clue system."
+      },
+      kit: {
+        zh: ["范围眩晕：能打断敌方召唤", "抗性削减：测试期数据里叠满约 45%，公测可能已调整", "线索联动：满足条件时移速提升"],
+        en: ["Area stun: interrupts enemy summons", "Resistance shred: beta data put a full stack near 45%; launch values may differ", "Clue synergy: move speed bonus when conditions are met"]
+      },
+      dataStatus: "beta"
+    },
+    {
+      id: "afu",
+      name: { zh: "阿芙", en: "Afu" },
+      title: { zh: "前排坦克", en: "Front-line Tank" },
+      rarity: 5,
+      role: { zh: "护卫", en: "Guardian" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "测试期可玩角色", en: "Playable in beta tests" },
+      weapon: { zh: "剑（可配重剑）", en: "Sword (greatsword viable)" },
+      desc: {
+        zh: "测试期的前排坦克。蓄力战技能强行把仇恨拉到自己身上，同时给队友挂一层短时间的减伤护盾；被动还带抗性加成，扛大范围伤害比较稳。能量节奏是她的关键——测试期数据里核心效果最长约 12 秒，40 级之后能量获取效率才到峰值。",
+        en: "A front-line tank from the beta. Her charged skill forces aggro onto herself and hands the team a short damage-reduction shield; a passive adds resistance, which holds up against wide-area damage. Energy pacing is what makes or breaks her — beta data had the core effect lasting about 12 seconds, with energy gain peaking after level 40."
+      },
+      kit: {
+        zh: ["蓄力战技：强行吸引仇恨", "减伤护盾：给队友短时保护", "被动抗性加成", "能量不能断档：测试期核心效果约 12 秒"],
+        en: ["Charged skill: forced aggro", "Damage-reduction shield for allies", "Passive resistance bonus", "Energy must not drop: beta core effect ran about 12s"]
+      },
+      dataStatus: "beta"
+    },
+    {
+      id: "lauren",
+      name: { zh: "劳伦", en: "Lauren" },
+      title: { zh: "电击拳套", en: "Shock Gauntlets" },
+      rarity: 5,
+      role: { zh: "输出", en: "Damage" },
+      element: "电激",
+      elementEn: "Electro",
+      source: { zh: "测试期可玩角色", en: "Playable in beta tests" },
+      weapon: { zh: "电击拳套", en: "Shock gauntlets" },
+      desc: {
+        zh: "测试期出现过的电激输出。电击拳套能持续给目标挂感电，普攻连段手感顺滑；自身身板比较扎实，队伍前排吃紧时能顶上去。",
+        en: "An Electro damage dealer from the beta. Shock gauntlets keep Electrified on the target and the basic string feels smooth; he is sturdy enough to step in when the front line is thin."
+      },
+      kit: {
+        zh: ["持续感电挂载", "普攻连段手感顺滑", "身板扎实，前排吃紧时可顶位"],
+        en: ["Sustained Electrified application", "Smooth basic string", "Sturdy enough to cover a thin front line"]
+      },
+      dataStatus: "beta"
+    },
+    {
+      id: "bianqin",
+      name: { zh: "边沁", en: "Bentham" },
+      title: { zh: "秘书 · 联合矿物公司", en: "Secretary · UMI" },
+      rarity: 5,
+      role: { zh: "未定", en: "TBA" },
+      element: "未定",
+      elementEn: "TBA",
+      source: { zh: "已收录角色档案", en: "Archived character profile" },
+      weapon: { zh: "未公开", en: "Unannounced" },
+      desc: {
+        zh: "联合矿物公司的秘书，剧情里的重要人物。战斗机制在已公开的前瞻中还没有详细说明。",
+        en: "A UMI secretary and a significant story figure. Public previews have not detailed how she fights."
+      },
+      kit: { zh: ["机制未公开"], en: ["Mechanics unannounced"] },
+      dataStatus: "unconfirmed"
+    }
+  ],
+
+  /* ---------------- 战斗：11 种作战风格 ---------------- */
+  combatStyles: [
+    { zh: "战技输出", en: "Skill Damage", group: "输出", groupEn: "Damage" },
+    { zh: "谐振输出", en: "Resonance Damage", group: "输出", groupEn: "Damage" },
+    { zh: "破势压制", en: "Break Suppress", group: "压制", groupEn: "Suppress" },
+    { zh: "战技压制", en: "Skill Suppress", group: "压制", groupEn: "Suppress" },
+    { zh: "谐振压制", en: "Resonance Suppress", group: "压制", groupEn: "Suppress" },
+    { zh: "战场支援", en: "Battlefield Support", group: "支援", groupEn: "Support" },
+    { zh: "战技支援", en: "Skill Support", group: "支援", groupEn: "Support" },
+    { zh: "谐振支援", en: "Resonance Support", group: "支援", groupEn: "Support" },
+    { zh: "生存治疗", en: "Survival Heal", group: "治疗", groupEn: "Heal" },
+    { zh: "战技治疗", en: "Skill Heal", group: "治疗", groupEn: "Heal" },
+    { zh: "谐振治疗", en: "Resonance Heal", group: "治疗", groupEn: "Heal" }
+  ],
+
+  /* ---------------- 战斗：7 种反应釜属性 ---------------- */
+  elements: [
+    { zh: "电激", en: "Electro", note: { zh: "给目标挂感电，与燃烧碰撞可触发激燃", en: "Applies Electrified; collides with Combustion for Ignition" } },
+    { zh: "燃烧", en: "Combustion", note: { zh: "铺出燃烧领域，与电激碰撞可触发激燃", en: "Lays burn fields; collides with Electro for Ignition" } },
+    { zh: "凝结", en: "Condense", note: { zh: "官方确认的七属性之一，反应方式待实机验证", en: "One of the seven confirmed attributes; reactions await hands-on testing" } },
+    { zh: "重力", en: "Gravitas", note: { zh: "主角与多名护卫角色携带", en: "Carried by the Detective and several Guardians" } },
+    { zh: "辐射", en: "Radiation", note: { zh: "官方确认的七属性之一，反应方式待实机验证", en: "One of the seven confirmed attributes; reactions await hands-on testing" } },
+    { zh: "纯化", en: "Purify", note: { zh: "汀思黎携带", en: "Carried by Tinsley" } },
+    { zh: "腐化", en: "Corrupt", note: { zh: "摩戈携带", en: "Carried by Morgane" } }
+  ],
+
+  /* ---------------- 抽卡 ---------------- */
+  gacha: {
+    term: { zh: "破幕", en: "Break the Curtain" },
+    pools: [
+      {
+        name: { zh: "首演剧目", en: "Debut Performance" },
+        type: { zh: "角色 · 新手池", en: "Character · Beginner" },
+        pity: 50,
+        pityText: { zh: "至多 50 次破幕必得 5 星角色", en: "5-star guaranteed within 50 pulls" },
+        roster: { zh: "雷可司 / 库拉蒂 / 汀思黎 / 馨西亚二世 / 摩戈", en: "Rex / Gratia / Tinsley / Cynthia II / Morgane" },
+        note: { zh: "新手首演必得五星，这次保底最便宜，优先用掉", en: "A guaranteed 5-star for new players and the cheapest pity in the game — spend it first" }
+      },
+      {
+        name: { zh: "基础剧目", en: "Basic Performance" },
+        type: { zh: "角色 · 常驻", en: "Character · Standard" },
+        pity: 80,
+        pityText: { zh: "80 次破幕内必得 5 星角色", en: "5-star guaranteed within 80 pulls" },
+        roster: { zh: "常驻五星角色", en: "Standard 5-star roster" },
+        note: { zh: "常驻池，不会出现限定角色", en: "Standard pool; limited characters do not appear here" }
+      },
+      {
+        name: { zh: "限时剧目", en: "Limited Performance" },
+        type: { zh: "角色 · 限定", en: "Character · Limited" },
+        pity: 100,
+        pityText: { zh: "100 次破幕内必得当期限定 5 星", en: "Featured 5-star guaranteed within 100 pulls" },
+        roster: { zh: "1.0 上半「蝼蚁的复仇」灰姑娘 / 下半红蔷薇", en: "1.0 Phase 1 Cinderella / Phase 2 Red Rose" },
+        note: { zh: "「不歪池」：100 抽内必得当期限定，没有大小保底", en: "No off-banner risk: the featured unit is guaranteed within 100" }
+      },
+      {
+        name: { zh: "固定独白", en: "Fixed Monologue" },
+        type: { zh: "动机卡 · 常驻", en: "Motive · Standard" },
+        pity: 80,
+        pityText: { zh: "80 次破幕内必得 5 星动机卡", en: "5-star Motive guaranteed within 80 pulls" },
+        roster: { zh: "常驻五星动机卡", en: "Standard 5-star Motives" },
+        note: { zh: "动机卡的作用接近专属武器，是战斗构筑里的一环", en: "Motives function much like signature weapons — one part of a build" }
+      },
+      {
+        name: { zh: "限时独白", en: "Limited Monologue" },
+        type: { zh: "动机卡 · 限定", en: "Motive · Limited" },
+        pity: 80,
+        pityText: { zh: "80 次破幕内必得当期限定 5 星动机卡", en: "Featured 5-star Motive guaranteed within 80 pulls" },
+        roster: { zh: "1.0：灰姑娘「她心，炉芯」/ 红蔷薇「蔷薇战争」", en: "1.0: Cinderella / Red Rose signature Motives" },
+        note: { zh: "同样没有歪卡风险，抽取成本能提前算出来", en: "Also no off-banner risk, so the cost can be planned in advance" }
+      }
+    ],
+    currency: [
+      { zh: "反应釜晶体", en: "Reactor Crystal", note: { zh: "每 160 枚可兑换 1 枚破幕道具", en: "160 crystals exchange for 1 pull item" } },
+      { zh: "审视弹", en: "Examine Shot", note: { zh: "破幕道具之一", en: "One of the pull items" } },
+      { zh: "解谜弹", en: "Puzzle Shot", note: { zh: "破幕道具之一", en: "One of the pull items" } },
+      { zh: "演绎弹", en: "Deduction Shot", note: { zh: "破幕道具之一", en: "One of the pull items" } },
+      { zh: "盎司", en: "Ounces", note: { zh: "游戏内基础货币", en: "Base in-game currency" } },
+      { zh: "古董币", en: "Antique Coin", note: { zh: "房产与情报中心产出，可在商店兑换五星动机卡与晶体", en: "Produced by property and the intel centre; redeemable for 5-star Motives and crystals" } }
+    ]
+  },
+
+  /* ---------------- 兑换码 ---------------- */
+  codes: [
+    {
+      code: "SILVERPALACE1214",
+      status: "active",
+      validFrom: "2026-12-14",
+      validUntil: "2026-12-21 23:59 (UTC+8)",
+      source: { zh: "公测前瞻特别节目（12 月 5 日）", en: "Launch Special Preview (5 Dec)" },
+      rewards: [
+        { zh: "反应釜晶体", en: "Reactor Crystal", qty: 1600 },
+        { zh: "盎司", en: "Ounces", qty: 30000 },
+        { zh: "《万物研究》入门篇", en: "The Science of All Things: Vol. I", qty: 40 },
+        { zh: "预谋的纸质书签", en: "Paper Bookmark of Conspiracy", qty: 40 },
+        { zh: "本能的秘藏箱", en: "Instinct Cache Crate", qty: 10 },
+        { zh: "标准聚合原液", en: "Standard Polymerised Concentrate", qty: 4 },
+        { zh: "不灭的淬火链剑", en: "Everburning Chainsword", qty: 1 },
+        { zh: "瓶中小人胚胎", en: "Embryo in a Bottle", qty: 1 },
+        { zh: "孪生银河", en: "Twin Argent Strands", qty: 1 }
+      ],
+      how: {
+        zh: "游戏内【设置】→【账户】→【兑换码】输入使用；同一角色仅限使用 1 次。奖励通过【邮件】发放，邮件有效期 30 天。也可在官网兑换。",
+        en: "In game: Settings → Account → Redeem Code. One use per character. Rewards arrive via Mail and stay valid for 30 days. The official website also accepts it."
+      }
+    }
+  ],
+
+  /* ---------------- 公测福利 ---------------- */
+  rewards: [
+    {
+      name: { zh: "十四日推演（14 天签到）", en: "14-Day Deduction (login event)" },
+      items: [
+        { zh: "5 星角色「馨西亚二世·千金」", en: "5-star Cynthia II" },
+        { zh: "5 星专属动机卡「午间梦之谜」", en: "5-star Motive 'The Midday Dream Mystery'" },
+        { zh: "液银马匹「信风」", en: "Silverium steed 'Trade Wind'" },
+        { zh: "审视弹 ×10", en: "Examine Shot ×10" },
+        { zh: "演绎弹 ×20", en: "Deduction Shot ×20" }
+      ],
+      note: { zh: "开服最该先领的一项：登录就送五星角色加她的专武", en: "The first thing to claim at launch: a 5-star plus her signature Motive just for logging in" }
+    },
+    {
+      name: { zh: "预约里程碑", en: "Pre-registration milestones" },
+      items: [
+        { zh: "反应釜晶体 1200 / 1400", en: "Reactor Crystals 1200 / 1400" },
+        { zh: "演绎弹 ×50 / ×20", en: "Deduction Shot ×50 / ×20" },
+        { zh: "4 星角色「考狄莱·坏学生」", en: "4-star Cordelia" },
+        { zh: "《万物研究》第三卷 ×10（2000 万档）", en: "The Science of All Things: Vol. III ×10 (20M tier)" }
+      ],
+      note: { zh: "全球预约已突破 3000 万；3000 万档奖励是一个新四星角色，目前只有剪影，身份未确认", en: "Pre-registrations passed 30 million; the 30M tier is a new 4-star shown only as a silhouette, identity unconfirmed" }
+    },
+    {
+      name: { zh: "「疑案开幕」预抽卡活动", en: "Case Opening pre-draw event" },
+      items: [
+        { zh: "10 抽内必得 4 星动机卡", en: "4-star Motive guaranteed within 10 pulls" },
+        { zh: "参与可抽 5080 显卡与实物周边", en: "Chance to win an RTX 5080 and physical merch" }
+      ],
+      note: { zh: "网页活动，公测前就能参与", en: "A web event, open before launch" }
+    },
+    {
+      name: { zh: "前瞻兑换码", en: "Preview redeem code" },
+      items: [
+        { zh: "SILVERPALACE1214 → 1600 反应釜晶体（约 10 抽）+ 养成材料", en: "SILVERPALACE1214 → 1,600 crystals (~10 pulls) + materials" }
+      ],
+      note: { zh: "12 月 14 日开服后才生效，12 月 21 日 23:59 截止", en: "Works from launch on 14 Dec, expires 21 Dec 23:59 UTC+8" }
+    }
+  ],
+
+  /* ---------------- 玩法体系 ---------------- */
+  systems: [
+    {
+      layer: "L1",
+      name: { zh: "重案追踪", en: "Major Case Pursuit" },
+      kind: { zh: "主线 · 剧场版", en: "Main story · theatrical" },
+      desc: {
+        zh: "主线本体，1.0 第一章是《焚尽灰姑娘》，接在二测「无名焦尸案」「白银失窃案」之后。这一层决定你的主线进度和核心叙事推进，也是新玩家最先接触的内容。",
+        en: "The main storyline, carrying the core narrative. Officially described as a generously sized detective drama with action set pieces threaded through it. Chapter 1 is 'Burn the Cinderella', picking up after the beta's Unnamed Charred Body and Silver Theft cases."
+      }
+    },
+    {
+      layer: "L2",
+      name: { zh: "奇案调查 / 奇案推演", en: "Curious Deduction" },
+      kind: { zh: "多结局 · 可重推", en: "Multi-ending · replayable" },
+      desc: {
+        zh: "单桩案件的完整推理流程：勘查、推理、还原案发现场。结论下错会进假结局，但能回到之前的节点重选，所以不存在卡关。已公开的两个案例是《死体苏生之谜》和《玛利亚夫人的来信》。这是本站最推荐优先体验的一层——它决定你对侦探这套工具（观察、洞悉、线索板、思维空间）的熟练度。",
+        en: "The most detective-flavoured layer. You examine the scene, reason it through and reconstruct what happened, and your conclusions decide the ending — true or false. Two cases are public: 'The Mystery of the Revived Corpse' (Faso opens the coffin for an autopsy) and 'A Letter from Lady Maria' (a ghost appears in a mansion). A wrong call lands you in a false ending, but you can return to an earlier node and choose again."
+      }
+    },
+    {
+      layer: "L3",
+      name: { zh: "私人委托", en: "Private Commissions" },
+      kind: { zh: "角色专属剧情", en: "Character story arcs" },
+      desc: {
+        zh: "按角色分开的专属剧情，抽到对应角色才能看。内容是角色自己的过往，也是了解角色设定的主要途径——红蔷薇与杀手家族「绯落拉」的关系就藏在这里。",
+        en: "Per-character story arcs about their own history. This is where Red Rose's connection to the Fellora assassin family comes out."
+      }
+    },
+    {
+      layer: "L4",
+      name: { zh: "密会邀请", en: "Rendezvous Invitations" },
+      kind: { zh: "好感度 · 定制剧情", en: "Affection · bespoke scenes" },
+      desc: {
+        zh: "好感度达标后解锁的双人互动剧情，按角色单独定制。官方举例的是阿芙：侦探陪她练文法、看她在厨房练手、在事务所对面的凉亭听她讲烦恼。",
+        en: "Two-person scenes gated behind affection and tailored to each character. In Afu's rendezvous the Detective practises grammar with her, watches her work in the kitchen, then hears her worries in the pavilion across from the office."
+      }
+    },
+    {
+      layer: "L5",
+      name: { zh: "大世界随机案件", en: "Open-world random cases" },
+      kind: { zh: "街头突发 / 连环案 / 悬赏令", en: "Street / serial / bounty" },
+      desc: {
+        zh: "铺在大世界里的三层内容：街头随机突发、无提示的连环案、悬赏令。特点是随时可能触发——小案子现场几分钟就能结，但一条线索可能牵出连环案，需要自己追溯并在线索板上拼证据。跑图时顺带完成，不必专门去接。",
+        en: "Spread across the whole open world: random street incidents, serial cases with no prior hint, bounty warrants — you can be pulled into trouble just walking around. A small case can be closed on the spot in minutes, but one stray clue may open a serial case you have to trace yourself and assemble on the clue board."
+      }
+    },
+    {
+      layer: "委托",
+      name: { zh: "市民差事 / 轶闻任务", en: "Citizen Errands / Anecdote Quests" },
+      kind: { zh: "日常内容", en: "Routine content" },
+      desc: {
+        zh: "官方把委托事项分成市民差事和轶闻任务两类。日常资源主要从这里来，偶尔也能翻出剧情彩蛋和特殊素材。",
+        en: "Officially the commission list splits into citizen errands and anecdote quests. Routine resources come from here, and it occasionally turns up story surprises and special materials."
+      }
+    }
+  ],
+
+  /* ---------------- 生活系统 ---------------- */
+  life: [
+    {
+      name: { zh: "房产与管家", en: "Property & Butler" },
+      desc: {
+        zh: "买下房产后能指定一名角色当管家，管家提供好感度、材料、战斗加成几类增益；高阶房产的管家还能扫荡已通关的副本。好感度达标后可邀请角色入住，部分角色有专属家具互动。房产本身也是「古董币」的产出源之一，所以不只是装饰。",
+        en: "Buy a street shop (Jon's Pizza, for instance) or a luxury flat and decorate it however you like. Then appoint a character as butler for affection gains, material pickups and combat buffs; butlers at higher-tier properties can also sweep dungeons you have cleared. Once affection is high enough you can invite characters to move in, and some have signature furniture that draws them over for a special interaction when clicked."
+      }
+    },
+    {
+      name: { zh: "古董币经济", en: "Antique Coin economy" },
+      desc: {
+        zh: "房产和情报中心会产出「古董币」，这能直接在商店换五星动机卡和反应釜晶体——不抽卡也能拿到五星专武，靠的就是这条渠道。",
+        en: "Property and the intel centre produce Antique Coins, which the shop takes for 5-star Motives and Reactor Crystals — this is the route to a 5-star signature Motive without touching the gacha."
+      }
+    },
+    {
+      name: { zh: "咖啡工坊", en: "Coffee Workshop" },
+      desc: {
+        zh: "自己动手调一杯饮品：先选基础配料（牛奶、冰块、热水、糖浆），再选风味（经典香草、馥郁榛果、琥珀焦糖、雪顶之类）。",
+        en: "Mix a drink yourself: choose a base (milk, ice, hot water, syrup), then a flavour (classic vanilla, rich hazelnut, amber caramel, snow top and similar)."
+      },
+      src: { zh: "配料与风味名称来自测试期第三方资料整理，公测可能调整", en: "Ingredient and flavour names come from beta-period third-party notes and may change at launch" }
+    },
+    {
+      name: { zh: "红藤秘弈", en: "Red Vine Gambit" },
+      desc: {
+        zh: "游戏内置的卡牌小游戏，可以找喜欢的角色打上一局。",
+        en: "A card minigame built into the game — sit down for a round with a character you like."
+      }
+    },
+    {
+      name: { zh: "多参数相机", en: "Multi-parameter camera" },
+      desc: {
+        zh: "公测版新增了暂停抓拍、景深、时间与天气调整；合影时还能调角色的动作和表情。",
+        en: "The launch build adds pause capture, depth of field, and time and weather control, plus pose and expression tweaks for group shots."
+      }
+    },
+    {
+      name: { zh: "液银马匹与骑术", en: "Silverium steeds & riding" },
+      desc: {
+        zh: "跑图载具。二测反馈的操控问题在公测版做了两处调整：手感重调，并加入智能避障。骑术需要逐项学习，其中「腾空步」是原地起飞的关健技能。",
+        en: "The Silverium steed's handling was retuned after beta feedback and given smart obstacle avoidance. Riding skills have to be learned one by one — the key one, Soaring Step, has the steed rear up and take off from a standstill. 39 riding skills are learnable in the launch build."
+      },
+      src: { zh: "「39 项」为测试期第三方资料统计，公测可能调整", en: "The figure of 39 comes from beta-period third-party counts and may change at launch" }
+    }
+  ],
+
+  /* ---------------- 高难 / 挑战 ---------------- */
+  challenges: [
+    {
+      name: { zh: "希尔伯特旅馆", en: "The Hilbert Hotel" },
+      desc: {
+        zh: "远郊的高难副本，规则特殊：只允许 1 名主控加 3 名辅助上场。这意味着你平时养的主 C 在这里只能上一个，另外三个位置必须从辅助角色里挑——练度分配上值得提前留一手。",
+        en: "A high-difficulty dungeon out in the suburbs. Its rules are rewritten to one lead plus three supports, deliberately pushing you off your usual team habits and giving characters who normally sit in a support seat a turn in the driver's seat."
+      }
+    },
+    {
+      name: { zh: "集群噩梦", en: "Cluster Nightmare" },
+      desc: {
+        zh: "一项藏得比较深的高难内容，公测版本里和希尔伯特旅馆一起构成硬核挑战这部分。",
+        en: "A well-hidden high-difficulty mode that joins the Hilbert Hotel to form the hardcore slice of the launch build."
+      }
+    },
+    {
+      name: { zh: "代号：贪渎之屋", en: "Codename: House of Greed" },
+      desc: {
+        zh: "未来版本的多人玩法，不在公测版本内。场景是空间扭曲、房间随机拼接的废弃大宅，队伍进去搜宝并要面对怪物。核心机制是跑团式骰子检定，检定力量、敏捷、神智、智力四项属性。首次公开是在科隆游戏展的 PV《真相之债》。",
+        en: "A multiplayer mode scheduled for a future version. It takes place in a haunted abandoned house whose rooms splice together at random; teams go in to search for treasure while staying clear of dangerous creatures. Checks are rolled on dice against Strength, Agility, Sanity and Wisdom. It first appeared in the gamescom PV 'Debt of Truth'."
+      }
+    }
+  ],
+
+  /* ---------------- 战斗机制 ---------------- */
+  combat: {
+    loop: [
+      { zh: "进攻：派生攻击接出更长连段", en: "Attack: derived attacks extend the string" },
+      { zh: "累积谐振值：单属性谐振值积满触发谐振效果", en: "Build Resonance: filling one attribute's gauge triggers its Resonance effect" },
+      { zh: "攒液滴：能量充满的角色切换入场时触发奇袭技", en: "Store Droplets: a fully charged character fires an Ambush skill on swap-in" },
+      { zh: "读预警：敌人身上闪黄光或红光就是准备出手", en: "Read the tell: a yellow or red glint means an attack is coming" },
+      { zh: "化解或闪避，然后反击", en: "Parry or dodge, then counter" },
+      { zh: "把晕眩值打满，敌人进入虚弱", en: "Fill the Stagger gauge and the enemy is weakened" },
+      { zh: "趁虚弱集中输出，或者直接处决", en: "Burst while it is weak, or execute" }
+    ],
+    modes: [
+      {
+        name: { zh: "经典模式", en: "Classic Mode" },
+        desc: { zh: "给有动作游戏基础的玩家准备的，战斗体验保持完整", en: "For players with an action-game background; the combat experience stays intact" }
+      },
+      {
+        name: { zh: "简化模式", en: "Simplified Mode" },
+        desc: { zh: "给想轻松玩的玩家准备的，重心放在剧情、探索和收集上。移动端单手就能打出连招和化解，PC 端也能开，辅助项想关就关", en: "For a relaxed run, with the weight on story, exploration and collection. Combos and parries work one-handed on mobile, it is available on PC too, and each assist can be switched off" }
+      }
+    ],
+    notes: [
+      { zh: "技能特效做得比较克制，混战里敌人动作和状态变化更容易看清", en: "VFX stay restrained, so enemy motion and state changes remain readable in a crowd" },
+      { zh: "队伍最多四人满编。角色没有固定职业方向，看你给他装什么武器——重剑偏战士，弓弩和法器偏远程", en: "Squads cap at four. No role is locked to a character; it follows the weapon equipped — greatswords lean warrior, bows and catalysts lean ranged" },
+      { zh: "稳一点的编法是 1 个前排坦控 + 2 个核心输出 + 1 个治疗辅助；想激进就 3 输出 + 1 个功能位", en: "The steadier shape is one front-line tank-control, two damage dealers and a healer; the aggressive shape is three damage dealers plus one utility slot" }
+    ]
+  },
+
+  /* ---------------- 配队思路（本站推演，非官方推荐） ---------------- */
+  teams: [
+    {
+      name: { zh: "雷火激燃思路", en: "Electro–Combustion Ignition" },
+      tag: { zh: "本站推演 · 反应爆发", en: "Site-derived · Reaction burst" },
+      members: ["电激位", "燃烧位", "前排位", "功能位"],
+      membersEn: ["Electro slot", "Combustion slot", "Front line", "Utility"],
+      logic: {
+        zh: "官方已确认的机制里，电激给目标挂感电、燃烧铺出领域，两者碰撞会触发激燃反应抬升伤害。所以一个电激角色加一个燃烧角色是这套思路的骨架。剩下两格按官方给的两种编法补：稳一点就加前排坦控和治疗辅助；想抢伤害就再塞一个输出，第四格带控制或护盾。公测前没有实机数值，具体人选等开服后按手牌定。",
+        en: "Among the officially confirmed mechanics, Electro applies Electrified and Combustion lays fields, and the two colliding triggers Ignition for more damage. One Electro plus one Combustion unit is therefore the backbone. Fill the other two slots with either of the official shapes: front-line tank-control and a healer for stability, or a third damage dealer with control or shields in the last slot. No hands-on numbers exist before launch, so pick the actual units once you see what you pull."
+      }
+    },
+    {
+      name: { zh: "续航探案思路", en: "Sustain for long investigations" },
+      tag: { zh: "本站推演 · 长线跑图", en: "Site-derived · Long sessions" },
+      members: ["续航位", "输出位", "输出位", "前排位"],
+      membersEn: ["Sustain slot", "Damage slot", "Damage slot", "Front line"],
+      logic: {
+        zh: "跑图探案耗时长，容错比爆发更重要。官方机制里有两处可以借力：一是切换角色时能用攒下的液滴放奇袭技，所以带两个能交替上场的输出比单核更稳；二是护盾和治疗类角色负责兜底。这套思路不追求速通，核心是别减员。",
+        en: "Investigation sessions run long, so tolerance matters more than burst. Two confirmed mechanics help here: swapping in with stored Droplets fires an Ambush skill, so two damage dealers who alternate beat a single carry; and shield or healing units cover the gaps. This shape is not chasing speed clears — the point is not to lose anyone."
+      }
+    },
+    {
+      name: { zh: "三输出搏上限思路", en: "Triple-damage ceiling" },
+      tag: { zh: "本站推演 · 操作要求高", en: "Site-derived · Demanding" },
+      members: ["输出位", "输出位", "输出位", "功能位"],
+      membersEn: ["Damage slot", "Damage slot", "Damage slot", "Utility"],
+      logic: {
+        zh: "官方提到过「3 输出 + 1 功能位」这种激进结构。三个输出轮流上场，靠切换时的奇袭技打连携，第四格不带治疗，改成控制或护盾来兜防御。代价是容错低——三个输出得同时打出暴击并触发连携，功能位还得稳住全队防御，手法不到位很容易翻车。",
+        en: "The aggressive shape of three damage dealers plus one utility slot is one the official notes mention. Three carries rotate on field and chain link attacks through swap-in Ambush skills, while the fourth slot drops healing for control or shields to hold the defence. The price is tolerance: all three have to crit and link while the utility keeps the squad's defence steady, and sloppy play gets punished."
+      }
+    }
+  ],
+
+  /* ---------------- 探案工具 ---------------- */
+  detectiveTools: [
+    { name: { zh: "观察（时停）", en: "Observe (time stop)" }, desc: { zh: "让时间停住来环视现场，能揭穿伪装成人类的狼人", en: "Freeze time to survey a scene and unmask werewolves in disguise" } },
+    { name: { zh: "洞悉", en: "Insight" }, desc: { zh: "证人或嫌疑人出现时，进一步看穿细节", en: "Pick out further detail when a witness or suspect appears" } },
+    { name: { zh: "线索板", en: "Clue board" }, desc: { zh: "把零散证据排开，拼成完整的案情", en: "Lay out scattered evidence until it forms a coherent case" } },
+    { name: { zh: "思维空间", en: "Mind Space" }, desc: { zh: "把案情可视化：提出一个假说，看这一版案件如何发生；推错了可以回溯重推", en: "Visualise the case: propose a hypothesis and watch that version play out; a wrong call can be rewound" } },
+    { name: { zh: "侦探的「妙妙工具」", en: "Detective's gadgets" }, desc: { zh: "各种协助探案的小道具", en: "An assortment of small investigative aids" } }
+  ],
+
+  /* ---------------- 版本路线 ---------------- */
+  roadmap: [
+    {
+      date: "2026-12-11",
+      title: { zh: "预下载开启", en: "Pre-download opens" },
+      desc: { zh: "官方前瞻里确认 12 月 11 日开预下载，具体几点等官方公告", en: "The launch preview confirmed 11 December for pre-download; the exact hour is still to be announced" },
+      now: false
+    },
+    {
+      date: "2026-12-14",
+      title: { zh: "全球公测 · 版本「焚尽灰姑娘」", en: "Global launch · Version 'Burn the Cinderella'" },
+      desc: { zh: "PC、PS5、iOS、Android 同步开服（UTC+8）。开放城区「爵区」，主线第一章《焚尽灰姑娘》同时解锁，兑换码 SILVERPALACE1214 从这天起才能用", en: "Simultaneous launch on PC, PS5, iOS and Android (UTC+8). The Peerage district opens with story chapter one, and code SILVERPALACE1214 becomes usable from this date" },
+      now: true
+    },
+    {
+      date: "2026-12-14 → 12-21",
+      title: { zh: "兑换码有效期", en: "Redeem code window" },
+      desc: { zh: "SILVERPALACE1214 到 12 月 21 日 23:59（UTC+8）为止，过期作废", en: "SILVERPALACE1214 runs until 21 December 23:59 UTC+8 and is void afterwards" },
+      now: false
+    },
+    {
+      date: "2026-12-14 → 12-20",
+      title: { zh: "公测主题快闪「乌鸦的归来」", en: "Launch pop-up 'The Raven's Return'" },
+      desc: { zh: "在上海、广州、成都三地办的线下快闪", en: "Offline pop-ups in Shanghai, Guangzhou and Chengdu" },
+      now: false
+    },
+    {
+      date: "2027-01-24",
+      title: { zh: "1.0 版本结束", en: "Version 1.0 ends" },
+      desc: { zh: "常规版本周期 42 天，「焚尽灰姑娘」在这一天收尾", en: "The regular 42-day version cycle wraps up here" },
+      now: false
+    },
+    {
+      date: "2027-01-25 → 02-18",
+      title: { zh: "至银日庆典版本「旧愿与新雪」", en: "Silver Day version 'Of Bygone Dreams and First Snow'" },
+      desc: { zh: "白银城一年里最盛大的庆典。内容有新角色「绊生」（联合矿物公司清道夫）、限定角色蓝舌、奇案《通灵降神之谜》、节日活动「心花怒放之夜」，还有和《开心消消乐》的跨界联动", en: "The city's biggest celebration of the year. It adds Bansheng (a UMI Sweeper), limited Bunsen, the Curious Deduction 'The Séance Mystery', the 'Night of Blooming Hearts' event and the Anipop crossover" },
+      now: false
+    },
+    {
+      date: "未来版本",
+      title: { zh: "代号：贪渎之屋", en: "Codename: House of Greed" },
+      desc: { zh: "多人玩法，骰子检定 + 搜宝 + 社交。官方没给日期，公测版本里没有", en: "Multiplayer with dice checks, treasure hunting and social play. No date has been given and it is not in the launch build" },
+      now: false
+    },
+    {
+      date: "规划中",
+      title: { zh: "新城区：砾区 / 垂缘田野", en: "New districts: Gravel / Hanging Verge Fields" },
+      desc: { zh: "砾区的工业污染更重；垂缘田野以前很安静，现在正慢慢荒下去", en: "The Gravel district is more heavily polluted by industry; the Hanging Verge Fields were once quiet and are slowly falling into ruin" },
+      now: false
+    }
+  ],
+
+  /* ---------------- 联动 ---------------- */
+  collabs: [
+    { zh: "《开心消消乐》跨界联动", en: "Anipop crossover", status: { zh: "随「旧愿与新雪」版本上线", en: "Arrives with Of Bygone Dreams and First Snow" } },
+    { zh: "阿瑟·柯南·道尔基金会（The Conan Doyle Estate）", en: "The Conan Doyle Estate", status: { zh: "全球文化企划，柯南·道尔继曾孙 Richard Pooley 出镜", en: "Global cultural project, with Richard Pooley appearing" } },
+    { zh: "公测主题曲《破晓》（陈致逸作曲）", en: "Launch theme 'Daybreak' (composed by Chen Zhiyi)", status: { zh: "即将上线", en: "Coming soon" } },
+    { zh: "QQ 音乐 / 上海公共交通卡 / 罗森 / 雷蛇", en: "QQ Music / Shanghai transit card / Lawson / Razer", status: { zh: "官方均标注 COMING SOON", en: "All marked COMING SOON" } },
+    { zh: "Good Smile / FuRyu / Just.Foto / 万达广场", en: "Good Smile / FuRyu / Just.Foto / Wanda Plaza", status: { zh: "手办、联名相框、快闪场地", en: "Figures, co-branded photo frames, pop-up venues" } },
+    { zh: "官方周边旗舰店「白银之城二次曲百货」", en: "Official merch flagship store", status: { zh: "筹备中", en: "In preparation" } }
+  ],
+
+  /* ---------------- FAQ ---------------- */
+  faq: [
+    {
+      q: { zh: "《白银之城》什么时候公测？有哪些平台？", en: "When does Silver Palace launch and on which platforms?" },
+      a: {
+        zh: "2026 年 12 月 14 日全球同步公测（UTC+8），登陆 PC、PlayStation 5、iOS 与 Android。预下载 12 月 11 日开启。",
+        en: "Global launch on 14 December 2026 (UTC+8) across PC, PlayStation 5, iOS and Android. Pre-download opens 11 December."
+      }
+    },
+    {
+      q: { zh: "现在还能预约吗？预约奖励有什么？", en: "Can I still pre-register, and what are the rewards?" },
+      a: {
+        zh: "可以，通过官网或各应用商店预约。预约里程碑奖励包括 4 星角色「考狄莱·坏学生」、演绎弹、反应釜晶体（1200 / 1400 档）等。全球预约量已突破 3000 万。",
+        en: "Yes, via the official site or your store. Milestone rewards include 4-star Cordelia, Deduction Shots and Reactor Crystals (1200 / 1400 tiers). Pre-registrations have passed 30 million."
+      }
+    },
+    {
+      q: { zh: "兑换码 SILVERPALACE1214 什么时候能用？", en: "When can I use the code SILVERPALACE1214?" },
+      a: {
+        zh: "公测开启后（12 月 14 日）才生效，有效期至 12 月 21 日 23:59（UTC+8）。在游戏内【设置】→【账户】→【兑换码】输入，同一角色限用 1 次，奖励通过邮件发放，邮件有效期 30 天。",
+        en: "Only from launch on 14 December, expiring 21 December 23:59 UTC+8. Redeem in game under Settings → Account → Redeem Code, once per character. Rewards arrive by mail and stay valid for 30 days."
+      }
+    },
+    {
+      q: { zh: "卡池保底是多少？会歪吗？", en: "What are the pity rules? Can I lose the 50/50?" },
+      a: {
+        zh: "官方采用「不歪池」设计：新手池「首演剧目」至多 50 抽必得五星；常驻「基础剧目」80 抽内必得五星；限定「限时剧目」100 抽内必得当期限定五星。动机卡方面，常驻「固定独白」与限定「限时独白」均为 80 抽内必得五星。",
+        en: "There is no 50/50: the Debut Performance banner guarantees a 5-star within 50 pulls; the standard Basic Performance within 80; the Limited Performance guarantees the featured 5-star within 100. Motive banners (Fixed and Limited Monologue) both guarantee a 5-star within 80."
+      }
+    },
+    {
+      q: { zh: "开服能拿多少抽？", en: "How many pulls can I get at launch?" },
+      a: {
+        zh: "官方口径是新手累计可获得 100 抽以上福利。社区统计开服签到 + 新手活动合计约 146 抽（此数字为社区汇总，非官方数据）。此外兑换码 1600 反应釜晶体约等于 10 抽。",
+        en: "Officially, newcomers get more than 100 pulls. Community tallies put login plus beginner events at roughly 146 pulls (a community estimate, not official). The code's 1,600 crystals add about 10 more."
+      }
+    },
+    {
+      q: { zh: "签到送的五星是谁？", en: "Which 5-star does the login event give?" },
+      a: {
+        zh: "完成 14 天签到「十四日推演」可免费获得五星角色「馨西亚二世·千金」，并同步赠送她的专属五星动机卡「午间梦之谜」，另有液银马匹「信风」、审视弹 ×10、演绎弹 ×20。",
+        en: "Completing the 14-day '14-Day Deduction' login event grants 5-star Cynthia II plus her signature 5-star Motive 'The Midday Dream Mystery', the Silverium steed Trade Wind, 10 Examine Shots and 20 Deduction Shots."
+      }
+    },
+    {
+      q: { zh: "手机操作太难怎么办？", en: "What if mobile controls feel too hard?" },
+      a: {
+        zh: "公测实装「简化模式」：移动端单手即可完成连招与化解，PC 端同样可开启，且辅助项可自由开关。喜欢完整动作体验可保留「经典模式」。",
+        en: "Launch adds Simplified Mode: one-handed combos and parries on mobile, also available on PC with freely toggled assists. Keep Classic Mode if you want the full action experience."
+      }
+    },
+    {
+      q: { zh: "不抽卡能拿到五星专武吗？", en: "Can I get a 5-star signature Motive without gacha?" },
+      a: {
+        zh: "可以。房产与情报中心产出的「古董币」可在商店直接兑换五星动机卡与晶体；签到也会直接赠送馨西亚二世的专属五星动机卡。",
+        en: "Yes. Antique Coins from property and the intel centre can be redeemed for 5-star Motives and crystals, and the login event hands out Cynthia II's signature Motive outright."
+      }
+    },
+    {
+      q: { zh: "公测开放哪些地图？", en: "Which maps open at launch?" },
+      a: {
+        zh: "公测首发开放城区「爵区」，主线第一章《焚尽灰姑娘》在此展开。后续版本规划开放工业污染更严重的「砾区」与逐渐荒凉的「垂缘田野」。",
+        en: "Launch opens the Peerage district, where story chapter one unfolds. Later versions plan to add the more polluted Gravel district and the fading Hanging Verge Fields."
+      }
+    },
+    {
+      q: { zh: "配置要求高吗？中端手机能玩吗？", en: "Are the specs demanding? Will a mid-range phone run it?" },
+      a: {
+        zh: "游戏基于虚幻引擎 5。官方引入 Nanite 解决建筑密度与细节的矛盾，并用 Megalites（多帧采样替代逐帧计算）降低多光源性能开销，夜景灯光更丰富且整体性能提升，官方表示中端机玩家也能放心进入游戏。完整配置要求需待公测客户端公布。",
+        en: "Built on Unreal Engine 5. Nanite balances building density with detail, while Megalites replaces per-frame lighting with multi-frame sampling to cut cost and enrich night scenes. Official messaging says mid-range devices can play comfortably. Full specs await the launch client."
+      }
+    },
+    {
+      q: { zh: "游戏是单机还是需要联网？", en: "Is it single-player or always online?" },
+      a: {
+        zh: "属于需要联网的抽卡制二游（角色与动机卡通过「破幕」获取）。未来版本将上线多人玩法「代号：贪渎之屋」。",
+        en: "It is an online gacha title — characters and Motives come through the Break the Curtain system. A multiplayer mode, House of Greed, arrives in a future version."
+      }
+    },
+    {
+      q: { zh: "这站的资料可信吗？", en: "How reliable is this site's data?" },
+      a: {
+        zh: "站内内容分三类，逐条标注。①官方渠道：2026 年 12 月 5 日公测前瞻特别节目、官方情报汇总与官方公告，站内绝大多数内容属于这一类。②测试期数据：尔阁、阿芙、劳伦三名角色的机制与数值，以及咖啡工坊配料、骑术数量等细节来自测试期第三方资料整理，站内标注「测试期数据」，公测很可能已调整。③本站推演：配队思路是按官方已确认机制推导的，不是官方推荐。官方尚未披露的一律标「未公开」，不做推测填充。公测后数值可能调整，请以游戏内实际显示为准。",
+        en: "Content here falls into three labelled groups. 1) Official sources: the 5 December 2026 launch preview, official info round-ups and announcements — the large majority of the site. 2) Beta-period data: the mechanics and numbers for Er, Afu and Lauren, plus details such as coffee ingredients and riding-skill counts, come from third-party beta notes and are marked 'Beta data'; launch values may well differ. 3) Site-derived: the team-building ideas are reasoned from confirmed mechanics, not official recommendations. Anything unpublished is marked 'Unannounced' rather than guessed. Values may change after launch — trust the in-game display."
+      }
+    }
+  ]
+};

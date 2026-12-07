@@ -1,0 +1,15 @@
+# 开发辅助脚本，不上线
+verify.js
+set-domain.sh
+DEPLOY.md
+
+# 依赖与构建产物
+node_modules/
+package.json
+package-lock.json
+dist/
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.log

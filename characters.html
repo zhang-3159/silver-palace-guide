@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白银之城角色图鉴｜灰姑娘/红蔷薇/馨西亚二世/摩戈/汀思黎 机制与获取方式</title>
+<meta name="description" content="《白银之城》全角色图鉴：灰姑娘、红蔷薇、馨西亚二世、侦探、雷可司、库拉蒂、汀思黎、摩戈、梭闪、菲斯、考狄莱、蓝舌等。含反应釜属性、定位标签、武装与获取方式。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="白银之城攻略站 Silver Palace Guide">
+<meta property="og:title" content="白银之城角色图鉴 · 机制与获取方式">
+<meta property="og:description" content="《白银之城》全角色图鉴：灰姑娘、红蔷薇、馨西亚二世、侦探、雷可司等。含反应釜属性、定位、武装与获取方式。">
+<meta property="og:url" content="https://gonglueju.com/characters.html">
+<meta property="og:image" content="https://gonglueju.com/assets/img/header-characters.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="白银之城角色图鉴 · 机制与获取方式">
+<meta name="twitter:description" content="《白银之城》全角色图鉴：灰姑娘、红蔷薇、馨西亚二世、侦探、雷可司等。含反应釜属性、定位、武装与获取方式。">
+<meta name="twitter:image" content="https://gonglueju.com/assets/img/header-characters.jpg">
+<meta name="keywords" content="白银之城角色,白银之城图鉴,灰姑娘,红蔷薇,馨西亚二世,摩戈,汀思黎,梭闪,菲斯,考狄莱,白银之城攻略">
+<link rel="canonical" href="https://gonglueju.com/characters.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1016'/%3E%3Cpath d='M16 5c4.6 5.6 8 9.8 8 14a8 8 0 0 1-16 0c0-4.2 3.4-8.4 8-14z' fill='%23c9a96a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="chars">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-text">
+        <span class="brand-cn">白银之城</span>
+        <span class="brand-en">Silver Palace Guide</span>
+      </span>
+    </a>
+    <nav class="nav" id="main-nav"></nav>
+    <div class="header-tools">
+      <div class="lang-switch">
+        <button data-lang="zh" aria-label="切换到中文" title="切换到中文">中</button>
+        <button data-lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero has-hero-img hero-img--chars">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 角色图鉴</div>
+    <h1>角色图鉴</h1>
+    <p class="lead">每名角色都从两个方向设计：他在白银城里的<strong>社会身份</strong>，以及作为动作游戏角色的<strong>战斗属性</strong>。官方为每名角色准备两张立绘，分别呈现日常身份与战斗姿态——本站不使用官方立绘，卡片以属性图标代替。</p>
+    <p class="art-note" data-i18n="common.artNote"></p>
+    <div class="hero-badges mt-14">
+      <span class="badge badge--gold">点击卡片查看机制详情</span>
+      <span class="badge">5★ / 4★ 标注</span>
+      <span class="badge">反应釜属性 + 定位标签</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-slot ad-slot--leader" data-ad="chars-top"></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <input type="search" class="search-input" id="char-search" placeholder="搜索角色名、称号、武器…">
+      <span class="small muted" id="char-count"></span>
+    </div>
+    <div class="filter-bar">
+      <span class="small muted" style="min-width:74px">反应釜属性</span>
+      <div class="chip-group" id="filter-el"></div>
+    </div>
+    <div class="filter-bar">
+      <span class="small muted" style="min-width:74px">定位</span>
+      <div class="chip-group" id="filter-role"></div>
+    </div>
+    <div class="filter-bar">
+      <span class="small muted" style="min-width:74px">稀有度</span>
+      <div class="chip-group" id="filter-rarity"></div>
+    </div>
+
+    <div class="grid grid-3" id="char-list"></div>
+
+    <p class="source-note">资料来源分三类并逐条标注：①官方渠道（2026 年 12 月 5 日《白银之城》官方公测前瞻特别节目、官方情报汇总及官方公告）——站内绝大多数内容；②测试期第三方资料整理——已标注「测试期数据」，公测很可能已调整；③「未公开」条目表示官方尚未披露，本站不做推测填充。公测后数值可能调整，请以游戏内实际显示为准。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Roles</span>
+      <h2 class="section-title">定位标签说明</h2>
+      <p class="section-desc">官方为每名角色标注了定位标签，与「作战风格」（战斗职能细分）是两套并行体系。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h3>英雄</h3><p class="char-desc mt-8">主角侦探与雷可司携带。多为队伍战术中枢或核心输出位。</p></div>
+      <div class="card"><h3>凶手</h3><p class="char-desc mt-8">灰姑娘携带。围绕正面交锋与爆发输出展开。</p></div>
+      <div class="card"><h3>救星</h3><p class="char-desc mt-8">红蔷薇携带。高速机动 + 连击型输出。</p></div>
+      <div class="card"><h3>护卫</h3><p class="char-desc mt-8">库拉蒂、汀思黎、梭闪、菲斯、蓝舌等。承担前排、控场、护盾治疗等职能。</p></div>
+      <div class="card"><h3>亡者</h3><p class="char-desc mt-8">摩戈、考狄莱携带。偏向范围压制与突进。</p></div>
+      <div class="card"><h3>证人</h3><p class="char-desc mt-8">馨西亚二世携带。签到赠送的泛用辅助位。</p></div>
+    </div>
+    <div class="callout mt-20">
+      <strong>关于「未定」条目：</strong>部分角色的反应釜属性、定位或武装在前瞻中未完整披露，站内核对后仍无法确认，已如实标注为「未公开」，不做推测填充。标注「测试期数据」的角色（尔阁、阿芙、劳伦）机制与数值来自测试期第三方资料整理，公测很可能已调整。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>白银之城攻略站</h4>
+        <p>《白银之城》（Silver Palace）非官方资料站，与乐元素（Elementa）无关联，不代表官方立场。内容分三类并逐条标注：官方渠道信息、测试期第三方资料（标「测试期数据」）、本站按官方机制推导的配队思路（非官方推荐）。仅供玩家参考，请以游戏内实际显示为准。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <div class="footer-links">
+          <a href="index.html">首页</a>
+          <a href="combat.html">战斗系统</a>
+          <a href="gacha.html">抽卡与福利</a>
+          <a href="systems.html">玩法体系</a>
+          <a href="roadmap.html">版本路线</a>
+        </div>
+      </div>
+      <div>
+        <h4>官方渠道</h4>
+        <div class="footer-links">
+          <a href="https://newssilverpalace.elementagames.com" target="_blank" rel="noopener">官方网站</a>
+          <a href="https://www.youtube.com/@SilverPalace-Official" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://discord.gg/silverpalace" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 攻略局 · 《白银之城》非官方攻略站</span>
+      <span>数据更新于 2026-12-07</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="char-modal"><div class="modal"><div class="modal-body"></div></div></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

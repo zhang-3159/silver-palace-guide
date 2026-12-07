@@ -1,0 +1,680 @@
+/* ==========================================================================
+   交互层 · 双语 / 倒计时 / 角色筛选 / 弹窗 / 复制
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var D = window.SP_DATA;
+  var LANG_KEY = "sp_lang";
+
+  /* ---------- localStorage 安全封装 ----------
+     Safari 旧版隐私模式、禁用站点数据、部分 WebView 与 file:// 下，
+     访问 localStorage 会直接抛 SecurityError。这里全部兜底：
+     读取失败按默认语言继续，写入失败仅放弃记忆，绝不中断后续渲染。 */
+  function safeGetLang() {
+    try {
+      var v = window.localStorage.getItem(LANG_KEY);
+      return v === "en" || v === "zh" ? v : "zh";
+    } catch (err) {
+      return "zh";
+    }
+  }
+  function safeSetLang(v) {
+    try {
+      window.localStorage.setItem(LANG_KEY, v);
+    } catch (err) {
+      /* 无痕模式或存储被禁用：本次会话内切换仍然生效，只是不持久化 */
+    }
+  }
+
+  var lang = safeGetLang();
+
+  /* ---------- 双语工具 ---------- */
+  function t(obj) {
+    if (obj == null) return "";
+    if (typeof obj === "string") return obj;
+    return obj[lang] != null ? obj[lang] : obj.zh;
+  }
+  function isZh() { return lang === "zh"; }
+  function pick(zh, en) { return isZh() ? zh : en; }
+
+  /* ---------- 静态文案字典 ---------- */
+  var UI = {
+    nav: {
+      home: { zh: "首页", en: "Home" },
+      chars: { zh: "角色图鉴", en: "Characters" },
+      combat: { zh: "战斗系统", en: "Combat" },
+      gacha: { zh: "抽卡与福利", en: "Gacha & Rewards" },
+      systems: { zh: "玩法体系", en: "Systems" },
+      roadmap: { zh: "版本路线", en: "Roadmap" }
+    },
+    common: {
+      updated: { zh: "数据更新于", en: "Data updated" },
+      sourceNote: {
+        zh: "资料来源分三类：①官方渠道（2026 年 12 月 5 日《白银之城》官方公测前瞻特别节目、官方情报汇总及官方公告）——站内绝大多数内容；②测试期第三方资料整理——已逐条标注「测试期数据」，公测很可能已调整；③本站按官方机制推导的配队思路——非官方推荐。官方尚未披露的一律标「未公开」，不做推测填充。公测后数值可能调整，请以游戏内实际显示为准。",
+        en: "Sources fall into three groups: 1) official channels (the 5 December 2026 Official Launch Special Preview, official info round-ups and announcements) — the large majority of this site; 2) third-party beta-period notes, each marked 'Beta data' because launch values may differ; 3) team-building ideas reasoned by this site from confirmed mechanics — not official recommendations. Unpublished items are marked 'Unannounced' rather than guessed. Values may change after launch; trust the in-game display."
+      },
+      unconfirmed: { zh: "未公开", en: "Unannounced" },
+      beta: { zh: "测试期数据", en: "Beta data" },
+      confirmed: { zh: "官方已确认", en: "Officially confirmed" },
+      copy: { zh: "复制", en: "Copy" },
+      copied: { zh: "已复制", en: "Copied" },
+      days: { zh: "天", en: "Days" },
+      hours: { zh: "时", en: "Hrs" },
+      mins: { zh: "分", en: "Min" },
+      secs: { zh: "秒", en: "Sec" },
+      all: { zh: "全部", en: "All" },
+      search: { zh: "搜索角色名、称号、武器…", en: "Search name, title, weapon…" },
+      noResult: { zh: "没有符合条件的角色", en: "No matching characters" },
+      resultCount: { zh: "共", en: "Showing" },
+      unit: { zh: "名角色", en: "characters" },
+      close: { zh: "关闭", en: "Close" },
+      adLabel: { zh: "广告位", en: "Ad slot" },
+      adHint: { zh: "此处预留广告位（AdSense / 百度联盟）", en: "Reserved ad slot (AdSense / Baidu Union)" },
+      artNote: {
+        zh: "本页配图为 AI 生成的氛围示意图，非游戏实机画面，也不含任何官方立绘或截图；角色立绘与数值以官方公布为准。",
+        en: "Artwork on this page is AI-generated concept imagery — not in-game footage, and it contains no official art or screenshots. Official character art and values take precedence."
+      },
+      aiBadge: { zh: "AI 生成示意图", en: "AI-generated image" },
+      srcLabel: { zh: "来源：", en: "Source: " }
+    }
+  };
+
+  /* ---------- SVG 图标 sprite 内联注入（避免 file:// 下外部 use 被 CORS 拦截） ---------- */
+  var SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">' +
+    '<symbol id="el-electro" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.2L9 22l9.5-12.2h-5.4L13.5 2z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-combustion" viewBox="0 0 24 24"><path d="M12 2c1 3.2 4.5 5 4.5 9.2 0 1.6-.6 2.9-1.6 3.9.3-1.4-.2-2.7-1.3-3.4-.2 1.9-1.4 2.9-1.4 4.6 0 1.4.9 2.5 2.2 2.7C11 20.3 8 17.8 8 14.6c0-2.2 1-3.9 2-5.3C10.4 6.6 11.4 4.4 12 2zm0 20a6 6 0 0 1-6-6c0-1.3.4-2.5 1.1-3.5C7 14 8.5 15.5 10.5 16c-.2-1.6.5-3 1.5-4 0 1.6 1 2.6 2 3.4.8.7 1.3 1.6 1.3 2.6 0 2.2-1.5 4-3.3 4z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-condense" viewBox="0 0 24 24"><path d="M12 2.5c3.3 4.2 6 7.7 6 11.2A6 6 0 0 1 6 13.7c0-3.5 2.7-7 6-11.2zm-2.6 11a.9.9 0 0 0-.9.9c0 1.4.9 2.6 2.2 3a.9.9 0 0 0 .5-1.7c-.6-.2-1-.8-1-1.3a.9.9 0 0 0-.8-.9z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-gravitas" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 0 1 7.8 7.8c0 1.6-.5 3.1-1.3 4.3L15.6 12l2.5-3.8A5.6 5.6 0 0 0 12 6.4zm0 15.6A7.8 7.8 0 0 1 4.2 12c0-1.6.5-3.1 1.3-4.3L8.4 12l-2.5 3.8a5.6 5.6 0 0 0 6.1 1.8zM12 9.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-radiation" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2c1.4 0 2.7.4 3.8 1l-2.4 4.2a3.4 3.4 0 0 0-2.8 0L8.2 5.2A7.8 7.8 0 0 1 12 4.2zM4.2 12c0-1.6.5-3.1 1.3-4.3l4.2 2.4a3.4 3.4 0 0 0 0 3.8l-4.2 2.4A7.8 7.8 0 0 1 4.2 12zm7.8 7.8a7.8 7.8 0 0 1-3.8-1l2.4-4.2a3.4 3.4 0 0 0 2.8 0l2.4 4.2a7.8 7.8 0 0 1-3.8 1zm6.5-3.4-4.2-2.4a3.4 3.4 0 0 0 0-3.8l4.2-2.4a7.8 7.8 0 0 1 0 8.6z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-purify" viewBox="0 0 24 24"><path d="M12 2 4 5.4v6.1c0 5 3.4 9.6 8 10.5 4.6-.9 8-5.5 8-10.5V5.4L12 2zm0 2.3 6 2.6v4.6c0 3.9-2.6 7.5-6 8.4-3.4-.9-6-4.5-6-8.4V6.9l6-2.6zm-1.1 4.2L8.3 11l1.9 1.9-1.9 1.9 1.1 1.1 1.9-1.9 1.9 1.9 1.1-1.1-1.9-1.9 1.9-1.9-1.1-1.1-1.9 1.9-1.9-1.9z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-corrupt" viewBox="0 0 24 24"><path d="M12 2c4.4 0 8 3.6 8 8 0 2.2-.9 4.2-2.3 5.6.2-1.9-.5-3.7-1.9-4.9-.3 2.4-1.6 4.2-3.3 5.3.4-1.4.2-2.9-.6-4.1-1.6 1.5-2.4 3.5-2.4 5.5 0 .9.2 1.8.5 2.6C6.4 19 4 15.9 4 12.2 4 8.5 6.1 5.4 9 3.6 9.6 2.5 10.7 2 12 2zm0 20c-1.1 0-2.1-.2-3-.6 1.4-.4 2.6-1.2 3.5-2.3.8 1 1.9 1.7 3.2 1.9-1.1.6-2.4 1-3.7 1z" fill="currentColor"/></symbol>' +
+    '<symbol id="el-tba" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.6" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="currentColor">?</text></symbol>' +
+    "</svg>";
+
+  var EL_ICON = {
+    "电激": "el-electro",
+    "燃烧": "el-combustion",
+    "凝结": "el-condense",
+    "重力": "el-gravitas",
+    "辐射": "el-radiation",
+    "纯化": "el-purify",
+    "腐化": "el-corrupt",
+    "未定": "el-tba"
+  };
+
+  function injectSprite() {
+    if (document.getElementById("sp-sprite")) return;
+    var holder = document.createElement("div");
+    holder.id = "sp-sprite";
+    holder.innerHTML = SPRITE;
+    document.body.insertBefore(holder, document.body.firstChild);
+  }
+
+  function elIcon(name, size) {
+    var id = EL_ICON[name] || "el-tba";
+    return '<svg class="el-icon" width="' + (size || 16) + '" height="' + (size || 16) +
+      '" aria-hidden="true"><use href="#' + id + '"></use></svg>';
+  }
+
+  /* ---------- 导航渲染 ---------- */
+  function renderNav() {
+    var nav = document.getElementById("main-nav");
+    if (!nav) return;
+    var page = document.body.getAttribute("data-page");
+    var items = [
+      { key: "home", href: "index.html" },
+      { key: "chars", href: "characters.html" },
+      { key: "combat", href: "combat.html" },
+      { key: "gacha", href: "gacha.html" },
+      { key: "systems", href: "systems.html" },
+      { key: "roadmap", href: "roadmap.html" }
+    ];
+    nav.innerHTML = items.map(function (it) {
+      var cls = it.key === page ? ' class="active"' : "";
+      return '<a href="' + it.href + '"' + cls + ">" + t(UI.nav[it.key]) + "</a>";
+    }).join("");
+  }
+
+  /* ---------- 语言切换 ---------- */
+  function applyStaticText() {
+    document.documentElement.lang = isZh() ? "zh-CN" : "en";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    nodes.forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      var parts = key.split(".");
+      var val = UI;
+      for (var i = 0; i < parts.length; i++) {
+        if (val == null) break;
+        val = val[parts[i]];
+      }
+      if (val) el.textContent = t(val);
+    });
+    var btns = document.querySelectorAll(".lang-switch button");
+    btns.forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+  }
+
+  function bindLangSwitch() {
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        lang = b.getAttribute("data-lang");
+        safeSetLang(lang);
+        renderAll();
+      });
+    });
+  }
+
+  /* ---------- 倒计时 ---------- */
+  function renderCountdown() {
+    var box = document.getElementById("countdown");
+    if (!box) return;
+    var target = new Date(D.meta.launchDate).getTime();
+
+    function tick() {
+      var now = Date.now();
+      var diff = target - now;
+      if (diff < 0) {
+        box.innerHTML = '<div class="cd-cell" style="flex:1"><div class="cd-num" style="font-size:22px">' +
+          pick("已公测", "Launched") + '</div><div class="cd-unit">' +
+          pick("服务器已开启", "Servers are live") + "</div></div>";
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var cells = [
+        [d, UI.common.days],
+        [h, UI.common.hours],
+        [m, UI.common.mins],
+        [s, UI.common.secs]
+      ];
+      box.innerHTML = cells.map(function (c) {
+        return '<div class="cd-cell"><div class="cd-num">' +
+          String(c[0]).padStart(2, "0") + '</div><div class="cd-unit">' + t(c[1]) + "</div></div>";
+      }).join("");
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- 兑换码 ---------- */
+  function renderCodes() {
+    var host = document.getElementById("code-list");
+    if (!host) return;
+    host.innerHTML = D.codes.map(function (c) {
+      var rewards = c.rewards.map(function (r) {
+        return '<span class="reward-chip">' + t(r) + " <b>×" + r.qty + "</b></span>";
+      }).join("");
+      return '<div class="card card--pad-lg">' +
+        '<div class="flex-between mb-14">' +
+        '<div><span class="eyebrow">' + pick("公测兑换码", "Launch code") + '</span>' +
+        '<h3 style="margin-top:4px">' + pick("前瞻特别节目限定", "Launch Preview exclusive") + '</h3></div>' +
+        '<span class="badge badge--warn">' + pick("12.14 开服后生效", "Active from 14 Dec") + '</span>' +
+        "</div>" +
+        '<div class="code-box"><span class="code-text">' + c.code + '</span>' +
+        '<button class="btn btn--primary copy-btn" data-code="' + c.code + '">' + t(UI.common.copy) + "</button></div>" +
+        '<div class="reward-list">' + rewards + "</div>" +
+        '<div class="callout mt-20"><strong>' + pick("有效期：", "Valid: ") + "</strong>" +
+        c.validFrom + " → " + c.validUntil + "<br>" +
+        '<strong>' + pick("兑换方式：", "How to redeem: ") + "</strong>" + t(c.how) + "</div>" +
+        '<p class="source-note">' + pick("来源：", "Source: ") + t(c.source) + "</p>" +
+        "</div>";
+    }).join("");
+  }
+
+  function bindCopy() {
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      var code = btn.getAttribute("data-code");
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = t(UI.common.copied);
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code); done(); });
+      } else {
+        fallbackCopy(code);
+        done();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 角色卡 ---------- */
+  function stars(n) {
+    return "★".repeat(n) + '<span style="color:#3a4150">' + "★".repeat(5 - n) + "</span>";
+  }
+
+  function charCardHtml(c) {
+    var elClass = "el-" + (c.element === "未定" ? "未定" : c.element);
+    var tags = "";
+    if (c.element !== "未定") {
+      tags += '<span class="tag tag--el">' + elIcon(c.element, 13) + pick(c.element, c.elementEn) + "</span>";
+    } else {
+      tags += '<span class="tag">' + elIcon("未定", 13) + t(UI.common.unconfirmed) + "</span>";
+    }
+    tags += '<span class="tag tag--role">' + t(c.role) + "</span>";
+    tags += '<span class="tag">' + t(c.source) + "</span>";
+    return '<article class="char-card" data-id="' + c.id + '">' +
+      '<div class="char-top">' +
+      '<div class="char-avatar ' + elClass + '">' + elIcon(c.element, 24) + "</div>" +
+      "<div>" +
+      '<div class="char-name">' + t(c.name) + "</div>" +
+      '<div class="char-sub">' + t(c.title) + "</div>" +
+      '<div class="stars">' + stars(c.rarity) + "</div>" +
+      "</div></div>" +
+      '<div class="char-tags">' + tags + "</div>" +
+      '<p class="char-desc">' + t(c.desc) + "</p>" +
+      "</article>";
+  }
+
+  function renderCharPreview() {
+    var host = document.getElementById("char-preview");
+    if (!host) return;
+    var ids = ["cinderella", "redrose", "cynthia", "detective", "rex", "morgane"];
+    host.innerHTML = ids.map(function (id) {
+      var c = D.characters.filter(function (x) { return x.id === id; })[0];
+      return c ? charCardHtml(c) : "";
+    }).join("");
+  }
+
+  var filterState = { q: "", el: "all", role: "all", rarity: "all" };
+
+  function renderCharList() {
+    var host = document.getElementById("char-list");
+    if (!host) return;
+
+    var list = D.characters.filter(function (c) {
+      if (filterState.el !== "all" && c.element !== filterState.el) return false;
+      if (filterState.role !== "all" && t(c.role) !== filterState.role) return false;
+      if (filterState.rarity !== "all" && String(c.rarity) !== filterState.rarity) return false;
+      if (filterState.q) {
+        var hay = [t(c.name), t(c.title), t(c.weapon), t(c.desc), t(c.source)].join(" ").toLowerCase();
+        if (hay.indexOf(filterState.q.toLowerCase()) === -1) return false;
+      }
+      return true;
+    });
+
+    host.innerHTML = list.length
+      ? list.map(charCardHtml).join("")
+      : '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--silver-500)">' + t(UI.common.noResult) + "</div>";
+
+    var counter = document.getElementById("char-count");
+    if (counter) {
+      counter.textContent = t(UI.common.resultCount) + " " + list.length + " " + t(UI.common.unit);
+    }
+  }
+
+  function renderCharFilters() {
+    var elHost = document.getElementById("filter-el");
+    var roleHost = document.getElementById("filter-role");
+    var rarityHost = document.getElementById("filter-rarity");
+    if (!elHost) return;
+
+    var els = ["all"].concat(D.elements.map(function (e) { return e.zh; })).concat(["未定"]);
+    elHost.innerHTML = els.map(function (e) {
+      var label = e === "all" ? t(UI.common.all) : (e === "未定" ? t(UI.common.unconfirmed) : pick(e, (D.elements.filter(function (x) { return x.zh === e; })[0] || {}).en));
+      return '<span class="chip' + (filterState.el === e ? " on" : "") + '" data-el="' + e + '">' + label + "</span>";
+    }).join("");
+
+    var roles = ["all"];
+    D.characters.forEach(function (c) {
+      var r = t(c.role);
+      if (roles.indexOf(r) === -1) roles.push(r);
+    });
+    roleHost.innerHTML = roles.map(function (r) {
+      return '<span class="chip' + (filterState.role === r ? " on" : "") + '" data-role="' + r + '">' +
+        (r === "all" ? t(UI.common.all) : r) + "</span>";
+    }).join("");
+
+    if (rarityHost) {
+      rarityHost.innerHTML = ["all", "5", "4"].map(function (r) {
+        var label = r === "all" ? t(UI.common.all) : r + "★";
+        return '<span class="chip' + (filterState.rarity === r ? " on" : "") + '" data-rarity="' + r + '">' + label + "</span>";
+      }).join("");
+    }
+
+    var search = document.getElementById("char-search");
+    if (search && !search.getAttribute("data-bound")) {
+      search.setAttribute("data-bound", "1");
+      search.setAttribute("placeholder", t(UI.common.search));
+      search.addEventListener("input", function () {
+        filterState.q = search.value.trim();
+        renderCharList();
+      });
+    }
+  }
+
+  function bindFilters() {
+    document.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      if (chip.hasAttribute("data-el")) {
+        filterState.el = chip.getAttribute("data-el");
+        renderCharFilters();
+        renderCharList();
+      } else if (chip.hasAttribute("data-role")) {
+        filterState.role = chip.getAttribute("data-role");
+        renderCharFilters();
+        renderCharList();
+      } else if (chip.hasAttribute("data-rarity")) {
+        filterState.rarity = chip.getAttribute("data-rarity");
+        renderCharFilters();
+        renderCharList();
+      }
+    });
+  }
+
+  /* ---------- 角色详情弹窗 ---------- */
+  function openCharModal(id) {
+    var c = D.characters.filter(function (x) { return x.id === id; })[0];
+    var modal = document.getElementById("char-modal");
+    if (!c || !modal) return;
+    var elClass = "el-" + (c.element === "未定" ? "未定" : c.element);
+    var kit = t(c.kit).map(function (k) { return "<li>" + k + "</li>"; }).join("");
+    var statusBadge = c.dataStatus === "unconfirmed"
+      ? '<span class="badge badge--warn">' + t(UI.common.unconfirmed) + "</span>"
+      : c.dataStatus === "beta"
+        ? '<span class="badge badge--warn">' + t(UI.common.beta) + "</span>"
+        : '<span class="badge badge--ok">' + t(UI.common.confirmed) + "</span>";
+
+    modal.querySelector(".modal-body").innerHTML =
+      '<button class="modal-close" aria-label="close">&times;</button>' +
+      '<div class="char-top">' +
+      '<div class="char-avatar ' + elClass + '" style="width:60px;height:60px;font-size:26px">' + t(c.name).charAt(0) + "</div>" +
+      '<div><h3>' + t(c.name) + "</h3>" +
+      '<div class="char-sub">' + t(c.title) + "</div>" +
+      '<div class="stars">' + stars(c.rarity) + "</div></div></div>" +
+      '<div class="pill-row mt-14">' + statusBadge +
+      '<span class="badge">' + elIcon(c.element, 14) + pick("反应釜：", "Reactor: ") + (c.element === "未定" ? t(UI.common.unconfirmed) : pick(c.element, c.elementEn)) + "</span>" +
+      '<span class="badge">' + pick("定位：", "Role: ") + t(c.role) + "</span>" +
+      "</div>" +
+      '<div class="modal-section"><h4>' + pick("角色定位", "Overview") + '</h4><p>' + t(c.desc) + "</p></div>" +
+      '<div class="modal-section"><h4>' + pick("获取方式", "How to obtain") + '</h4><p>' + t(c.source) + "</p></div>" +
+      '<div class="modal-section"><h4>' + pick("武装", "Weapon") + '</h4><p>' + t(c.weapon) + "</p></div>" +
+      '<div class="modal-section"><h4>' + pick("机制要点", "Kit highlights") + '</h4><ul class="checklist">' + kit + "</ul></div>";
+
+    modal.classList.add("open");
+  }
+
+  function bindModal() {
+    document.addEventListener("click", function (e) {
+      var card = e.target.closest(".char-card");
+      if (card) {
+        openCharModal(card.getAttribute("data-id"));
+        return;
+      }
+      if (e.target.closest(".modal-close") || e.target.classList.contains("modal-backdrop")) {
+        var m = document.getElementById("char-modal");
+        if (m) m.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var m = document.getElementById("char-modal");
+        if (m) m.classList.remove("open");
+      }
+    });
+  }
+
+  /* ---------- 通用渲染：战斗风格 / 属性 ---------- */
+  function renderCombatStyles() {
+    var host = document.getElementById("combat-styles");
+    if (!host) return;
+    host.innerHTML = D.combatStyles.map(function (s) {
+      return '<div class="card" style="padding:14px 16px">' +
+        '<div style="font-family:var(--font-serif);font-size:16px;color:var(--silver-100)">' + t(s) + "</div>" +
+        '<div class="small muted mt-8">' + pick(s.group, s.groupEn) + "</div></div>";
+    }).join("");
+  }
+
+  function renderElements() {
+    var host = document.getElementById("elements");
+    if (!host) return;
+    host.innerHTML = D.elements.map(function (e) {
+      return '<div class="card el-card">' +
+        '<div class="el-card-head"><span class="el-badge el-' + e.zh + '">' + elIcon(e.zh, 20) + "</span>" +
+        '<div><div class="el-name">' + t(e) + '</div><div class="small muted">' + (isZh() ? e.en : "") + "</div></div></div>" +
+        '<div class="small muted mt-8">' + t(e.note) + "</div></div>";
+    }).join("");
+  }
+
+  function renderCombatLoop() {
+    var host = document.getElementById("combat-loop");
+    if (!host) return;
+    host.innerHTML = D.combat.loop.map(function (l) { return "<li>" + t(l) + "</li>"; }).join("");
+  }
+
+  function renderModes() {
+    var host = document.getElementById("combat-modes");
+    if (!host) return;
+    host.innerHTML = D.combat.modes.map(function (m) {
+      return '<div class="card"><h3>' + t(m.name) + "</h3><p class='char-desc'>" + t(m.desc) + "</p></div>";
+    }).join("");
+  }
+
+  function renderCombatNotes() {
+    var host = document.getElementById("combat-notes");
+    if (!host) return;
+    host.innerHTML = D.combat.notes.map(function (n) { return "<li>" + t(n) + "</li>"; }).join("");
+  }
+
+  function renderTeams() {
+    var host = document.getElementById("teams");
+    if (!host) return;
+    host.innerHTML = D.teams.map(function (tm) {
+      var mem = (isZh() ? tm.members : tm.membersEn).map(function (m) {
+        return '<span class="tag tag--role">' + m + "</span>";
+      }).join("");
+      return '<div class="card card--pad-lg">' +
+        '<div class="flex-between mb-14"><h3>' + t(tm.name) + '</h3><span class="badge badge--gold">' + t(tm.tag) + "</span></div>" +
+        '<div class="char-tags mb-14">' + mem + "</div>" +
+        '<p class="char-desc">' + t(tm.logic) + "</p></div>";
+    }).join("");
+  }
+
+  /* ---------- 抽卡 ---------- */
+  function renderPools() {
+    var host = document.getElementById("pools");
+    if (!host) return;
+    host.innerHTML = D.gacha.pools.map(function (p) {
+      return "<tr>" +
+        "<td><strong>" + t(p.name) + '</strong><div class="small muted">' + t(p.type) + "</div></td>" +
+        '<td class="nowrap"><span class="hl">' + p.pity + "</span> " + pick("抽", "pulls") + "</td>" +
+        "<td>" + t(p.pityText) + "</td>" +
+        "<td>" + t(p.roster) + "</td>" +
+        '<td class="small muted">' + t(p.note) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  function renderCurrency() {
+    var host = document.getElementById("currency");
+    if (!host) return;
+    host.innerHTML = D.gacha.currency.map(function (c) {
+      return '<div class="card" style="padding:14px 16px">' +
+        '<div style="color:var(--silver-100);font-weight:600">' + t(c) + "</div>" +
+        '<div class="small muted mt-8">' + t(c.note) + "</div></div>";
+    }).join("");
+  }
+
+  function renderRewards() {
+    var host = document.getElementById("rewards");
+    if (!host) return;
+    host.innerHTML = D.rewards.map(function (r) {
+      var items = r.items.map(function (i) { return "<li>" + t(i) + "</li>"; }).join("");
+      return '<div class="card"><h3>' + t(r.name) + '</h3><ul class="checklist">' + items + "</ul>" +
+        '<p class="small muted mt-14">' + t(r.note) + "</p></div>";
+    }).join("");
+  }
+
+  /* ---------- 玩法 ---------- */
+  function renderSystems() {
+    var host = document.getElementById("systems");
+    if (!host) return;
+    host.innerHTML = D.systems.map(function (s) {
+      return '<div class="card"><div class="flex-between mb-14">' +
+        '<span class="eyebrow">' + s.layer + "</span>" +
+        '<span class="badge">' + t(s.kind) + "</span></div>" +
+        "<h3>" + t(s.name) + '</h3><p class="char-desc mt-8">' + t(s.desc) + "</p></div>";
+    }).join("");
+  }
+
+  function renderLife() {
+    var host = document.getElementById("life");
+    if (!host) return;
+    host.innerHTML = D.life.map(function (l) {
+      var src = l.src
+        ? '<p class="small muted mt-8"><span class="badge badge--warn" style="font-size:11px;padding:1px 6px">' +
+          t(UI.common.beta) + '</span> ' + t(l.src) + "</p>"
+        : "";
+      return '<div class="card"><h3>' + t(l.name) + '</h3><p class="char-desc mt-8">' + t(l.desc) + "</p>" + src + "</div>";
+    }).join("");
+  }
+
+  function renderChallenges() {
+    var host = document.getElementById("challenges");
+    if (!host) return;
+    host.innerHTML = D.challenges.map(function (c) {
+      return '<div class="card"><h3>' + t(c.name) + '</h3><p class="char-desc mt-8">' + t(c.desc) + "</p></div>";
+    }).join("");
+  }
+
+  function renderTools() {
+    var host = document.getElementById("tools");
+    if (!host) return;
+    host.innerHTML = D.detectiveTools.map(function (x) {
+      return '<div class="card" style="padding:16px"><h3 style="font-size:16px">' + t(x.name) + "</h3>" +
+        '<p class="char-desc mt-8">' + t(x.desc) + "</p></div>";
+    }).join("");
+  }
+
+  /* ---------- 路线 / 联动 / FAQ ---------- */
+  function renderRoadmap() {
+    var host = document.getElementById("roadmap");
+    if (!host) return;
+    host.innerHTML = D.roadmap.map(function (r) {
+      return '<div class="tl-item' + (r.now ? " now" : "") + '">' +
+        '<span class="tl-dot"></span>' +
+        '<div class="tl-date">' + r.date + "</div>" +
+        '<div class="tl-title">' + t(r.title) + "</div>" +
+        '<div class="tl-desc">' + t(r.desc) + "</div></div>";
+    }).join("");
+  }
+
+  function renderCollabs() {
+    var host = document.getElementById("collabs");
+    if (!host) return;
+    host.innerHTML = D.collabs.map(function (c) {
+      return '<div class="card" style="padding:16px"><div style="color:var(--silver-100);font-weight:600">' + t(c) + "</div>" +
+        '<div class="small muted mt-8">' + t(c.status) + "</div></div>";
+    }).join("");
+  }
+
+  function renderFaq() {
+    var host = document.getElementById("faq");
+    if (!host) return;
+    host.innerHTML = D.faq.map(function (f) {
+      return '<div class="faq-item">' +
+        '<button class="faq-q"><span>' + t(f.q) + '</span><span class="faq-icon">+</span></button>' +
+        '<div class="faq-a">' + t(f.a) + "</div></div>";
+    }).join("");
+  }
+
+  function bindFaq() {
+    document.addEventListener("click", function (e) {
+      var q = e.target.closest(".faq-q");
+      if (!q) return;
+      q.parentNode.classList.toggle("open");
+    });
+  }
+
+  /* ---------- 移动端导航 ---------- */
+  function bindNavToggle() {
+    var btn = document.getElementById("nav-toggle");
+    var nav = document.getElementById("main-nav");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", function () { nav.classList.toggle("open"); });
+  }
+
+  /* ---------- 广告位占位 ---------- */
+  function renderAdSlots() {
+    document.querySelectorAll(".ad-slot").forEach(function (slot) {
+      // 未接入广告时保持隐藏，避免页面上出现「此处预留广告位」这类半成品文案。
+      // 接入 AdSense / 百度联盟后：把广告代码填进 .ad-slot，并加上 data-ad-live 属性即可显示。
+      if (!slot.hasAttribute("data-ad-live")) {
+        slot.setAttribute("hidden", "");
+        return;
+      }
+      slot.removeAttribute("hidden");
+      if (slot.getAttribute("data-filled")) return;
+      slot.innerHTML = "<span>" + t(UI.common.adLabel) + "</span><small>" + t(UI.common.adHint) + "</small>";
+    });
+  }
+
+  /* ---------- 头图 AI 生成角标（图片被 cover 裁切后水印不可见，需显式标注） ---------- */
+  function renderAiBadges() {
+    document.querySelectorAll(".has-hero-img").forEach(function (sec) {
+      if (sec.querySelector(".ai-badge")) return;
+      var b = document.createElement("span");
+      b.className = "ai-badge";
+      b.textContent = t(UI.common.aiBadge);
+      sec.appendChild(b);
+    });
+  }
+
+  /* ---------- 汇总渲染 ---------- */
+  function renderAll() {
+    renderNav();
+    applyStaticText();
+    renderAiBadges();
+    renderCountdown();
+    renderCodes();
+    renderCharPreview();
+    renderCharFilters();
+    renderCharList();
+    renderCombatStyles();
+    renderElements();
+    renderCombatLoop();
+    renderModes();
+    renderCombatNotes();
+    renderTeams();
+    renderPools();
+    renderCurrency();
+    renderRewards();
+    renderSystems();
+    renderLife();
+    renderChallenges();
+    renderTools();
+    renderRoadmap();
+    renderCollabs();
+    renderFaq();
+    renderAdSlots();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectSprite();
+    bindLangSwitch();
+    bindCopy();
+    bindFilters();
+    bindModal();
+    bindFaq();
+    bindNavToggle();
+    renderAll();
+  });
+})();
