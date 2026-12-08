@@ -13,3 +13,15 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# 本地调试产物与临时凭证（禁止提交）
+_*
+ali-*.png
+add-dialog.png
+after-*.png
+clean.png
+final.png
+form-panel.png
+pages-now.png
+pg-after.png
+submit-result.png
