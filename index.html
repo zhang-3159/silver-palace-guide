@@ -3,12 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>白银之城攻略站 · Silver Palace Guide</title>
-<meta http-equiv="refresh" content="0; url=by/">
-<link rel="canonical" href="https://gonglueju.com/by/">
-<script>location.replace('by/' + location.hash);</script>
+<title>攻略局 · 游戏攻略导航</title>
+<meta name="description" content="攻略局游戏攻略导航入口，提供《白银之城》《原神》等非官方攻略资料。">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1016'/%3E%3Cpath d='M16 5c4.6 5.6 8 9.8 8 14a8 8 0 0 1-16 0c0-4.2 3.4-8.4 8-14z' fill='%23c9a96a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/by/assets/style.css">
+<style>
+  .entry-wrap { min-height: 68vh; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+  .entry-card { max-width: 620px; width: 100%; text-align: center; }
+  .entry-brand { font-family: var(--font-serif); font-size: 15px; color: var(--accent); letter-spacing: .18em; margin-bottom: 18px; }
+  .entry-title { font-family: var(--font-serif); font-size: 30px; color: var(--silver-100); margin-bottom: 12px; }
+  .entry-desc { color: var(--silver-400); line-height: 1.8; margin-bottom: 32px; }
+  .entry-list { display: grid; gap: 12px; }
+  .entry-link {
+    display: block; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg-1); text-decoration: none; text-align: left; transition: border-color .15s, background .15s;
+  }
+  .entry-link:hover { border-color: var(--accent-soft); background: var(--bg-2); }
+  .entry-link b { color: var(--silver-100); font-size: 16px; }
+  .entry-link span { display: block; color: var(--silver-500); font-size: 13px; margin-top: 4px; }
+  @media (max-width: 720px) {
+    .entry-title { font-size: 24px; }
+    .entry-link { padding: 14px 16px; }
+  }
+</style>
 </head>
 <body>
-<p>正在进入 <a href="by/">白银之城攻略站</a> …</p>
+<div class="container entry-wrap">
+  <div class="entry-card">
+    <div class="entry-brand">攻略局</div>
+    <h1 class="entry-title">游戏攻略导航</h1>
+    <p class="entry-desc">选择要查看的攻略站点。</p>
+    <div class="entry-list">
+      <a class="entry-link" href="/by/">
+        <b>白银之城攻略站</b>
+        <span>角色图鉴、抽卡保底、兑换码、战斗系统与版本路线</span>
+      </a>
+      <a class="entry-link" href="/ys/">
+        <b>原神攻略手册</b>
+        <span>7.3 版本完整攻略、配队与角色培养</span>
+      </a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
