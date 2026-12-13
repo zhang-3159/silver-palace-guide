@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原神7.3完整攻略手册 · 开荒/深渊/角色/命座｜攻略局</title>
+<style>
+
+:root{
+  --bg:#13162a; --card:#1d2240; --ink:#e9edfb; --sub:#9ba4c4; --line:#2f3660;
+  --brand:#7c93ff; --brand-soft:#252b52; --gold:#e9b84f; --gold-soft:#2c2718;
+  --red:#ff6b6f; --green:#4cc98a; --blue:#5ab8ff; --purple:#a985ff;
+  --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.36),0 14px 32px rgba(0,0,0,.42);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;
+  position:relative;min-height:100vh;
+}
+/* 背景：顶部柔光 + 极淡点阵纹理，固定不随滚动 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 12% -8%,rgba(124,147,255,.22),transparent 62%),
+    radial-gradient(900px 560px at 92% 4%,rgba(169,133,255,.17),transparent 60%),
+    radial-gradient(760px 520px at 50% 100%,rgba(169,133,255,.12),transparent 65%),
+    linear-gradient(180deg,#232a52 0%,#13162a 42%,#0f1224 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(150,170,255,.22) 1px,transparent 1.2px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.6) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.6) 100%);
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* 顶部 */
+header{
+  background:
+    radial-gradient(760px 380px at 88% 12%,rgba(233,184,79,.2),transparent 62%),
+    radial-gradient(520px 320px at 8% 92%,rgba(169,133,255,.32),transparent 60%),
+    linear-gradient(135deg,#1a1f45 0%,#2b3273 52%,#3f3180 100%);
+  color:#fff;padding:52px 24px 40px;position:relative;overflow:hidden;
+}
+header::before{
+  content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,184,79,.18) 0%,rgba(233,184,79,0) 68%);
+  pointer-events:none;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#e9b84f 0%,#ff9f6b 34%,#c77dff 68%,#7c93ff 100%);
+}
+.wrap{max-width:1080px;margin:0 auto}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);
+  padding:3px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:12px;
+}
+h1{font-size:32px;font-weight:700;letter-spacing:.5px}
+.sub{opacity:.92;margin-top:8px;font-size:14.5px;max-width:760px}
+.meta{margin-top:14px;font-size:13px;opacity:.82}
+
+/* 导航 */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(29,34,64,.88);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.32);
+}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{
+  white-space:nowrap;padding:7px 14px;border-radius:999px;color:var(--sub);
+  font-size:14px;font-weight:500;transition:.15s;
+}
+nav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+
+main{padding:34px 24px 64px}
+section{margin-bottom:44px;position:relative}
+section + section::before{
+  content:"";position:absolute;top:-22px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent);
+}
+h2{font-size:22px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px;letter-spacing:.2px}
+h2 .dot{width:6px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--purple));flex:none}
+.lead{color:var(--sub);font-size:14px;margin-bottom:16px}
+h3{font-size:16px;font-weight:650;margin:18px 0 8px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px;transition:box-shadow .2s,transform .2s;
+}
+.card:hover{box-shadow:var(--shadow-hover)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+table{width:100%;border-collapse:collapse;font-size:14px;background:#1d2240}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#252b52;font-weight:600;font-size:13px;color:var(--sub);white-space:nowrap}
+tbody tr:nth-child(even) td{background:#1a1f3d}
+tbody tr:hover td{background:#232a52}
+tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:#1d2240}
+
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-fire{background:#3a2320;color:#ff9f6b}
+.t-water{background:#1c2e45;color:#7bb8ff}
+.t-ice{background:#1b3731;color:#5cd6e8}
+.t-elec{background:#2e2352;color:#b79aff}
+.t-grass{background:#1e3629;color:#6ddb8c}
+.t-wind{background:#1c3630;color:#5ce0b8}
+.t-rock{background:#2f2a20;color:#e0bd75}
+.t-new{background:var(--gold-soft);color:var(--gold)}
+
+.kv{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv b{flex:0 0 88px;color:var(--sub);font-weight:600}
+
+ul.tight{padding-left:18px}
+ul.tight li{margin-bottom:5px}
+
+.callout{border-left:4px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:8px;font-size:14px;margin:12px 0}
+.callout.warn{border-color:var(--gold);background:var(--gold-soft)}
+.callout.danger{border-color:var(--red);background:#3a2029}
+/* 只有首行标题独占一行，正文里的行内加粗保持原样 */
+.callout > b:first-child{display:block;margin-bottom:3px}
+
+.num{counter-reset:s;list-style:none;padding:0}
+.num li{position:relative;padding-left:34px;margin-bottom:10px}
+.num li::before{
+  counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;
+  width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+
+/* 交互：清单 */
+.check{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14px;transition:.12s}
+.check:hover{background:#262c4c}
+.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--brand);cursor:pointer;flex:none}
+.check.done span{color:#7a85a8;text-decoration:line-through}
+.prog{height:8px;background:#2a3159;border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--purple));width:0;transition:.3s}
+
+/* 计算器 */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--sub);font-weight:600}
+.field input,.field select{
+  padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;
+  font-family:inherit;background:#1d2240;color:var(--ink);outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.btn{
+  background:var(--brand);color:#fff;border:none;padding:10px 18px;border-radius:9px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#1d2240;color:var(--ink);border:1px solid var(--line)}
+.res{background:#252c52;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:6px}
+.res .big{font-size:24px;font-weight:700;color:var(--brand);letter-spacing:.5px}
+.res .row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.res .row:last-child{border-bottom:none}
+.res .row span:last-child{font-weight:600}
+
+/* 队伍卡 */
+.team{
+  border:1px solid var(--line);border-radius:12px;padding:14px;background:#1d2240;
+  box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;
+}
+.team:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.team .name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.member{background:#262c4c;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600}
+.member.five{background:#30291a;border-color:#5c4c22;color:#f3cd74}
+.member.four{background:#2a2352;border-color:#4a3d86;color:#b79aff}
+.team p{font-size:13.5px;color:var(--sub)}
+.team .lvl{font-size:12px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* 命座 */
+.cst{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.cst .ch2{
+  background:#1d2240;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  transition:box-shadow .2s,transform .2s;
+}
+.cst .ch2:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.cst .ch2.hide{display:none}
+.cst .hd{padding:14px 16px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#21274a,#252b52)}
+.cst .nm{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cst .role{font-size:12.5px;color:var(--sub);margin-top:3px}
+.cst .bd{padding:12px 16px 14px;font-size:13.5px;flex:1;display:flex;flex-direction:column}
+
+/* 推荐投入徽章 */
+.rec{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;margin-left:auto}
+.rec.s{background:#1d22404e0;color:#f3cd74;border:1px solid #5c4c22}
+.rec.a{background:#1b3731;color:#5cd6e8;border:1px solid #25505c}
+.rec.b{background:#252b48;color:#9ba4c4;border:1px solid var(--line)}
+.rec.c{background:#3a2029;color:#ff9497;border:1px solid #6b3340}
+
+/* 命座阶梯 */
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 10px}
+.ladder .st{
+  border:1px solid var(--line);border-radius:8px;background:#252c52;
+  padding:6px 2px 5px;text-align:center;line-height:1.25;
+}
+.ladder .st b{display:block;font-size:14px;font-weight:700;color:#8b95b8}
+.ladder .st i{display:block;font-style:normal;font-size:10.5px;color:#8b95b8;margin-top:1px}
+.ladder .st.key{background:linear-gradient(180deg,#1d2240af0,#1d22401d6);border-color:#6b5320}
+.ladder .st.key b{color:#f3cd74}
+.ladder .st.key i{color:#d4a95c;font-weight:600}
+.ladder .st.skip{background:#232a4f;border-style:dashed}
+.ladder .st.skip b,.ladder .st.skip i{color:#6b7599}
+.ladder .st.bad{background:#33222a;border-color:#5c3040}
+.ladder .st.bad b{color:#ff9497}
+.ladder .st.bad i{color:#ff8b8f;font-weight:600}
+
+/* 逐命座说明 */
+.cst .cl{list-style:none;padding:0;margin:0}
+.cst .cl li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.55}
+.cst .cl li:last-child{border-bottom:none}
+.cst .cl li>n{flex:0 0 30px;font-weight:700;color:#8b95b8;font-size:12.5px;padding-top:1px}
+.cst .cl li.key>n{color:#f3cd74}
+.cst .cl li.skip{color:var(--sub)}
+.cst .cl li.skip>n{color:#6b7599}
+.cst .cl li.bad>n{color:#ff9497}
+.cst .verdict{
+  margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--sub);
+}
+.cst .verdict b{color:var(--ink)}
+.cst .verdict .red{color:#ff9497;font-weight:700}
+
+/* 角色面板 */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filter button{
+  background:#1d2240;border:1px solid var(--line);color:var(--sub);padding:6px 14px;border-radius:999px;
+  font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;
+}
+.filter button:hover{border-color:var(--brand);color:var(--brand)}
+.filter button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.ch{
+  background:#1d2240;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  transition:box-shadow .2s,transform .2s;
+}
+.ch:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.ch.hide{display:none}
+.ch .hd{padding:14px 16px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#21274a,#252b52)}
+.ch .nm{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch .role{font-size:12.5px;color:var(--sub);margin-top:3px}
+.ch .bd{padding:12px 16px 14px;font-size:13.5px;flex:1}
+.ch .row{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ch .row:last-child{border-bottom:none}
+.ch .row>b{flex:0 0 62px;color:var(--sub);font-weight:600;font-size:13px}
+.ch .row>span{flex:1}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0 4px}
+.stat div{background:#252c52;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.stat em{display:block;font-style:normal;font-size:11.5px;color:var(--sub)}
+.stat strong{font-size:14px;font-weight:700;color:var(--ink)}
+.stat .hl strong{color:var(--brand)}
+.ch .note{font-size:12.5px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ch .warn{font-size:12.5px;color:#ff9497;margin-top:6px}
+.el{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.el.fire{background:#3a2320;color:#ff9f6b}
+.el.water{background:#1c2e45;color:#7bb8ff}
+.el.ice{background:#1b3731;color:#5cd6e8}
+.el.elec{background:#2e2352;color:#b79aff}
+.el.grass{background:#1e3629;color:#6ddb8c}
+.el.wind{background:#1c3630;color:#5ce0b8}
+.el.rock{background:#2f2a20;color:#e0bd75}
+.star{color:#e9b84f;font-size:12px;letter-spacing:-1px}
+
+/* 深渊 */
+.buf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.buf div{
+  background:#1d2240;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;
+}
+.buf div:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.buf em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-bottom:2px}
+.buf strong{font-size:17px;font-weight:700;color:var(--brand)}
+.buf small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+
+.chamber{
+  background:#1d2240;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px;transition:box-shadow .2s;
+}
+.chamber:hover{box-shadow:var(--shadow-hover)}
+.chamber .top{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;
+  background:linear-gradient(180deg,#21274a,#252b52);
+  border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.chamber .no{
+  background:var(--brand);color:#fff;font-weight:700;font-size:12.5px;
+  padding:2px 10px;border-radius:6px;flex:none;
+}
+.chamber .boss{font-weight:700;font-size:15.5px}
+.chamber .hp{font-size:12.5px;color:var(--sub);margin-left:auto}
+.chamber .in{padding:12px 16px 14px;font-size:13.5px}
+.chamber .in .lbl{font-weight:600;color:var(--sub);font-size:12.5px;margin:9px 0 3px}
+.chamber .in .lbl:first-child{margin-top:0}
+.chamber .in ul{padding-left:18px}
+.chamber .in li{margin-bottom:4px}
+.chamber .key{
+  background:#1d22408e6;border:1px solid #5c4c22;color:#f3cd74;
+  border-radius:8px;padding:8px 11px;margin-top:9px;font-size:13px;
+}
+.chamber .key b{color:#f3cd74}
+.rot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.rot span{background:#262c4c;border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:13px;font-weight:600}
+.rot i{color:#7a85a8;font-style:normal;font-size:13px}
+.teamrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.teamrow .t{
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#1d2240;
+  box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;
+}
+.teamrow .t:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.teamrow .t h4{font-size:14.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.teamrow .t .m{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.teamrow .t .m span{background:#262c4c;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:12.5px;font-weight:600}
+.teamrow .t .m span.five{background:#30291a;border-color:#5c4c22;color:#f3cd74}
+.teamrow .t p{font-size:13px;color:var(--sub)}
+
+footer{
+  text-align:center;color:#7a85a8;font-size:13px;padding:26px 24px 46px;
+  border-top:1px solid var(--line);margin-top:8px;background:rgba(255,255,255,.04);
+}
+
+@media(max-width:640px){
+  h1{font-size:25px}
+  header{padding:36px 18px 28px}
+  main{padding:24px 16px 50px}
+  section{margin-bottom:34px}
+  th,td{padding:8px 10px}
+}
+@media print{
+  body::before,body::after{display:none}
+  body{background:#fff;color:#1c2030;font-size:12px}
+  nav{display:none}
+  header{background:#27306b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:22px 20px;color:#fff}
+  header h1,header .s,header .meta{color:#fff}
+  section{margin-bottom:20px;break-inside:avoid-page}
+  .card,.chamber,.team,.teamrow .t,.buf div,.ch,.ch2,.cst .ch2,.flow,.full,.var,footer{box-shadow:none;break-inside:avoid}
+  .card,.chamber,.team,.teamrow .t,.buf div,.ch,.ch2,.cst .ch2,.flow,.full,.var,.sig,footer{background:#fff !important;border-color:#e4e7f0 !important}
+  .ch .hd,.cst .hd,.chamber .top,.team > .hd{background:#f6f8fd !important;color:#1c2030 !important}
+  .ch .hd .nm,.cst .nm,.chamber .boss,.team > .hd h2{color:#1c2030 !important}
+  .members .m,.members .m.main,.rot span,.rot span.k,.ladder .st,.stat div,.teamrow .t .m span{background:#f6f8fc !important;border-color:#e4e7f0 !important;color:#1c2030 !important}
+  .callout,.callout.warn,.callout.danger,.chamber .key,.bar{background:#fdf5e6 !important;border-color:#f0dfae !important;color:#5b6478 !important}
+  .callout > b:first-child,.chamber .key b,.bar b{color:#8a6a12 !important}
+  .res,.field input,.field select{background:#fff !important;color:#1c2030 !important}
+  th,td,thead th{color:#1c2030 !important;border-color:#e4e7f0 !important}
+  thead th{background:#f6f8fd !important}
+  tbody tr:nth-child(even) td{background:#fcfdff !important}
+  tbody tr:hover td{background:#fcfdff !important}
+  .pill,.rec,.member,.tag,.el{background:#fff !important;color:#1c2030 !important;border-color:#e4e7f0 !important}
+  .num,.hi,.bad,.ch .warn,.cst .verdict .red,.var .bad{color:#c0392b !important}
+  footer{color:#5b6478 !important}
+  a{color:#1c2030 !important;text-decoration:none}
+}
+
+
+</style>
+  <meta name="description" content="原神7.3版本完整攻略：30天开荒路线、元素反应全表、深渊12层打法轴（7.2与7.3）、17个角色毕业面板、19个角色命座分析、树脂与抽卡预算计算器。">
+  <meta name="keywords" content="原神攻略,原神7.3,原神深渊12层,原神角色面板,原神命座,原神圣遗物,原神配队,原神开荒,原神元素反应">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="攻略局">
+  <meta property="og:title" content="原神7.3完整攻略手册 · 开荒/深渊/角色/命座｜攻略局">
+  <meta property="og:description" content="原神7.3版本完整攻略：30天开荒路线、元素反应全表、深渊12层打法轴（7.2与7.3）、17个角色毕业面板、19个角色命座分析、树脂与抽卡预算计算器。">
+  <meta property="og:url" content="https://gonglueju.com/ys/genshin-guide.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://gonglueju.com/ys/genshin-guide.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"原神7.3完整攻略手册 · 开荒/深渊/角色/命座｜攻略局","description":"原神7.3版本完整攻略：30天开荒路线、元素反应全表、深渊12层打法轴（7.2与7.3）、17个角色毕业面板、19个角色命座分析、树脂与抽卡预算计算器。","inLanguage":"zh-CN","url":"https://gonglueju.com/ys/genshin-guide.html"}
+  </script>
+<!-- ===== mobile optimization ===== -->
+<style>
+html,body{overflow-x:hidden}
+@media (max-width:900px){
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border-radius:10px}
+  .table-scroll table{width:100%}
+  .table-scroll::-webkit-scrollbar{height:6px}
+  .table-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:3px}
+  .table-scroll::-webkit-scrollbar-thumb{background:#5863a8;border-radius:3px}
+  .table-scroll::after{content:"";display:block;height:1px}
+  table{font-size:12px !important}
+  th,td{padding:7px 8px !important}
+}
+@media (max-width:420px){
+  table{font-size:11px !important}
+  th,td{padding:6px 7px !important}
+}
+.tbl-hint{display:none;font-size:11px;color:#9ba4c4;margin:6px 0 -8px;padding-left:2px}
+@media (max-width:900px){.tbl-hint{display:block}}
+</style>
+<script>
+(function(){
+  function wrapTables(){
+    var tables=document.querySelectorAll('table');
+    for(var i=0;i<tables.length;i++){
+      var t=tables[i];
+      var p=t.parentElement;
+      if(!p) continue;
+      if(p.classList && p.classList.contains('table-scroll')) continue;
+      var ox='';
+      try{ ox=window.getComputedStyle(p).overflowX; }catch(e){}
+      if(ox==='auto'||ox==='scroll') continue;
+      var cols=t.querySelectorAll('thead th').length;
+      if(!cols){ var tr=t.querySelector('tr'); cols=tr?tr.children.length:0; }
+      var wrap=document.createElement('div');
+      wrap.className='table-scroll';
+      p.insertBefore(wrap,t);
+      wrap.appendChild(t);
+      if(cols>=4){ t.style.minWidth=(cols*118)+'px'; }
+      var hint=document.createElement('div');
+      hint.className='tbl-hint';
+      hint.textContent='← 左右滑动查看完整表格 →';
+      wrap.parentNode.insertBefore(hint,wrap);
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',wrapTables);
+  }else{ wrapTables(); }
+})();
+</script>
+
+<!-- ===== mobile header fix ===== -->
+<style>
+@media (max-width:640px){
+  header{display:block !important}
+  header .r{margin-top:8px;text-align:left !important;max-width:100%}
+  header h1,header .s{max-width:100%;overflow-wrap:anywhere}
+}
+</style>
+
+<style>
+@media (max-width:900px){
+  .bar,.callout,.callout.warn,.callout.danger,.chamber .key,p,.p,.desc,.s,.meta,header .r{overflow-wrap:anywhere;word-break:break-word}
+  .bar *, .callout *{max-width:100%}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">版本 7.3 · 更新于 2026-12-11</span>
+    <h1>原神攻略手册</h1>
+    <p class="sub">面向萌新与回归旅行者的实用攻略：7.3 版本要点、30 天开荒路线、元素反应全表（含月曜 / 星烁新体系）、平民与主流配队、圣遗物与树脂规划，外加两个小工具。</p>
+    <p class="meta">数据来源：官方前瞻与社区攻略整理，具体数值请以游戏内实际表现为准。</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#version">7.3 版本</a>
+    <a href="#start">开荒路线</a>
+    <a href="#daily">每日清单</a>
+    <a href="#reaction">元素反应</a>
+    <a href="#team">配队</a>
+    <a href="#abyss">深渊 12 层</a>
+    <a href="#chars">角色面板</a>
+    <a href="#const">命座分析</a>
+    <a href="#build">养成</a>
+    <a href="#resin">树脂</a>
+    <a href="#gacha">抽卡</a>
+    <a href="#pit">避坑</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 7.3 版本 ============ -->
+<section id="version">
+  <h2><span class="dot"></span>7.3「她所眷爱的世界」速览</h2>
+  <p class="lead">12 月 16 日上线，主线推进到至冬终章，冰之女皇进池。想跟进度的话，先记住下面几个时间点。</p>
+
+  <div class="callout warn">
+    <b>关于前瞻兑换码</b>
+    7.3 前瞻的三组兑换码（共 300 原石）已在 <b>12 月 7 日 12:00 过期</b>。网上还在流传的"最新兑换码"基本是失效码或引流码，别白跑一趟。停服维护补偿（通常 300 原石起）到时在游戏内邮箱领取，不用兑换码。
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">卡池安排</h3>
+      <div class="kv"><b>上半</b><span>安娜丝塔夏（冰·弓）＋ 达妮卡（雷·双手剑），12/16 – 1/6</span></div>
+      <div class="kv"><b>下半</b><span>尼可（火）＋ 法尔伽（风）复刻</span></div>
+      <div class="kv"><b>武器池</b><span>五星弓「银昼」、五星双手剑「春潮」</span></div>
+      <div class="kv"><b>新圣遗物</b><span>肇史之遗（冰伤暴击 + 星烁增伤）、遥天奉翠华引（充能 + 战技/爆发增伤）</span></div>
+      <div class="kv"><b>新敌人</b><span>周本「永恒超验统辖矩阵」、世界首领「嵌合海盘兽」</span></div>
+      <div class="kv"><b>其他</b><span>魔神任务第七幕「致无垢的黎明」＋ 第八幕；冰宫密令·其三（送名片与星锋剑外观）</span></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">活动日历（重点是别漏限时）</h3>
+      <div class="tbl-wrap" style="box-shadow:none;border:none">
+        <table>
+          <tr><th>开放</th><th>活动</th><th>奖励 / 提醒</th></tr>
+          <tr><td>12/18</td><td>找不同</td><td>420 原石，<b>12/28 结束</b>，纯观察不占练度，先清</td></tr>
+          <tr><td>12/31</td><td>风之歌与花之名</td><td>920 原石 + <b>四星双手剑「炎烈狮牙」</b>，活动限定，错过永久没有</td></tr>
+          <tr><td>1/8</td><td>自走棋</td><td>420 原石，策略类，可碎片时间打</td></tr>
+          <tr><td>1/18</td><td>圣遗物双倍</td><td>版本末冲刺，正好清浓缩树脂</td></tr>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--sub);margin-top:10px">推荐顺序：先做 12/18 的短活动 → 大活动一开就推 → 双倍期间刷圣遗物。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">抽卡建议（个人观点）</h3>
+    <ul class="tight">
+      <li><b>安娜丝塔夏</b>是体系核心，不是通用输出。她有"自己站场"和"把力量分给队友"两种形态，已有星烁（冰雷/冰风）体系的号收益明显更高，纯新号从零搭星烁队成本偏高。</li>
+      <li><b>达妮卡</b>是雷系盾辅，提供护盾、队伍增益并降冰雷抗。缺生存位的号抽她，提升最直接——活着才有输出。</li>
+      <li>两个新五星同在上半，<b>想全拿要备两份保底</b>。只抽一个的话，先想清楚自己缺的是输出还是生存。</li>
+      <li>新角色材料来自新周本和新首领，<b>版本一开抢材料比抽卡更影响体验</b>，开服当天优先推主线解锁周本。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 开荒路线 ============ -->
+<section id="start">
+  <h2><span class="dot"></span>新手开荒 30 天路线</h2>
+  <p class="lead">核心原则只有两条：<b>主线优先</b>、<b>资源集中</b>。下面按阶段拆。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">第 1–7 天 · AR 1–20：认路</h3>
+      <ul class="tight">
+        <li>跟着魔神任务走，别急着满世界乱跑。主线解锁深境螺旋、纪行、尘歌壶等关键功能，经验也最肥。</li>
+        <li>开地图的优先级：<b>传送锚点 &gt; 七天神像 &gt; 宝箱</b>。锚点全开，跑图效率翻倍。</li>
+        <li>神瞳看到就顺手捡，供奉神像提升体力上限，爬山和飞行都轻松。</li>
+        <li>原石先攒着，别乱抽常驻池。相遇之缘（蓝球）只能抽常驻，纠缠之缘（粉球）才是限定池用。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">第 8–14 天 · AR 20–30：凑出第一队</h3>
+      <ul class="tight">
+        <li>确定 <b>1 个主 C + 1 个副 C/辅助 + 1 个奶或盾 + 1 个灵活位</b>，资源全砸这四个。</li>
+        <li>香菱（深渊 3-3 免费）是全游戏最强后台火；班尼特能奶能加攻；行秋挂水减伤。这三个练了不亏。</li>
+        <li>树脂只花在地脉花（摩拉 / 经验书）和周本上，<b>这个阶段碰圣遗物本就是浪费</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">第 15–21 天 · AR 30–40：补深度</h3>
+      <ul class="tight">
+        <li>推主线到稻妻，之后按须弥 → 纳塔 → 至冬的顺序开。</li>
+        <li>刷天赋书（每种书固定两天开放，周日全开），把主 C 拉到 80/90。</li>
+        <li>锻造四星武器：绝弦、匣里灭辰、铁蜂刺等免费锻造武器，前期常常不输五星。</li>
+        <li>每周打 2–3 次圣遗物秘境熟悉副词条机制，但别梭哈。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">第 22–30 天 · AR 40–45：冲线</h3>
+      <ul class="tight">
+        <li><b>AR 45 是最关键的里程碑</b>：圣遗物秘境开始必掉五星。脆弱树脂留到这时候用。</li>
+        <li>按主 C 的元素选定主刷秘境，用浓缩树脂刷（40 树脂 = 2 次）。</li>
+        <li>开始打深渊 9 层。新手能拿 24 星就是巨大成就，别一上来就硬刚 12 层。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">各阶段树脂怎么花</h3>
+    <div class="tbl-wrap" style="box-shadow:none;border:none">
+      <table>
+        <tr><th>冒险等阶</th><th>树脂花在哪</th><th>别做什么</th></tr>
+        <tr><td>1 – 44</td><td>地脉之花（摩拉 + 经验书）、周本</td><td>圣遗物秘境（五星出率极差）</td></tr>
+        <tr><td>45 – 50</td><td>圣遗物秘境 80 树脂 + 周本 40 树脂</td><td>多个秘境平均撒</td></tr>
+        <tr><td>50+</td><td>主刷圣遗物秘境 + 天赋书 + 周本</td><td>每个秘境都刷一遍</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话记住三个大坑</b>
+    ① AR 45 前刷圣遗物；② 把资源摊给 10 个角色（4 个练到 80 远胜 10 个练到 40）；③ 用原石抽常驻池。
+  </div>
+</section>
+
+<!-- ============ 每日清单 ============ -->
+<section id="daily">
+  <h2><span class="dot"></span>每日上线清单</h2>
+  <p class="lead">勾选状态会保存在本机浏览器里。全部做完大概半小时。</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)">
+      <span>今日进度</span><span id="progTxt">0 / 8</span>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div id="checklist">
+      <label class="check"><input type="checkbox" data-k="d1"><span>领取每日委托奖励（4 个委托 + 凯瑟琳处交付，给原石）</span></label>
+      <label class="check"><input type="checkbox" data-k="d2"><span>清树脂（优先天赋书 / 突破材料，别让它溢出）</span></label>
+      <label class="check"><input type="checkbox" data-k="d3"><span>用掉浓缩树脂（合成的别囤过夜）</span></label>
+      <label class="check"><input type="checkbox" data-k="d4"><span>检查周本（每周首通有额外奖励，别浪费）</span></label>
+      <label class="check"><input type="checkbox" data-k="d5"><span>收派遣 / 洞天宝钱</span></label>
+      <label class="check"><input type="checkbox" data-k="d6"><span>看一眼限时活动（活动奖励过期就没了）</span></label>
+      <label class="check"><input type="checkbox" data-k="d7"><span>顺手捡神瞳 / 开锚点（跑图时顺路）</span></label>
+      <label class="check"><input type="checkbox" data-k="d8"><span>邮箱 / 纪行 / 商城兑换看一眼</span></label>
+    </div>
+    <button class="btn ghost" id="resetBtn" style="margin-top:12px">重置今日</button>
+  </div>
+</section>
+
+<!-- ============ 元素反应 ============ -->
+<section id="reaction">
+  <h2><span class="dot"></span>元素反应全表</h2>
+  <p class="lead">原神战斗的核心是元素反应，不是角色星级。先把常用的两三个搞明白就够前期用。</p>
+
+  <h3>基础反应</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>反应</th><th>组合</th><th>效果</th><th>常见用途</th></tr>
+      <tr><td><b>蒸发</b></td><td><span class="tag t-fire">火</span> + <span class="tag t-water">水</span></td><td>本次伤害 ×1.5（水打火）或 ×2.0（火打水）</td><td>火 C 配行秋 / 夜兰，伤害直接翻倍</td></tr>
+      <tr><td><b>融化</b></td><td><span class="tag t-fire">火</span> + <span class="tag t-ice">冰</span></td><td>×1.5（冰打火）或 ×2.0（火打冰）</td><td>火 C 融化队、冰 C 打火</td></tr>
+      <tr><td><b>冻结</b></td><td><span class="tag t-water">水</span> + <span class="tag t-ice">冰</span></td><td>冻住敌人；冻住的敌人受钝击会碎冰</td><td>永冻队，控场清杂兵</td></tr>
+      <tr><td><b>超导</b></td><td><span class="tag t-ice">冰</span> + <span class="tag t-elec">雷</span></td><td>范围冰伤，<b>降低敌人 40% 物理抗性</b></td><td>物理队（雷泽、优菈）必备</td></tr>
+      <tr><td><b>感电</b></td><td><span class="tag t-water">水</span> + <span class="tag t-elec">雷</span></td><td>持续电伤，会在敌人间连锁跳动</td><td>对群、2–3 只怪时输出爆炸</td></tr>
+      <tr><td><b>超载</b></td><td><span class="tag t-fire">火</span> + <span class="tag t-elec">雷</span></td><td>爆炸范围伤害，击飞小怪</td><td>清杂、破岩盾</td></tr>
+      <tr><td><b>扩散</b></td><td><span class="tag t-wind">风</span> + 任意</td><td>把元素扩散出去造成范围伤害，<b>配合风套减抗</b></td><td>万叶 / 砂糖核心机制</td></tr>
+      <tr><td><b>结晶</b></td><td><span class="tag t-rock">岩</span> + 火/水/雷/冰</td><td>产生晶片，拾取获得对应元素护盾</td><td>岩系自带生存</td></tr>
+      <tr><td><b>燃烧</b></td><td><span class="tag t-fire">火</span> + <span class="tag t-grass">草</span></td><td>持续火伤</td><td>草火队挂火</td></tr>
+      <tr><td><b>绽放</b></td><td><span class="tag t-grass">草</span> + <span class="tag t-water">水</span></td><td>生成草原核，遇火<b>烈绽放</b>、遇雷<b>超绽放</b></td><td>超绽放是平民最强解之一</td></tr>
+      <tr><td><b>激化</b></td><td><span class="tag t-grass">草</span> + <span class="tag t-elec">雷</span></td><td>使目标进入激化态，后续草/雷伤害提升</td><td>艾尔海森、赛诺等激化队</td></tr>
+    </table>
+  </div>
+
+  <h3>新增体系：月曜反应 <span class="tag t-new">6.x 起</span></h3>
+  <div class="card">
+    <p style="font-size:14px">队伍里有「月兆」角色（如哥伦比娅）时，<b>感电、绽放、水结晶</b>会被转化为对应的<b>月感电 / 月绽放 / 月结晶</b>。三者的共同特点：</p>
+    <ul class="tight">
+      <li>伤害<b>可以暴击</b>，吃角色的双暴属性；</li>
+      <li><b>无视敌人防御力</b>，所以打高防怪特别有效；</li>
+      <li>不吃传统的元素伤害加成（杯子、芙宁娜大招那类），有独立的增伤方式；</li>
+      <li>队伍里凑够两名月兆角色可进入「月兆·满辉」，进一步放大伤害。</li>
+    </ul>
+    <p style="font-size:14px;margin-top:8px">对老角色来说，月曜队是<b>补强手段</b>而非唯一最优解；但如果你打算抽月兆角色，就得按它的规则重新堆属性（精通、充能、生命各有用处，不再只看攻击力）。</p>
+  </div>
+
+  <h3>新增体系：星烁反应 <span class="tag t-new">7.0 起</span></h3>
+  <div class="card">
+    <p style="font-size:14px">冰 + 风 = <b>星扩散</b>；冰 + 雷 = <b>星超导</b>。触发需要队伍里有特定角色（桑多涅、奥黛塔等），或者让旅行者去至冬的七天神像解锁冰元素力——<b>冰主可以打出全部星烁反应</b>，是零成本入门的钥匙。</p>
+    <ul class="tight">
+      <li><b>星扩散</b>：生成「星辉风旋」，场上最多一个。风旋生成后 3 秒自动引爆，连续触发会升级、扩大范围、提高伤害；叠到 6 次会立刻引爆。适合清群怪。</li>
+      <li><b>星超导</b>：记录冰/雷附着次数，每 4 秒结算一次层数（上限 12 层）。层数越高，冰雷元素伤害加成越高（最高约 40%），星超导反应系数最高到 ×2.0。<b>打单体 BOSS 的核心</b>。</li>
+      <li><b>探索用途</b>：风旋引爆后角色能高跳，爬高跨障碍很好用；星辉棱晶虚影可以提供保暖等效果。在至冬打怪时还能干扰敌人技能、让护盾更容易破。</li>
+    </ul>
+    <div class="callout" style="margin-bottom:0">
+      <b>实战要点</b>
+      星烁反应和月曜一样<b>可以暴击、无视防御</b>，但不受普通增伤加成。星超导是按"附着次数"叠层的，所以<b>高频挂雷/挂冰的角色（八重神子、菲谢尔）收益很高</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 配队 ============ -->
+<section id="team">
+  <h2><span class="dot"></span>配队思路与推荐阵容</h2>
+  <p class="lead">配队公式：<b>1 个输出核心 + 2 个辅助 + 1 个生存位</b>。低配号打不满深渊，多数不是练度问题，而是循环断了、buff 覆盖不到爆发期。</p>
+
+  <h3>平民 / 零氪四套（成本极低，练好能满星）</h3>
+  <div class="grid g2">
+    <div class="team">
+      <div class="name">雷国队 <span class="tag t-elec">雷</span><span class="tag t-fire">火</span><span class="tag t-water">水</span></div>
+      <div class="members"><span class="member five">雷神</span><span class="member four">香菱</span><span class="member four">班尼特</span><span class="member four">行秋</span></div>
+      <p>从 1.0 用到现在的常青树。雷神负责充能和爆发，行秋挂水、香菱后台火打蒸发，班尼特加攻回血。充能刚好能转上下一轮，没有输出空窗。</p>
+      <div class="lvl">武器：雷神带满精炼「渔获」，香菱匣里灭辰，班尼特原木刀，行秋祭礼剑——全队零抽卡成本。没雷神可换满命雷泽。</div>
+    </div>
+    <div class="team">
+      <div class="name">超绽放队 <span class="tag t-grass">草</span><span class="tag t-water">水</span><span class="tag t-elec">雷</span></div>
+      <div class="members"><span class="member four">草主 / 纳西妲</span><span class="member four">行秋</span><span class="member four">久岐忍</span><span class="member four">菲谢尔</span></div>
+      <p>草水生成草原核，久岐忍挂雷触发超绽放追踪弹，菲谢尔补后台雷。对群极强，操作简单，对环境适配性高。短板是打高血量单体 BOSS 偏慢。</p>
+      <div class="lvl">平民首选的"种门"。久岐忍堆精通即可，不用刷极品圣遗物。</div>
+    </div>
+    <div class="team">
+      <div class="name">国家队 <span class="tag t-fire">火</span><span class="tag t-water">水</span><span class="tag t-wind">风</span></div>
+      <div class="members"><span class="member four">班尼特</span><span class="member four">香菱</span><span class="member four">行秋</span><span class="member four">砂糖</span></div>
+      <p>班尼特加攻加奶，香菱旋火轮吃满加成打蒸发，行秋脱手挂水，砂糖聚怪减抗并共享精通。泛用性封顶，零氪第一优先级。</p>
+      <div class="lvl">注意：香菱开大瞬间会"锁定面板"，所以<b>班尼特要先开大，香菱再开大</b>，伤害才吃满。</div>
+    </div>
+    <div class="team">
+      <div class="name">低配永冻队 <span class="tag t-ice">冰</span><span class="tag t-water">水</span></div>
+      <div class="members"><span class="member four">凯亚</span><span class="member four">砂糖</span><span class="member four">罗莎莉亚</span><span class="member four">芭芭拉</span></div>
+      <p>开服就能凑齐的免费队。凯亚堆暴击攻击，砂糖精通聚怪，芭芭拉挂水加奶。成型快、练度要求低、容错率高，清群怪一波带走。</p>
+      <div class="lvl">没罗莎莉亚换迪奥娜，加盾加奶更稳。</div>
+    </div>
+  </div>
+
+  <h3>当前版本主流强队</h3>
+  <div class="grid g2">
+    <div class="team">
+      <div class="name">星超导队 <span class="tag t-new">7.x 版本答案</span></div>
+      <div class="members"><span class="member five">桑多涅</span><span class="member five">奥黛塔</span><span class="member five">八重神子</span><span class="member four">砂糖 / 七七</span></div>
+      <p>桑多涅站场，奥黛塔开极星辉域，八重神子高频后台挂雷，砂糖风套减抗加精通。叠满层数后打 BOSS 爆发极高，清小怪也快。</p>
+      <div class="lvl">怕暴毙就把砂糖换成七七：稳定冰附着 + 生存，双冰还能降暴击压力。</div>
+    </div>
+    <div class="team">
+      <div class="name">月感电队 <span class="tag t-water">水</span><span class="tag t-elec">雷</span></div>
+      <div class="members"><span class="member five">那维莱特</span><span class="member five">芙宁娜</span><span class="member four">菲谢尔</span><span class="member four">砂糖</span></div>
+      <p>那维莱特重击持续输出，芙宁娜全队增伤，菲谢尔后台挂雷，砂糖减抗。循环流畅、生存压力小，<b>0 命即可满星</b>。</p>
+      <div class="lvl">7.2 深渊下半有月感电增伤时是首选。</div>
+    </div>
+    <div class="team">
+      <div class="name">火神融化队 <span class="tag t-fire">火</span><span class="tag t-ice">冰</span></div>
+      <div class="members"><span class="member five">玛薇卡</span><span class="member five">茜特菈莉</span><span class="member five">希诺宁</span><span class="member four">班尼特</span></div>
+      <p>不依赖版本 buff 的老牌强队，对单伤害高、护盾充足、操作简单。缺点是清分散小怪稍慢，需要聚怪技巧。</p>
+      <div class="lvl">没练星超导角色的老玩家，用这套打底最稳。</div>
+    </div>
+    <div class="team">
+      <div class="name">那芙万白 <span class="tag t-water">水</span></div>
+      <div class="members"><span class="member five">那维莱特</span><span class="member five">芙宁娜</span><span class="member five">枫原万叶</span><span class="member five">白术</span></div>
+      <p>零命泛用解的天花板。芙宁娜先开大再放战技叠气氛值 → 万叶长按聚怪扩散水 → 白术挂草瞬抬防暴毙 → 那维莱特开大接三次强化重击。</p>
+      <div class="lvl">手机端或手部操作一般的玩家优先做这套。</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <b>为什么你抄不了视频里的配队？</b>
+    配队要看<b>技能循环和命座</b>。行秋带祭礼剑才能重置战技，没有就得堆充能；深渊上半下半怪物不同，需要两套输出逻辑——对群用风系聚怪，对单靠元素爆发。别死记一套国家队打到底。
+  </div>
+</section>
+
+<!-- ============ 深渊 12 层 ============ -->
+<section id="abyss">
+  <h2><span class="dot"></span>深渊 12 层打法轴</h2>
+  <p class="lead">深境螺旋每半个月换一期。当期是 <b>7.2 期（11/16 – 12/16）</b>，只剩几天；<b>7.3 新一期 12 月 16 日 04:00 刷新</b>，两期都写了完整六间的机制与打法轴，方便你提前备队。</p>
+
+  <div class="callout">
+    <b>打深渊前先记住这三件事</b>
+    ① 星数按<b>单间剩余时间</b>结算，卡关直接退层重开，凹单间比硬打整层高效；<br>
+    ② 12 层满星要求每间<b>剩余时间 &gt; 420 秒（7 分钟以上）</b>，11 层前两间 300 秒、第三间 420 秒；<br>
+    ③ 「通关拿原石」和「满星」是两档。别被满星焦虑绑架，12 层满星共 200 原石 + 6 万摩拉。
+  </div>
+
+  <h3>当期：7.2 期（11/16 – 12/16，剩几天了）</h3>
+  <div class="buf">
+    <div><em>12 层 · 上半地脉</em><strong>月结晶伤害 +75%</strong><small>仅兹白、莉奈娅、哥伦比娅等月兆角色吃得到</small></div>
+    <div><em>12 层 · 下半地脉</em><strong>全队元素精通 +200</strong><small>蒸发 / 超载 / 星超导都有收益，纯物理队等于没吃</small></div>
+    <div><em>11 层</em><strong>雷伤 / 岩伤各 +60%</strong><small>娜维娅、希诺宁、千织、雷电将军直接抬一档</small></div>
+    <div><em>渊月祝福 · 凌振之月</em><strong>超导 / 星超导叠 3 层</strong><small>在敌人脚下炸一次<b>真实伤害</b>（无视防御和抗性），每 4 秒最多一次</small></div>
+  </div>
+
+  <div class="callout warn">
+    <b>本期一句话总结：上半卡「奶满血」，下半卡「高频雷」</b>
+    六只怪里五只是机制怪，不是堆伤害就能碾过去。拿上半的队伍硬打下半会超时——两半的地脉和机制完全不匹配。
+  </div>
+
+  <h4 style="font-size:15px;margin:16px 0 8px">上半三间</h4>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-1 上半</span><span class="boss">历经百战的虹彩史莱姆</span><span class="hp">约 600 万血 · 常态 55% 全抗</span></div>
+    <div class="in">
+      <div class="lbl">机制</div>
+      <ul>
+        <li>战斗中会<b>张嘴吸走当前场上角色的大招能量</b>，约 2 秒吸完，然后变成对应元素的史莱姆——免疫该元素并自挂该元素。</li>
+        <li>每 8 秒左右吸一次，有容错空间。</li>
+        <li>每次吸收元素都会加快血条下的「辉光」积累，打非免疫元素伤害也会少量积累。辉光满额后退出免疫状态，<b>全抗降到 -20%</b>，还会返还能量球。</li>
+      </ul>
+      <div class="key"><b>解法：</b>看到它开始吸能量，<b>立刻切一个非主 C 元素的角色上场</b>，让它吸成你想要的属性。月曜队直接切哥伦比娅让它变水史莱姆，方便打月结晶；星烁队切非主 C 的冰或雷。别让主 C 元素被吸走，否则全程免疫。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>它开始吸能</span><i>→</i><span>切副 C / 辅助上场</span><i>→</i><span>等它变身完成</span><i>→</i><span>切主 C 打非免疫元素</span><i>→</i><span>辉光快满时留大招</span><i>→</i><span>变大一波爆发</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-2 上半</span><span class="boss">霜夜巡天灵主（天马）</span><span class="hp">约 500 万血</span></div>
+    <div class="in">
+      <div class="lbl">机制</div>
+      <ul>
+        <li>开局和后续会进入「晦隐」状态，<b>全抗 +120%</b>。</li>
+        <li>需要累计 <b>50 次伤害</b>才能退出该状态。<b>月曜反应一次顶 6 次</b>（600% 效率），是最优解。</li>
+        <li>退出时会记录期间<b>伤害量最高的元素</b>，之后永久免疫该元素并自挂该元素。</li>
+        <li>特例：如果最高伤害来源是<b>月曜反应或物理伤害</b>，则不转化、不免疫。</li>
+      </ul>
+      <div class="key"><b>解法：</b>三条路选一条——① <b>月曜队</b>随便打，结晶 / 绽放 / 感电都行，不会被锁；② <b>物理流</b>，钟离、香菱或任意弓箭手靠高速平 A 破盾；③ <b>双色队</b>，故意让一种元素主导破盾，瘫痪后换另一种元素输出。<b>火神队千万别一股脑堆火</b>，很容易把自己锁死。</div>
+      <div class="lbl">打法轴（月曜队）</div>
+      <div class="rot"><span>开怪即打</span><i>→</i><span>高频触发月曜反应</span><i>→</i><span>快速打穿 50 次</span><i>→</i><span>瘫痪 + 全抗降低</span><i>→</i><span>交全部爆发</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-3 上半</span><span class="boss">蕴光月守宫</span><span class="hp">约 500 万血 · 本期最难</span></div>
+    <div class="in">
+      <div class="lbl">机制一：月锚岩</div>
+      <ul>
+        <li>开局直接召唤「月锚岩」，生成 <b>9 层岩盾</b>，每层需要单独击碎，<b>单次攻击最多破 1 层</b>。</li>
+        <li>击破 3 层扣本体 4% 血，9 层全破共扣 <b>20% 生命值</b>，随后 BOSS 瘫痪 6 秒。</li>
+        <li>长时间不破盾，全抗提升至 70%。</li>
+      </ul>
+      <div class="lbl">机制二：蕴光之茧（debuff）</div>
+      <ul>
+        <li>BOSS 瘫痪结束起身后，给全队施加 debuff：<b>扣血、暴击率 -100%、造成伤害 -50%、受到治疗 -40%</b>。</li>
+        <li>解除条件：<b>把角色血量回满</b>。解除后反而获得增益：暴击率 +15%、伤害 +50%，并使 BOSS 岩抗回到正常水平。</li>
+        <li>只要解除任意一名角色的茧，就能破掉 BOSS 的强化状态。</li>
+        <li>约 55 秒后会再次触发。一直破不掉，BOSS 全抗再 +60% 并放高额伤害。</li>
+      </ul>
+      <div class="key"><b>解法：</b>破盾推荐<b>大剑、岩伤、超载</b>（凝光、金珀凝光这类高频钝击也行）。钟离长 E 单次只破一层，效果差。<b>队伍里必须带奶妈</b>，而且<b>破盾前别把奶的技能交完</b>——留到 debuff 阶段抬血。可以用大招无敌帧躲技能，但那样拿不到角色增益。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>开局集火破 9 层岩盾</span><i>→</i><span>BOSS 瘫痪 6 秒，爆发</span><i>→</i><span>起身全队中茧</span><i>→</i><span>奶妈抬满主 C 血量</span><i>→</i><span>拿 15% 暴击 + 50% 增伤</span><i>→</i><span>继续输出</span></div>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">下半三间</h4>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-1 下半</span><span class="boss">浪涛锚定者</span><span class="hp">70% 水抗 · -10% 雷抗</span></div>
+    <div class="in">
+      <div class="lbl">机制</div>
+      <ul>
+        <li>开局直接豪饮，交替执行豪饮 / 普通饮水来积攒<b>奋勇值</b>。开局就有 96% 进度。</li>
+        <li>奋勇值拉满进入奋勇状态：<b>全抗暴涨 90%</b>，攻击伤害大幅提升。</li>
+        <li><b>星烁反应可以直接打断豪饮动作</b>，阻止奋勇值上涨。</li>
+        <li>雷伤削减奋勇值并累积电击麻痹条。效率比例：<b>无附着雷伤 : 附着雷伤 : 星超导雷伤 = 1 : 2.5 : 12.5</b>。</li>
+        <li>电击条叠满，BOSS 短暂麻痹瘫痪。</li>
+      </ul>
+      <div class="key"><b>解法：</b><b>高频雷是通关密码。</b>带双雷比单雷破盾效率高一大截。抓它抬桶喝酒的瞬间灌雷附着，别等它叠满奋勇再动手。带水 C 相当于给它洗澡（70% 水抗），要带减抗手段。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>开场直接铺雷</span><i>→</i><span>盯它抬桶的瞬间</span><i>→</i><span>雷 + 星超导灌满电击条</span><i>→</i><span>麻痹瘫痪，爆发</span><i>→</i><span>全程保持冰雷附着不断</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-2 下半</span><span class="boss">游雪的护刃</span><span class="hp">常态 50% 冰抗</span></div>
+    <div class="in">
+      <div class="lbl">机制</div>
+      <ul>
+        <li>血量压到约 80% 时会生成<b>冰棺护盾</b>，常规直伤打不动。</li>
+        <li>破盾用<b>星烁反应或高频火</b>效率最高；挂星烁后雷、风破盾效率提升 300%。火、雷也能破。</li>
+        <li>破盾成功：BOSS 损失 <b>20% 血量</b>，瘫痪 10 秒，全抗 -50%。</li>
+        <li><b>破盾失败：BOSS 回复约 20% 生命值</b>，并释放多段高额追击，生存压力巨大。</li>
+      </ul>
+      <div class="key"><b>解法：</b><b>给破盾阶段预留元素附着技能</b>，别把技能交空。<b>不要用桑多涅重击这类直伤硬刮</b>——破不了盾它就回血，等于白打。尽量避免带冰、水主 C。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>常态正常输出</span><i>→</i><span>血量接近 80% 时留技能</span><i>→</i><span>冰棺一出现立刻星烁 / 高频火破盾</span><i>→</i><span>瘫痪 10 秒 + 全抗 -50%</span><i>→</i><span>倾泻全部爆发</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-3 下半</span><span class="boss">恒常机关阵列</span><span class="hp">纯对单打桩 · 无元素限制</span></div>
+    <div class="in">
+      <div class="lbl">机制</div>
+      <ul>
+        <li>老朋友了，没有元素限制，生存压力低，主要考验输出、转火和斩杀线把控。</li>
+        <li>血量降到约 33% <b>锁血</b>（血条到「恒」字左端即为临界点），进入无敌并召唤 4 只遗迹机兵。</li>
+        <li>找到<b>脚下带光圈的</b>那只击杀，本体瘫痪、重新开放输出窗口。</li>
+      </ul>
+      <div class="key"><b>解法：</b><b>别把伤害平均分给 4 只</b>，只打带标记的那只。近战打本体时攻击三角凸起部位，避免丢伤害；别站太远，会触发滚动冲撞浪费时间。</div>
+      <div class="lbl">手动拉分身技巧（近战适用，远程不用操作）</div>
+      <ul>
+        <li><b>三角铁</b>（最脆）：立刻跑到外侧，把分身和本体置于自己同一侧贴紧，分身大概率后撤。练度不足可以重开凹这个分身。</li>
+        <li><b>螃蟹</b>（最肉）：站在本体远离螃蟹的一侧，大概率触发泰山压顶跳向你。练度不够建议重开避开。</li>
+        <li><b>水母</b>：靠近本体，水母会自己向你靠近。</li>
+        <li><b>蛇</b>：和螃蟹操作一致，站本体另一侧引诱钻地突进。</li>
+      </ul>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>全力对单输出</span><i>→</i><span>临近锁血提前收手、充满能量</span><i>→</i><span>锁血后只打带光圈的机兵</span><i>→</i><span>本体瘫痪，倾泻剩余循环</span></div>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">当期配队作业</h4>
+  <div class="teamrow">
+    <div class="t">
+      <h4>上半 · 月曜队（最省心）</h4>
+      <div class="m"><span class="five">兹白</span><span class="five">莉奈娅</span><span class="five">哥伦比娅</span><span>叶洛亚</span></div>
+      <p>月结晶轮椅队。吃满 +75% 增伤，12-2 的 50 次破盾效率是普通攻击的 6 倍，12-3 带奶妈应对蕴光之茧。</p>
+    </div>
+    <div class="t">
+      <h4>上半 · 没练月结晶</h4>
+      <div class="m"><span class="five">娜维娅 / 诺艾尔</span><span class="five">莉奈娅</span><span class="five">哥伦比娅</span><span class="five">芙宁娜</span></div>
+      <p>或走纳塔战舰：玛薇卡 + 茜特菈莉 + 希诺宁 + 班尼特。缺破盾位可补娜维娅、一斗、重云。</p>
+    </div>
+    <div class="t">
+      <h4>下半 · 星超导（吃满精通）</h4>
+      <div class="m"><span class="five">米提亚</span><span class="five">奥黛塔</span><span>瓦列里</span><span>砂糖</span></div>
+      <p>米提亚 + 奥黛塔 + 瓦列里 + 砂糖。砂糖吃满 +200 精通收益。没米提亚换桑多涅 + 八重 / 菲谢尔 + 奥黛塔 + 瓦列里。</p>
+    </div>
+    <div class="t">
+      <h4>下半 · 低配兜底</h4>
+      <div class="m"><span>冰主</span><span>菲谢尔</span><span>砂糖</span><span>久岐忍</span></div>
+      <p>全四星也能打，只是练度要求更高。冰主去至冬七天神像解锁冰元素后，可以打出全部星烁反应。</p>
+    </div>
+  </div>
+
+  <div class="callout danger" style="margin-top:14px">
+    <b>当期六个坑，避开就很简单</b>
+    ① 用纯色队打虹彩史莱姆，主 C 元素被吸走全程免疫；<br>
+    ② 火神队在 12-2 一股脑堆火，把自己锁成火免疫；<br>
+    ③ 12-3 上半破盾前把奶技能交完，中茧后没人抬血；<br>
+    ④ 12-3 上半指望钟离长 E 破 9 层岩盾（单次只破一层）；<br>
+    ⑤ 12-1 下半等浪涛锚定者叠满奋勇才动手；<br>
+    ⑥ 12-2 下半用直伤硬刮冰棺，破不了盾它就回 20% 血。
+  </div>
+
+  <h3>下期：7.3 期（12 月 16 日 04:00 – 1 月 16 日）</h3>
+  <div class="callout warn">
+    <b>关于可信度，先说明白</b>
+    <b>地脉异常和渊月祝福</b>来自官方版本更新说明，可信。<b>怪物阵容</b>目前只有社区整理（12/16 才开层），未开层前以游戏内实际为准；但<b>下面每只怪的机制细节</b>都有官方更新说明、米游社百科或往期深渊实战攻略佐证，可以放心提前练对策。<br>
+    现在准备正好——<b>7.3 是版本末 + 冰之女皇进池</b>，别等上线被环境恶心到再临时凑队。
+  </div>
+
+  <div class="buf">
+    <div><em>12 层 · 上半地脉</em><strong>星烁反应伤害 +75%</strong><small>桑多涅、奥黛塔、安娜丝塔夏的春天</small></div>
+    <div><em>12 层 · 下半地脉</em><strong>当前站场角色风伤 +75%</strong><small><b>只算场上那个</b>，后台风伤不吃</small></div>
+    <div><em>11 层</em><strong>冰伤 / 风伤各 +60%</strong><small>和当期完全不同的方向</small></div>
+    <div><em>渊月祝福 · 霰烁之月</em><strong>星超导 / 星扩散叠 6 层</strong><small>在敌人位置炸一次<b>真实伤害</b>，每 6 秒最多一次</small></div>
+  </div>
+
+  <div class="callout">
+    <b>下期一句话总结：上半卡「星烁破盾」，下半卡「站场风 C + 护盾」</b>
+    好消息是这期<b>难度不大</b>——六间里没有强制卡死的机制，伤害要求不高，主要看配队思路对不对。
+  </div>
+
+  <h4 style="font-size:15px;margin:16px 0 8px">上半三间</h4>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-1 上半</span><span class="boss">嵌合翼骏狮</span><span class="hp">50% 雷抗 · 50% 风抗 · 至冬 40 体首领</span></div>
+    <div class="in">
+      <div class="lbl">机制：「唤雷」与「驱风」交替</div>
+      <ul>
+        <li><b>唤雷阶段</b>：展开雷元素护罩，<b>冰 / 火 / 草破盾效率高</b>。期间受星烁反应会引爆它的雷剑，<b>额外削掉约三分之一护盾</b>。</li>
+        <li>破盾成功：<b>瘫痪 12 秒，全抗 -50%</b>。</li>
+        <li><b>驱风阶段</b>：绕场飞半圈，落地后吐息横扫正面场地——<b>站两侧或身后可规避</b>。扫射完开始蓄力，场上生成风球。</li>
+        <li>用<b>火 / 水 / 冰 / 雷染色其中 3 个风球</b>，或用<b>星烁直接攻击本体</b>，都能打断：扣 15% 生命值，<b>瘫痪 16 秒，全抗 -50%</b>。</li>
+      </ul>
+      <div class="key"><b>解法：</b>配队重点只考虑<b>一阶段破雷盾</b>——二阶段没有护盾，可以直接打本体。星烁队在这里是双重收益（既破雷盾又能打断风球）。别带雷、风主 C，50% 抗性摆在那。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>唤雷开盾</span><i>→</i><span>冰/火/草破盾（星烁额外削 1/3）</span><i>→</i><span>瘫痪 12 秒，爆发</span><i>→</i><span>驱风飞行，站两侧躲吐息</span><i>→</i><span>染色 3 个风球或星烁打本体</span><i>→</i><span>再瘫痪 16 秒</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-2 上半</span><span class="boss">不灭衍生造物</span><span class="hp">火元素 · 常态火抗高 · 奥黛塔突破材料来源</span></div>
+    <div class="in">
+      <div class="lbl">机制：命耀之姿 + 复生护盾</div>
+      <ul>
+        <li>开战十几秒后消耗 <b>18% 生命值</b>进入「命耀之姿」，展开 <b>9 层生命护罩</b>，每层等价 2% 生命上限。<b>不可跨层破坏</b>——单次攻击再高也只能打掉一层。</li>
+        <li>护罩期间部分技能转为火元素伤害，<b>它命中你一次就回 3% 生命</b>（伤害被护盾吸收或被无敌帧躲掉则不回）。</li>
+        <li>开罩 40 秒后施放「茹焰灼华」，回复 15% 生命并移除护罩。总回复量不超过 18%，即<b>最多回到开盾前的血量</b>。</li>
+        <li>护罩被击破后<b>全抗大幅下降</b>，但不会瘫痪；15 秒后重新开罩（第 2 次起盾量衰减）。</li>
+      </ul>
+      <div class="key"><b>星烁是唯一克制手段：</b>受星烁反应影响时，它一切回血行为都会被<b>立即反噬等量生命</b>（等于没回），且开罩时<b>直接倒扣 2 层</b>并让它提前落地。<br><b>不带星烁的后果：</b>常规冰、雷、风反应只能慢慢磨盾，它打你又回血，越打血越多。<b>纯火队别来</b>，火抗高破盾极慢。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>它飞起来开罩</span><i>→</i><span>高频星烁攻击（每次倒扣 2 层）</span><i>→</i><span>9 层逐层击破</span><i>→</i><span>全抗大幅下降，倾泻爆发</span><i>→</i><span>15 秒后它再开罩，循环</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-3 上半</span><span class="boss">嵌合兽怪箭士</span><span class="hp">40% 冰 / 草 / 岩抗 · -20% 火抗</span></div>
+    <div class="in">
+      <div class="lbl">机制：发光根须</div>
+      <ul>
+        <li>它站原地拉弓射箭雨时全抗会提高，同时在场地召唤 <b>2 根发光根须</b>。</li>
+        <li><b>任意攻击命中根须即可破除</b>，不挑元素不挑类型。破除后本体<b>虚弱 13 秒，全抗 -50%</b>。</li>
+        <li>之后它还会遁地并再次生成根须，<b>打掉又会瘫痪</b>——这是可以反复利用的输出窗口。</li>
+        <li>正常根须的弱点位置比角色高，部分近战打不着；<b>受星烁影响召唤的根须高度减半</b>，单手剑普攻都能打中。</li>
+      </ul>
+      <div class="key"><b>解法：</b>这间是三间里最轻松的——<b>看到根须就打</b>，别站桩硬刮。它本身伤害不高，火抗是负的，火 C 收益最好。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>正常输出</span><i>→</i><span>它开始射箭雨 + 出根须</span><i>→</i><span>转火打掉 2 根根须</span><i>→</i><span>虚弱 13 秒 + 全抗 -50%，爆发</span><i>→</i><span>遁地后重复</span></div>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">下半三间</h4>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-1 下半</span><span class="boss">开眼者</span><span class="hp">常态 10% 抗性 · 监测态全抗 +80%</span></div>
+    <div class="in">
+      <div class="lbl">机制：元素监测 → 元素星</div>
+      <ul>
+        <li>血条右下角出现圆形计数器时进入<b>监测状态，全抗 +80%</b>，开始<b>记录攻击它的元素</b>。</li>
+        <li>第 1 次：<b>5 次水 / 火 / 冰 / 雷</b>攻击即可充满。间隔数秒后开始第 2 次——<b>如果和第 1 次是同一种元素，需要 15 次</b>。</li>
+        <li>两次记录完成后 BOSS 飞天，在脚下生成 <b>2 颗元素星</b>，分别附着两次记录的元素。</li>
+        <li>星的血量：<b>异元素最低，同元素接近 3 倍</b>；如果完全没记录到元素，则无附着且 BOSS 全抗变成 140%。</li>
+        <li>摧毁元素星：<b>首颗扣 BOSS 6% 生命，第二颗扣 18%</b>。星的伤害可以触发元素反应。</li>
+      </ul>
+      <div class="key"><b>解法：</b><b>第 1 次记录用一种元素，第 2 次故意换另一种</b>——只需 3 次就能记录成功，比一直用同元素省太多时间。<br>打星时<b>让两颗星互相反应</b>收益更高：比如让 BOSS 挂冰、双火打融化，或水火 / 冰火组合，星的血量会因为增幅反应大幅降低。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>监测开始</span><i>→</i><span>用元素 A 打 5 次</span><i>→</i><span>换元素 B 打 3 次</span><i>→</i><span>BOSS 飞天出 2 颗星</span><i>→</i><span>用互相反应的元素打星</span><i>→</i><span>扣 6% + 18% 血后正常输出</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-2 下半</span><span class="boss">历经百战的凛狼</span><span class="hp">70% 冰抗 · 50% 风抗 · 本间最需要注意</span></div>
+    <div class="in">
+      <div class="lbl">机制：先祖狼魂（规则盾）</div>
+      <ul>
+        <li>进机制后<b>全抗 +100%</b>，在身边召唤一只带特殊冰元素护盾的「先祖狼魂」。</li>
+        <li><b>狼魂无法用直伤命中</b>——只能用<b>扩散火或扩散雷</b>击破它的护盾。<b>火扩散 6 次 / 雷扩散 12 次</b>。</li>
+        <li>所以队伍里必须同时有：<b>火或雷的附着元素 + 风元素触发扩散</b>。少一个都破不了。</li>
+        <li>破盾成功：BOSS 扣血（破盾期间我方造成的 <b>50% 火伤 + 50% 风伤 + 10% 其他伤害</b>），<b>瘫痪 8–13 秒，全抗降至 -70%</b>。</li>
+        <li><b>记住首次破盾的时间点</b>——约 50 秒后会再次召唤狼魂，提前备好风辅技能。</li>
+      </ul>
+      <div class="key"><b>解法：</b>这是<b>规则盾，不是数值盾</b>——元素直伤再高也破不了，只能靠扩散。火扩散比雷扩散快一倍，<b>优先火 + 风组合</b>。风辅的技能要留着破盾用，别在常规输出时交完。祭礼系列武器在这里很有用。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>BOSS 召狼魂，全抗 +100%</span><i>→</i><span>挂火 + 风扩散，火扩散 6 次</span><i>→</i><span>破盾，瘫痪 + 全抗 -70%</span><i>→</i><span>倾泻全部爆发</span><i>→</i><span>记时间，约 50 秒后留风辅技能</span></div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">12-3 下半</span><span class="boss">古岩龙蜥</span><span class="hp">老朋友 · 盾反机制</span></div>
+    <div class="in">
+      <div class="lbl">机制：原岩喷吐 → 盾反</div>
+      <ul>
+        <li>起身前抗性很高，起身后<b>岩元素和自身元素对应抗性较高</b>。</li>
+        <li>会释放大范围「原岩喷吐」——<b>角色处于护盾庇护下并成功承受住这次攻击</b>，BOSS 会损失十几% 血量并<b>瘫痪 5 秒，期间所有抗性在原基础上下降一半</b>。</li>
+        <li>它的攻击频率快、伤害高，没有护盾的脆皮角色很容易暴毙，用重击的角色体力用完不能闪避也危险。</li>
+      </ul>
+      <div class="key"><b>解法：</b><b>队伍里必须有能生成护盾的角色</b>——钟离、迪奥娜、莱依拉、诺艾尔都可以。盾反成功不但防住伤害，还白赚一段瘫痪输出窗口。<br>这就是为什么说「下半要带盾」：凛狼要风 + 火/雷扩散，古岩龙蜥要护盾。</div>
+      <div class="lbl">打法轴</div>
+      <div class="rot"><span>正常输出</span><i>→</i><span>看到原岩喷吐前摇</span><i>→</i><span>确保身上有盾，硬吃</span><i>→</i><span>盾反成功，瘫痪 5 秒 + 全抗减半</span><i>→</i><span>集中爆发</span></div>
+    </div>
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">下半「风伤 +75%」怎么配：三条硬约束</h4>
+  <p style="font-size:13.5px;margin-bottom:10px">
+    <a href="genshin-teams-cheatsheet.html" style="display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);border:1px solid #3f4a8c;border-radius:8px;padding:5px 12px;font-weight:600;font-size:13.5px">
+      📋 魈 / 流浪者 一页速查表（可打印）
+    </a>
+    <span style="color:var(--sub);font-size:13px;margin-left:6px">两套完整阵容的配置、输出轴与避坑浓缩在一页，适合打印或单独开着对照。</span>
+  </p>
+
+  <div class="callout">
+    <b>先搞清楚这条地脉到底加什么</b>
+    原文是「<b>当前场上角色造成的风元素伤害提升 75%</b>」——两个限定词缺一不可：<br>
+    ① <b>只算当前站场那一个角色</b>，后台风系输出（万叶 E、砂糖 Q 残留、温迪后台）一分都吃不到；<br>
+    ② <b>只抬风元素伤害</b>，风系角色的物理伤害、以及附魔转化成其他元素后的伤害都不在覆盖范围内。<br>
+    所以配队方向很明确：<b>让一个技能自带风伤的站场主 C 长时间站在场上</b>，而不是「带个风系副 C 补伤害」。
+  </div>
+
+  <div class="grid g3" style="margin:12px 0">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px">
+      <b style="font-size:14px">约束 ① · 12-1 开眼者</b>
+      <p style="font-size:13px;color:var(--sub);margin-top:4px">它只记录<b>水 / 火 / 冰 / 雷</b>攻击，<b>风元素攻击不计入</b>。纯风伤主 C 打不满计数器，必须靠队友补另一种元素。第 2 次故意换元素只需 3 次。</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px">
+      <b style="font-size:14px">约束 ② · 12-2 凛狼</b>
+      <p style="font-size:13px;color:var(--sub);margin-top:4px"><b>规则盾，只能扩散破。</b>必须有「火或雷的附着」+「风元素触发扩散」。<b>火扩散 6 次 / 雷扩散 12 次</b>，优先火。风辅技能要留着别交完。</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px">
+      <b style="font-size:14px">约束 ③ · 12-3 古岩龙蜥</b>
+      <p style="font-size:13px;color:var(--sub);margin-top:4px"><b>必须带护盾角色</b>，硬吃原岩喷吐触发盾反 → 瘫痪 5 秒 + 全抗减半。没盾的脆皮队基本暴毙。</p>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <b>一个反直觉的结论：风伤加成最吃的不是法尔伽</b>
+    法尔伽是<b>双元输出</b>（风伤 + 第二把剑的染色伤害），<b>风伤占比低于染色伤害</b>，所以 75% 只能覆盖他的一部分输出。真正把这条加成吃满的是<b>纯风伤站场主 C</b>（魈、流浪者）。<br>
+    但法尔伽本身强度高、且正好在 <b>7.3 下半卡池复刻</b>，所以他仍是下半最优解之一——只是别指望「+75% 让法尔伽质变」，他强主要强在自身机制。
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">下半配队方案对照表</h4>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">方案</th>
+          <th style="width:25%">队伍（加粗为站场风 C）</th>
+          <th style="width:12%">风伤加成</th>
+          <th style="width:13%">12-1 开眼者</th>
+          <th style="width:13%">12-2 凛狼</th>
+          <th style="width:12%">12-3 龙蜥</th>
+          <th style="width:11%">成本</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>A · 法尔伽顶配</b><br><span class="tag t-fire">下半卡池</span></td>
+          <td><b>法尔伽</b> + 尼可 + 杜林 + 温迪 / 珐露珊<br><small style="color:var(--sub)">双风双火 + 双魔导</small></td>
+          <td>吃约 6–7 成<br><small style="color:var(--sub)">风伤占比低于染色</small></td>
+          <td>✓ 火 + 风双元素</td>
+          <td>✓ 杜林挂火 + 风扩散</td>
+          <td>✓ 尼可护盾</td>
+          <td>极高<br><small style="color:var(--sub)">3 个限定</small></td>
+        </tr>
+        <tr>
+          <td><b>B · 法尔伽平民</b><br><span class="tag t-fire">下半卡池</span></td>
+          <td><b>法尔伽</b> + 尼可 / 托马 + 香菱 + 砂糖<br><small style="color:var(--sub)">无杜林 / 无温迪</small></td>
+          <td>吃约 6–7 成</td>
+          <td>✓ 火 + 风</td>
+          <td>✓ 香菱挂火 + 砂糖扩散</td>
+          <td>✓ 尼可 / 托马盾</td>
+          <td>中<br><small style="color:var(--sub)">1 个限定</small></td>
+        </tr>
+        <tr>
+          <td><b>C · 魈下落队</b><br><span class="tag t-ice">吃满加成</span></td>
+          <td><b>魈</b> + 珐露珊 + 班尼特 + 莱依拉 / 钟离<br><small style="color:var(--sub)">详见下方完整配置</small></td>
+          <td><b>基本吃满</b><br><small style="color:var(--sub)">纯风伤主 C</small></td>
+          <td>✓ 班尼特火 + 冰盾冰</td>
+          <td>✓ 班尼特挂火 + 珐露珊扩散</td>
+          <td>✓ 冰盾 / 钟离</td>
+          <td>中<br><small style="color:var(--sub)">老角色</small></td>
+        </tr>
+        <tr>
+          <td><b>D · 流浪者</b><br><span class="tag t-ice">吃满加成</span></td>
+          <td><b>流浪者</b> + 珐露珊 + 班尼特 + 莱依拉<br><small style="color:var(--sub)">详见下方完整配置</small></td>
+          <td><b>基本吃满</b><br><small style="color:var(--sub)">纯风伤主 C</small></td>
+          <td>✓ 火 + 冰双元素</td>
+          <td>✓ 火扩散</td>
+          <td>✓ 冰盾</td>
+          <td>中<br><small style="color:var(--sub)">老角色</small></td>
+        </tr>
+        <tr>
+          <td><b>E · 瑞希星扩散</b><br><span class="tag t-elec">需调整</span></td>
+          <td><b>梦见月瑞希</b> + 奥黛塔 / 冰主 + 七七 / 迪奥娜 + 砂糖<br><small style="color:var(--sub)">双冰双风</small></td>
+          <td>待实测<br><small style="color:var(--sub)">星扩散是否算风伤未确认</small></td>
+          <td>✓ 冰</td>
+          <td><b style="color:#d9480f">✗ 缺火 / 雷</b><br><small style="color:var(--sub)">必须换掉一个冰位</small></td>
+          <td>✓ 迪奥娜</td>
+          <td>中高</td>
+        </tr>
+        <tr>
+          <td><b>F · 通用兜底</b><br><span class="tag">不吃加成</span></td>
+          <td>任意主 C + 砂糖 / 万叶 + 火 / 雷副 C + 盾辅</td>
+          <td>放弃<br><small style="color:var(--sub)">换泛用性</small></td>
+          <td>✓ 双元素</td>
+          <td>✓ 风扩散 + 火/雷</td>
+          <td>✓ 盾辅</td>
+          <td>低</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">✓ = 天然满足，不必额外调整；<b style="color:#d9480f">✗</b> = 这套配置打不了，需要改动。<b>方案 C / D 是把 +75% 吃得最干净的选择</b>，如果你已有魈或流浪者，不必为了这期硬抽法尔伽。</p>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">逐套细节：配置与输出轴</h4>
+
+  <div class="chamber">
+    <div class="top"><span class="no">方案 A</span><span class="boss">法尔伽 + 尼可 + 杜林 + 温迪 / 珐露珊</span><span class="hp">双风双火 + 双魔导 · 7.3 下半正统解</span></div>
+    <div class="in">
+      <div class="lbl">为什么这么配</div>
+      <ul>
+        <li><b>法尔伽</b>的天赋按队伍元素给加成：队内有火 / 水 / 雷 / 冰时，风伤 + 对应元素伤各最多 25%；<b>满足「双风 + 双火」直接吃满 220% 增伤</b>，不满足只有 140%。染色顺序固定 <b>火 &gt; 水 &gt; 雷 &gt; 冰</b>。</li>
+        <li><b>魔导天赋</b>：普攻命中减战技冷却 0.5 秒，<b>队内有双魔导改为减 1 秒</b>，爆发速度直接翻倍。法尔伽、尼可、杜林都是魔导，天然凑齐。</li>
+        <li><b>尼可</b>：战技把自身攻击力的一部分分给全队（10 级为 15%，上限 600），<b>自身攻击 4000 时封顶</b>，4 星武器约 3000 攻击也能给每人约 450 攻击。她同时提供<b>护盾</b>——正好解决 12-3 盾反。</li>
+        <li><b>杜林</b>：最佳火后台，白龙形态<b>同时减火抗和风抗</b>，契合法尔伽的双元输出；无杜林时可选玛薇卡、香菱，或用班尼特补攻击。</li>
+        <li>第四位风辅在<b>温迪</b>（增伤 + 聚怪）、<b>珐露珊</b>（风伤增幅）、<b>4 命琴</b>（减风抗 + 治疗）、<b>砂糖</b>（讨龙 + 高充能）、<b>布伦妮</b>（增伤 / 6 命加攻）、<b>伊法</b>（讨龙 / 勇者套）、<b>琳妮特</b>（加攻）里挑你有的。</li>
+      </ul>
+      <div class="lbl">关键配置</div>
+      <ul class="tight">
+        <li><b>法尔伽</b>：圣遗物【风起之日】4 件（43% 攻击 + 20% 暴击），次选楼阁 4 / 追忆 4。主词条<b>攻击沙 / 攻击杯 / 暴击或暴伤头</b>，攻击堆到 2500 即可，副词条双暴 &gt; 攻击 &gt; 精通。天赋<b>只点满元素战技</b>，爆发适当点，普攻不用点。武器梯度：狼的武功歌 &gt; 苇海信标 / 焚曜千阳 / 精 5 螭骨剑 &gt; 赤角 / 裁断 &gt; 狼末 &gt; 浪影阔剑（平民过渡，约 70% 专武水平）。命座<b>只推荐 0 / 1 / 6</b>，1 命约 +20%，6 命约 +112%。</li>
+        <li><b>尼可</b>：【美赐 4】提供火 &amp; 风增伤，堆到接近 4000 攻击，充能 160% 左右（不刚需高充能）。注意她<b>需站场约 3 秒才吃满加攻</b>，要排在主 C 前一位登场。</li>
+        <li><b>杜林</b>：输出向【风起 4】、辅助向【宗室 4】，充能 140–160%（满能量用 QEE，未满用 EEQ）。</li>
+        <li><b>温迪</b>充能约 180%；<b>非 6 命珐露珊 240%+</b>、6 命约 200%；<b>砂糖</b>魔导玩法堆充能 220% 左右。</li>
+      </ul>
+      <div class="lbl">输出轴</div>
+      <div class="rot"><span>尼可 E（Q）</span><i>→</i><span>杜林 EEQ / QEE</span><i>→</i><span>温迪 EQ</span><i>→</i><span>法尔伽 E 站场输出</span><i>→</i><span>战技亮起后打强化 E 或强化重击</span></div>
+      <div class="key"><b>避坑：</b>法尔伽战技状态<b>只提供中等抗打断</b>，被击飞会直接断掉普攻节奏、丢掉强化技能次数——所以护盾位别省。另外他<b>切人就丢失战技状态</b>，输出周期 12 秒以上，风套减抗只持续 10 秒且只减被扩散元素，覆盖不全。</div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">方案 C</span><span class="boss">魈 + 珐露珊 + 班尼特 + 莱依拉 / 钟离</span><span class="hp">下落风 C · 吃满 +75% · 零命完全体</span></div>
+    <div class="in">
+      <div class="lbl">队伍构成</div>
+      <div class="teamrow" style="margin-bottom:10px">
+        <div class="t">
+          <h4>站场主 C</h4>
+          <div class="m"><span class="five">魈</span></div>
+          <p>风系下落主 C，伤害几乎全部来自大招期间的高空下落攻击。<b>大招 70 点能量，充能是命门。</b>大招期间持续掉血，需要治疗或护盾兜底。</p>
+        </div>
+        <div class="t">
+          <h4>风辅（核心拐）</h4>
+          <div class="m"><span>珐露珊</span><span>砂糖</span><span>鹿野院平藏</span></div>
+          <p>珐露珊减风抗 + 加风伤，6 命再给风系爆伤。<b>没有她用砂糖或平藏替代，伤害差约 10–15%，不影响满星。</b></p>
+        </div>
+        <div class="t">
+          <h4>加攻 + 治疗</h4>
+          <div class="m"><span>班尼特</span></div>
+          <p>高额攻击加成，同时回血弥补魈开大掉血。<b>他挂的火也是 12-2 破凛狼盾的附着源。</b></p>
+        </div>
+        <div class="t">
+          <h4>护盾位</h4>
+          <div class="m"><span class="five">钟离</span><span>莱依拉</span><span>迪奥娜</span></div>
+          <p>满足 12-3 古岩龙蜥的盾反。<b>这期建议优先冰盾（莱依拉 / 迪奥娜），原因见下方 12-1 适配。</b></p>
+        </div>
+      </div>
+
+      <div class="lbl">四人配置表</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:11%">角色</th>
+              <th style="width:19%">圣遗物</th>
+              <th style="width:19%">主词条</th>
+              <th style="width:26%">武器梯度</th>
+              <th style="width:25%">面板目标 / 充能</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>魈</b><br><small style="color:var(--sub)">主 C</small></td>
+              <td><b>辰砂往生录 4 件</b><br><small style="color:var(--sub)">开 Q 后叠「潜龙」最多 6 层，共 +42% 攻击</small><br>次选：2 风伤 + 2 攻击散搭<br><small style="color:var(--sub)">风套 4 件偏队伍整体，非最优</small></td>
+              <td>攻击沙<br>风伤杯<br>暴击 / 爆伤头<br><small style="color:var(--sub)">暴击 ≥70% 后优先爆伤头</small></td>
+              <td>和璞鸢 &gt; 护摩之杖 &gt; 决斗之枪（纪行）&gt; 黑岩刺枪 / 风信之锋 &gt; 白缨枪（精 5 免费）<br><small style="color:var(--sub)">下落算普攻，白缨枪免费且契合</small></td>
+              <td>攻击 <b>2200+</b>（开 Q 后）<br>暴击 <b>70–85%</b><br>爆伤 <b>200%+</b>（专武 / 护摩可冲 250%）<br>充能 <b>130%</b>（单风）/ <b>120%</b>（双风或配芙宁娜）</td>
+            </tr>
+            <tr>
+              <td><b>珐露珊</b><br><small style="color:var(--sub)">风辅</small></td>
+              <td><b>昔日宗室 4 件</b><br><small style="color:var(--sub)">⚠️ 这队<b>别用烬城勇者绘卷</b>——它需触发元素反应才生效，魈珐班盾队打不出反应</small></td>
+              <td>充能沙<br>攻击杯<br>暴击头</td>
+              <td>西风猎弓（充能 + 产球，强烈推荐）</td>
+              <td>充能 <b>250%+</b>（非 6 命）/ <b>170%+</b>（6 命）/ 三风可再降<br>暴击 65% / 爆伤 130%+</td>
+            </tr>
+            <tr>
+              <td><b>班尼特</b><br><small style="color:var(--sub)">加攻 + 奶</small></td>
+              <td>昔日宗室 4 件<br><small style="color:var(--sub)">（与珐露珊同名套不叠加，队内只一人带）</small></td>
+              <td>充能沙<br>生命杯<br>生命头 / 治疗头</td>
+              <td>原木刀 &gt; 暗巷闪光 &gt; 西风剑</td>
+              <td>充能 <b>240%+</b><br>生命 <b>25000+</b><br><small style="color:var(--sub)">充能不够循环会断</small></td>
+            </tr>
+            <tr>
+              <td><b>莱依拉 / 迪奥娜</b><br><small style="color:var(--sub)">冰盾</small></td>
+              <td>千岩牢固 4 件 / 绝缘 4 件<br><small style="color:var(--sub)">千岩给全队加攻，但需命中触发</small></td>
+              <td>生命沙<br>生命杯<br>生命头</td>
+              <td>西风系列（补充能）</td>
+              <td>生命 <b>30000+</b><br>充能 <b>160%+</b><br><small style="color:var(--sub)">盾量够吃住龙蜥原岩喷吐即可</small></td>
+            </tr>
+            <tr>
+              <td><b>钟离</b><br><small style="color:var(--sub)">岩盾（备选）</small></td>
+              <td>千岩牢固 4 件</td>
+              <td>生命沙<br>生命杯<br>生命头</td>
+              <td>黑缨枪 / 西风长枪</td>
+              <td>生命 <b>40000+</b><br><small style="color:var(--sub)">盾最厚 + 全元素减抗，但见下方 12-1 问题</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lbl">输出轴</div>
+      <div class="rot"><span>珐露珊 E → 射箭 → Q</span><i>→</i><span>班尼特 Q</span><i>→</i><span>盾辅开盾</span><i>→</i><span>魈 Q 开启</span><i>→</i><span>连续下落 3–4 轮</span><i>→</i><span>穿插 E 产球</span><i>→</i><span>回辅助补 buff</span></div>
+      <p style="font-size:13px;color:var(--sub);margin-top:6px">珐露珊<b>未满命必须 E 后射箭再 Q</b>，6 命可直接 Q 或 EQ（EQ 能提高西风触发概率）。魈大招期间每轮穿插战技产球，是保证大招不断档的关键。</p>
+
+      <div class="lbl">三间适配</div>
+      <ul class="tight">
+        <li><b>12-1 开眼者：</b>班尼特挂火 + 冰盾挂冰 = 火、冰双元素，第 2 次记录换元素只需 3 次。<b>带钟离则只有火一种可记录元素（岩不计入），第 2 次要 15 次，会明显拖时间</b>——这是本套最需要注意的取舍。</li>
+        <li><b>12-2 凛狼：</b>班尼特大招挂火 → 珐露珊扩散火 6 次破盾。<b>珐露珊技能要留着</b>，它约 50 秒后会二次召狼魂。</li>
+        <li><b>12-3 古岩龙蜥：</b>莱依拉 / 迪奥娜 / 钟离都能开盾硬吃原岩喷吐触发盾反。冰盾虽然比钟离薄，但龙蜥单次喷吐伤害不高，够用。</li>
+      </ul>
+
+      <div class="key"><b>避坑：</b>① <b>充能是魈的命门</b>——充能低于 120% 大招必然断档，务必穿插 E 产球、让魈自己吃球，队内最好有西风武器或第二个风系；② <b>元素精通对魈几乎无用</b>，副词条别刻意追；③ 护摩之杖配生命沙在生命 ≥25000 时比攻击沙更优；④ 魈大招状态自带 0.5 抗打断，且下落攻击本身好躲技能，<b>抗打断位不是刚需</b>，但治疗 / 盾要够；⑤ <b>别凑 4 件追忆</b>——它消耗能量启动，魈开 Q 后能量见底根本触发不了 4 件套效果。</div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">方案 D</span><span class="boss">流浪者 + 珐露珊 + 班尼特 + 莱依拉</span><span class="hp">高空风 C · 吃满 +75% · 零命完全体</span></div>
+    <div class="in">
+      <div class="lbl">为什么盾位首选莱依拉而不是钟离</div>
+      <p style="font-size:14px">这是本套最值得说的一点。<b>流浪者战技升空后接触元素会获得强化：火 +30% 攻击、冰 +20% 暴击率、水延长空居力上限、雷恢复能量，同时最多吃两种。</b></p>
+      <p style="font-size:14px">班尼特提供火，<b>莱依拉提供冰</b>——流浪者同时吸到火和冰，<b>攻击 +30% 和暴击 +20% 一起吃满</b>，这是钟离（岩）完全给不了的。同时冰盾还顺手解决了 12-1 开眼者「只有火一种可记录元素」的问题。<b>这期莱依拉优于钟离。</b></p>
+
+      <div class="lbl">队伍构成</div>
+      <div class="teamrow" style="margin-bottom:10px">
+        <div class="t">
+          <h4>站场主 C</h4>
+          <div class="m"><span class="five">流浪者</span></div>
+          <p>风系法器高空主 C。战技升空后普攻变远程风伤，消耗<b>空居力</b>，普攻命中可回。<b>开 E 后不能切人</b>，所有 buff 必须提前铺好。</p>
+        </div>
+        <div class="t">
+          <h4>风辅（核心拐）</h4>
+          <div class="m"><span>珐露珊</span><span>砂糖</span></div>
+          <p>被称为流浪者的「第七件圣遗物」。6 命提升超过 40% 伤害。没有她用砂糖减风抗聚怪过渡。</p>
+        </div>
+        <div class="t">
+          <h4>加攻 + 治疗</h4>
+          <div class="m"><span>班尼特</span></div>
+          <p>加攻 + 回血，同时提供<b>火元素</b>让流浪者吸火 +30% 攻击，并作为 12-2 破盾的附着源。</p>
+        </div>
+        <div class="t">
+          <h4>护盾位</h4>
+          <div class="m"><span>莱依拉</span><span class="five">钟离</span><span>迪奥娜</span><span>托马</span></div>
+          <p>流浪者浮空时<b>没有霸体</b>，被打断就掉下来损失输出窗口，护盾是刚需。<b>这期首选莱依拉（冰盾）。</b></p>
+        </div>
+      </div>
+
+      <div class="lbl">四人配置表</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:11%">角色</th>
+              <th style="width:19%">圣遗物</th>
+              <th style="width:19%">主词条</th>
+              <th style="width:26%">武器梯度</th>
+              <th style="width:25%">面板目标 / 充能</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>流浪者</b><br><small style="color:var(--sub)">主 C</small></td>
+              <td><b>沙上楼阁史话 4 件</b><br><small style="color:var(--sub)">重击命中后提升普攻 / 重击 / 下落伤害 + 攻速，需<b>重击起手</b>触发</small><br>次选：来歆余响 4 件（差不到 5%）<br>过渡：2 风伤 + 2 攻击</td>
+              <td>攻击沙<br>风伤杯<br>暴击 / 爆伤头</td>
+              <td>图莱杜拉的回忆 &gt; 金流监督 / 四风原典 / 天空之卷 &gt; 流浪的晚星 &gt; 匣里日月 &gt; 流浪乐章 &gt; 万国诸海图谱<br><small style="color:var(--sub)">尘世之锁配钟离不错</small></td>
+              <td>五星武器：攻击 <b>2200+</b> / 爆伤 <b>220%+</b><br>四星武器：攻击 <b>1800+</b> / 爆伤 <b>180%+</b><br>暴击 <b>70%+</b>（吸冰后更高）<br>充能压力不大，<b>120%</b> 够用</td>
+            </tr>
+            <tr>
+              <td><b>珐露珊</b><br><small style="color:var(--sub)">风辅</small></td>
+              <td>昔日宗室 4 件 / 翠绿之影 4 件<br><small style="color:var(--sub)">⚠️ 同样<b>别用烬城勇者绘卷</b>，此队打不出元素反应</small></td>
+              <td>充能沙<br>攻击杯<br>暴击头</td>
+              <td>西风猎弓</td>
+              <td>充能 <b>250%+</b>（非 6 命）/ <b>170%+</b>（6 命）<br>暴击 65% / 爆伤 130%+</td>
+            </tr>
+            <tr>
+              <td><b>班尼特</b><br><small style="color:var(--sub)">加攻 + 奶</small></td>
+              <td>昔日宗室 4 件<br><small style="color:var(--sub)">（与珐露珊同名套不叠加）</small></td>
+              <td>充能沙<br>生命杯<br>生命头 / 治疗头</td>
+              <td>原木刀 &gt; 暗巷闪光 &gt; 西风剑</td>
+              <td>充能 <b>240%+</b><br>生命 <b>25000+</b></td>
+            </tr>
+            <tr>
+              <td><b>莱依拉</b><br><small style="color:var(--sub)">冰盾 · 本期最优</small></td>
+              <td>千岩牢固 4 件 / 绝缘 4 件</td>
+              <td>生命沙<br>生命杯<br>生命头</td>
+              <td>西风系列</td>
+              <td>生命 <b>30000+</b><br>充能 <b>160%+</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lbl">输出轴（关键：buff 必须在开 E 之前铺完）</div>
+      <div class="rot"><span>班尼特 Q</span><i>→</i><span>珐露珊 E → 射箭 → Q</span><i>→</i><span>莱依拉开盾</span><i>→</i><span>流浪者 E 升空</span><i>→</i><span>先打一次重击触发楼阁 4 件</span><i>→</i><span>普攻接重击交替</span><i>→</i><span>空居力将尽时 Q 收尾</span><i>→</i><span>落地切人补 buff</span></div>
+
+      <div class="lbl">三间适配</div>
+      <ul class="tight">
+        <li><b>12-1 开眼者：</b>班尼特火 + 莱依拉冰 = 双元素记录，第 2 次只需 3 次。<b>带钟离会退化成「只有火」，第 2 次要 15 次。</b></li>
+        <li><b>12-2 凛狼：</b>班尼特挂火 + 珐露珊扩散火 6 次破盾。风辅技能同样要留。</li>
+        <li><b>12-3 古岩龙蜥：</b>莱依拉开盾硬吃喷吐触发盾反。流浪者浮空时本来就好躲地面技能，容错比魈高。</li>
+      </ul>
+
+      <div class="key"><b>避坑：</b>① <b>开 E 后不能切人</b>——护盾、增伤、元素附着全都要在升空前铺好，顺序错了这一轮就白打；② <b>不要连续冲刺闪避</b>，那会大量消耗空居力，直接缩短输出窗口；③ <b>别带祭礼残章这类精通法器</b>——纯风伤直伤流精通收益很低，面板虚高没用；④ 楼阁 4 件<b>必须重击起手</b>才触发，开 E 后直接平 A 会丢加成；⑤ 听到特殊音效 / 看到特效说明触发了天赋「倾落」，<b>此时空中闪避不耗空居力并发射 4 枚风矢</b>，是免费输出别浪费；⑥ 零命完全体，2 命约 +25%，<b>不必为命座垫池子</b>。</div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">两套通用</span><span class="boss">变体与取舍</span><span class="hp">按你 box 里有什么来调</span></div>
+    <div class="in">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%">变体</th>
+              <th style="width:24%">队伍</th>
+              <th style="width:30%">相比主推的得失</th>
+              <th style="width:30%">什么时候用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>魈 · 闲云顶配</b></td>
+              <td>魈 + <b>闲云</b> + 珐露珊 + 班尼特</td>
+              <td>闲云给下落加成 + 聚怪，<b>伤害上限最高</b>；但<b>没盾，12-3 盾反会失败</b></td>
+              <td>打 11 层或不需要盾反的场合；<b>12 层下半这期不建议</b></td>
+            </tr>
+            <tr>
+              <td><b>魈 · 琴平民</b></td>
+              <td>魈 + 珐露珊 + <b>琴</b> + 班尼特</td>
+              <td>琴大招群奶 + 双风充能，零氪友好；<b>同样没盾</b></td>
+              <td>没盾角色时的过渡；12-3 需另想办法</td>
+            </tr>
+            <tr>
+              <td><b>魈 · 芙宁娜</b></td>
+              <td>魈 + <b>芙宁娜</b> + 群奶 + 灵活位</td>
+              <td>芙宁娜叠气氛给全队巨额增伤，是<b>魈最现代的强队之一</b>；需配治疗抵消扣血，充能要求可降到 120%</td>
+              <td>有芙宁娜且能凑齐治疗位时</td>
+            </tr>
+            <tr>
+              <td><b>流浪者 · 钟离</b></td>
+              <td>流浪者 + 珐露珊 + 班尼特 + <b>钟离</b></td>
+              <td>盾最厚 + 全元素减抗，<b>最稳</b>；但丢掉冰吸的 +20% 暴击，且 12-1 退化</td>
+              <td>钟离被另一队占用 / 莱依拉没练 / 只求稳</td>
+            </tr>
+            <tr>
+              <td><b>流浪者 · 万叶</b></td>
+              <td>流浪者 + 珐露珊 + 班尼特 + <b>万叶</b></td>
+              <td>风套减全元素抗，<b>纯伤害最高</b>；但<b>万叶不加风伤、且无盾</b>，流浪者容易被打断</td>
+              <td>操作自信 / 打 11 层；<b>12 层下半这期同样不建议</b></td>
+            </tr>
+            <tr>
+              <td><b>流浪者 · 托马</b></td>
+              <td>流浪者 + 珐露珊 + 班尼特 + <b>托马</b></td>
+              <td>双火共鸣 +25% 攻击，托马有盾；但托马<b>充能压力大</b>，优先堆充能保循环</td>
+              <td>钟离和莱依拉都没有时</td>
+            </tr>
+            <tr>
+              <td><b>流浪者 · 大世界</b></td>
+              <td>流浪者 + 珐露珊 + 钟离 + 夜兰</td>
+              <td>夜兰挂水延长空居力上限，<b>全程不落地飞行</b>，探索效率极高</td>
+              <td>跑图找神瞳开宝箱，不用于深渊</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key" style="margin-top:10px"><b>一句话取舍：</b>12 层下半这期的两个硬需求是<b>护盾</b>（古岩龙蜥盾反）和<b>双元素</b>（开眼者记录），所以<b>冰盾位（莱依拉 / 迪奥娜）同时满足两条，是这两套队的最优解</b>。钟离盾更厚、还减全抗，单论舒适度仍是最优，但在 12-1 上会吃一个明显的亏。</div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">方案 E</span><span class="boss">梦见月瑞希 星扩散队</span><span class="hp">双冰双风 · 但这期有硬伤</span></div>
+    <div class="in">
+      <div class="lbl">常规配置</div>
+      <ul>
+        <li>主流是<b>双冰双风</b>：瑞希 + 珐露珊 / 砂糖 + 七七 / 迪奥娜 / 冰主 + 奥黛塔。双冰共鸣给 15% 暴击，缓解双暴压力；双风提高星扩散触发次数。</li>
+        <li><b>队伍里尽量带奥黛塔或冰主其中一位</b>，否则星扩散直伤触发不稳定，会出现机制断层。</li>
+        <li>养成<b>不是纯堆精通</b>：星扩散可以吃双暴，圣遗物首选【血红之证】4 件，主词条<b>精 / 精 / 暴</b>，精通维持 500 以上；带血红 4 时<b>暴击率控制在 69% 以内</b>避免溢出。</li>
+      </ul>
+      <div class="key"><b>这期的硬伤：</b>凛狼的狼魂<b>只能靠扩散火或扩散雷破</b>，双冰双风队里既没火也没雷，<b>12-2 直接卡死</b>。<br><b>解法：</b>把一个冰位换成<b>火或雷后台</b>（香菱、菲谢尔、欧洛伦都行），牺牲一部分双冰共鸣换通关能力。或者干脆瑞希走上半、下半另配风 C——瑞希在上半星扩散队同样吃 +75%。</div>
+    </div>
+  </div>
+
+  <div class="chamber">
+    <div class="top"><span class="no">方案 F</span><span class="boss">通用兜底队</span><span class="hp">放弃加成，换泛用性</span></div>
+    <div class="in">
+      <div class="lbl">什么时候用这套</div>
+      <ul>
+        <li>你<b>没有任何站场风 C</b>，也不想为了这期临时拉一个——75% 的加成说到底只是锦上添花，<b>练度成本通常吃不回收益</b>。</li>
+        <li>只要凑齐「<b>风系辅助 + 火或雷副 C + 护盾角色</b>」三件套，三间机制就都能解，伤害靠练度硬打。</li>
+      </ul>
+      <div class="lbl">推荐组合</div>
+      <div class="rot"><span>任意站场主 C</span><i>+</i><span>砂糖 / 万叶（风套减抗 + 扩散破盾）</span><i>+</i><span>香菱 / 菲谢尔（提供火或雷附着）</span><i>+</i><span>钟离 / 迪奥娜 / 莱依拉（盾反）</span></div>
+      <div class="key"><b>提醒：</b>万叶虽然是最强的通用风辅，但他的风伤在后台，<b>吃不到这条 +75%</b>——他在这里的价值是聚怪、减抗和增伤，不是吃加成。别为了蹭加成把队伍辅助位全换成风。</div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:14px">
+    <b>下半配队最容易踩的 4 个坑</b>
+    ① <b>把万叶当「风 C」用</b>——万叶、砂糖、温迪的后台风伤一律吃不到加成，只有他们站场打的那几秒才算；<br>
+    ② <b>全队堆风系辅助</b>——为了蹭 75% 把减抗、治疗位全换成风，结果 12-2 破不了盾、12-3 没人开盾，得不偿失；<br>
+    ③ <b>12-1 只用风伤打</b>——开眼者只记录水 / 火 / 冰 / 雷，风攻击不计数，必须靠队友补另一种元素；<br>
+    ④ <b>风辅技能在常规输出时交完</b>——凛狼约 50 秒后二次召狼魂，届时没技能破盾就得重打一轮。
+  </div>
+
+  <h4 style="font-size:15px;margin:18px 0 8px">下期配队作业</h4>
+  <div class="teamrow">
+    <div class="t">
+      <h4>上半 · 星超导（推荐）</h4>
+      <div class="m"><span class="five">桑多涅</span><span class="five">八重神子 / 阿罗夏</span><span class="five">奥黛塔</span><span>七七 / 迪奥娜</span></div>
+      <p>高频附着吃满 +75% 加成和霰烁之月的层数计数。12-1 破雷盾、12-2 封禁回血都是星烁的绝对主场。</p>
+    </div>
+    <div class="t">
+      <h4>上半 · 星扩散</h4>
+      <div class="m"><span class="five">梦见月瑞希</span><span class="five">奥黛塔</span><span>冰主</span><span>砂糖 / 珐露珊</span></div>
+      <p>如果你有瑞希，风扩散队同样吃满加成。<b>有两路星烁队的可以上半星超导、下半星扩散</b>，收益最大化。</p>
+    </div>
+    <div class="t">
+      <h4>上半 · 平民低配</h4>
+      <div class="m"><span>冰主</span><span>七七</span><span>阿罗夏</span><span>迪奥娜</span></div>
+      <p>冰主去至冬七天神像解锁冰元素后能打出全部星烁反应，是零成本入门的钥匙。全四星可通关。</p>
+    </div>
+    <div class="t">
+      <h4>下半 · 站场风 C</h4>
+      <div class="m"><span class="five">法尔伽</span><span class="five">班尼特</span><span class="five">钟离</span><span>珐露珊</span></div>
+      <p>高配双火风队。钟离同时解决古岩龙蜥的盾反需求。或者魈 / 散兵 + 班尼特 + 钟离 + 珐露珊。</p>
+    </div>
+    <div class="t">
+      <h4>下半 · 通用变体</h4>
+      <div class="m"><span>任意主 C</span><span>砂糖 / 万叶</span><span>雷 / 火副 C</span><span>盾辅</span></div>
+      <p>风位负责扩散破凛狼的盾，火或雷副 C 提供附着，盾辅应对古岩龙蜥。<b>不吃 +75% 风伤也能过</b>。</p>
+    </div>
+    <div class="t">
+      <h4>下半 · 月曜体系</h4>
+      <div class="m"><span class="five">菲林斯</span><span class="five">伊涅芙</span><span class="five">哥伦比娅</span><span>砂糖</span></div>
+      <p>菲林斯月感电队三间都好打——尤其 12-2 凛狼的火/雷扩散需求，雷副 C 天然满足。</p>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:14px">
+    <b>下期备队优先级（按你现在该做什么排）</b>
+    ① <b>先练一支星烁队打上半</b>——12-2 不灭衍生造物是星烁的绝对克星，没星烁会打到绝望；<br>
+    ② <b>下半提前备一个站场风 C + 一个护盾角色</b>——风伤 +75% 只算场上那个，所以主 C 要能站场，别长时间挂后台；<br>
+    ③ <b>凛狼是规则盾</b>，务必确认 box 里同时有「火或雷」和「风」，缺一个就完全破不了；<br>
+    ④ 渊月祝福从「3 层 / 4 秒」变成「6 层 / 6 秒」，<b>高频触发星超导的角色价值上升</b>；<br>
+    ⑤ 11 层是冰风各 +60%，全队都能吃，适合拿来补星，混编也行不必堆单一元素。
+  </div>
+
+  <div class="card">
+    <h4 style="margin-top:0;font-size:15px">通用备队思路：读环境三件事</h4>
+    <p style="font-size:14px">每期深渊变三样东西：<b>地脉异常（给全队的 buff）</b>、<b>上下半怪物组合</b>、<b>关卡机制要求</b>（限元素、限角色类型）。很多人打不过不是练度不够，是没看环境就照搬上期阵容。</p>
+    <div class="grid g3" style="margin-top:10px">
+      <div style="background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:12px">
+        <b style="font-size:14px">① 对群 / 速切队</b>
+        <p style="font-size:13px;color:var(--sub);margin-top:4px">应对多波次小怪。优先充能循环流畅的阵容，别带启动慢的角色。</p>
+      </div>
+      <div style="background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:12px">
+        <b style="font-size:14px">② 高韧破甲 / 单体队</b>
+        <p style="font-size:13px;color:var(--sub);margin-top:4px">应对 BOSS 关卡。提前确认 box 里有对应元素或武器类型的主 C。</p>
+      </div>
+      <div style="background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:12px">
+        <b style="font-size:14px">③ 盾 + 奶兜底队</b>
+        <p style="font-size:13px;color:var(--sub);margin-top:4px">环境偏肉或机制强制要求治疗时上它。当期 12-3 上半、下期 12-3 下半都是硬性要求。</p>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--sub);margin-top:10px">常见恶心机制就三类：<b>韧性盾</b>（必须用对应元素破）、<b>限时</b>（逼你速切）、<b>debuff</b>（禁治疗 / 禁大招）。每种都要有一个「解」——比如禁大招的关卡就别带依赖爆发的队，改打战技直伤。</p>
+  </div>
+</section>
+
+<!-- ============ 角色毕业面板 ============ -->
+<section id="chars">
+  <h2><span class="dot"></span>角色毕业面板</h2>
+  <p class="lead">按定位筛选。面板数值是<b>目标区间</b>不是硬门槛——先保证充能够循环，再追双暴。带"避坑"的条目是最容易练错的点。</p>
+
+  <div class="filter" id="charFilter">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="four">平民四星</button>
+    <button data-f="main">主 C</button>
+    <button data-f="sup">辅助 / 副 C</button>
+    <button data-f="star">星烁体系</button>
+    <button data-f="new">7.3 新角色</button>
+  </div>
+
+  <div class="cgrid" id="charGrid">
+
+    <!-- 桑多涅 -->
+    <div class="ch" data-c="main star">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>桑多涅 <span class="star">★★★★★</span><span class="tag t-new">星超导核心</span></div>
+        <div class="role">站场主 C · 双手剑 · 突破加暴击率</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>攻击力</em><strong>2600 左右</strong></div>
+          <div><em>暴击率</em><strong>65% – 70%</strong></div>
+          <div><em>暴击伤害</em><strong>240%+</strong></div>
+          <div><em>充能效率</em><strong>120% – 130%</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>影中沉凝的幻灭 4 件套</b>（唯一毕业套，后台也能触发）。过渡：饰金之梦 4（约 83% 伤害）、2 攻击 + 2 攻击散件</span></div>
+        <div class="row"><b>主词条</b><span>攻击沙 / <b>攻击杯</b> / 暴击或暴伤头（优先暴伤头，同面板比暴击头高约 4.5%）</span></div>
+        <div class="row"><b>副词条</b><span>暴伤 &gt; 攻击% &gt; 精通 &gt; 充能</span></div>
+        <div class="row"><b>武器</b><span>专属五星 ＞ 苇海信标 / 赤角石溃杵 / 裁断 / 狼的末路；四星用浪影阔剑、饰铁之花</span></div>
+        <div class="row"><b>天赋</b><span>普攻 10 · 大招 10 · 战技 7（10/7/10），资源不足可 9/6/9</span></div>
+        <div class="warn">⚠️ <b>千万别带冰伤杯。</b>星超导是独立乘区，不吃冰伤加成，冰伤杯会直接亏掉三成以上伤害。剧团、如雷这类老套装也不适配。</div>
+        <div class="note">套装自带 16% 暴击率，所以面板暴击 65–70% 就够，再堆是浪费词条。精通 120–180 即可吃满天赋。1 命是战技启动增伤，<b>不需要额外堆充能</b>。操作核心是长按重击放激光，靠 E 技能控过热值不断档。</div>
+      </div>
+    </div>
+
+    <!-- 奥黛塔 -->
+    <div class="ch" data-c="sup star">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>奥黛塔 <span class="star">★★★★★</span><span class="tag t-new">反应转化核心</span></div>
+        <div class="role">后台副 C / 辅助 · 单手剑 · 0 命即完全体</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>攻击力</em><strong>2400 – 2600</strong></div>
+          <div><em>暴击率</em><strong>60% – 75%</strong></div>
+          <div><em>暴击伤害</em><strong>150% – 175%+</strong></div>
+          <div><em>充能效率</em><strong>100% – 130%</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>炉火融炼之心 4 件套</b>（万金油，触发星烁后全队星反应伤害 +50%）／ 星超导队想自己打输出用<b>影中沉凝的幻灭 4</b> ／ 队伍缺攻击增益用千岩牢固 4</span></div>
+        <div class="row"><b>主词条</b><span>攻击沙 / <b>攻击杯</b>（多数队伍优于冰杯）/ 暴击或暴伤头</span></div>
+        <div class="row"><b>副词条</b><span>暴击 = 暴伤 &gt; 攻击% &gt; 精通 &gt; 充能</span></div>
+        <div class="row"><b>武器</b><span>专属「白湖冬羽」＞ 磐岩结绿 ＞ 星锋剑（免费五星，性价比极高）；四星狼牙、海渊终曲。避雷：纯充能单手剑</span></div>
+        <div class="row"><b>天赋</b><span>战技 ＞ 爆发 ≫ 普攻（普攻可停 1 级）</span></div>
+        <div class="warn">⚠️ <b>炉心套的团队增益不叠加，全队只带一套。</b>两套等于浪费一个套装位。堆充能也是错配——她的价值在战技召唤物，不在爆发。</div>
+        <div class="note">攻击力有两条线：<b>2000</b> 让全队星烁基础伤害 +14%，<b>3000</b> 吃满自身 30% 增伤。辅助向保证 2000+ 就够，输出向再往 3000 堆。操作是「EE 速切」或「QE」，打完一套就切走，站场仅 2–3 秒。2 命是多数账号的实际停手点。</div>
+      </div>
+    </div>
+
+    <!-- 七七 -->
+    <div class="ch" data-c="sup star">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>七七 <span class="star">★★★★</span><span class="tag t-new">星超导增伤拐</span></div>
+        <div class="role">治疗 / 增伤辅助 · 单手剑 · 改版后 E 技能 CD 减半</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>6 命 190% – 200%</strong></div>
+          <div><em>定位</em><strong>全程无缝挂 buff</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>千岩牢固 4 件套</b>（必带，队伍没人带千岩时她就是第一人选）</span></div>
+        <div class="row"><b>主词条</b><span>攻击沙 / 攻击杯 / 治疗头</span></div>
+        <div class="row"><b>武器</b><span>苍古自由之誓 ＞ 西风剑（优化循环）</span></div>
+        <div class="note">带千岩时全队稳定吃满 50% 星超导增伤 + 20% 攻击。辅助优先级参考：满命七七 ＞ 满命迪奥娜 ＞ 0–5 命七七 ＞ 0–5 命迪奥娜。</div>
+      </div>
+    </div>
+
+    <!-- 迪奥娜 -->
+    <div class="ch" data-c="sup four star">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>迪奥娜 <span class="star">★★★★</span></div>
+        <div class="role">护盾 / 挂冰辅助 · 弓</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>180%+</strong></div>
+          <div><em>副词条</em><strong>生命 &gt; 充能</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>宗室之仪 4 件套</b>。队里已有人带千岩时她改带千岩，但会有 0.5 秒增伤真空，伤害小幅下滑</span></div>
+        <div class="row"><b>主词条</b><span>充能沙 / 生命杯 / 治疗头</span></div>
+        <div class="row"><b>武器</b><span>祭礼弓（标配，靠高频技能持续挂冰）</span></div>
+        <div class="note">在星超导队里和七七定位相同，是最便宜的生存 + 增伤位。护盾还能解决桑多涅重击抗打断差的短板。</div>
+      </div>
+    </div>
+
+    <!-- 雷神 -->
+    <div class="ch" data-c="main sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>雷电将军 <span class="star">★★★★★</span></div>
+        <div class="role">充能拐 + 站场爆发 · 长柄武器 · 0 命即完整</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>250% – 270%</strong></div>
+          <div><em>攻击力</em><strong>2000+（副 C）</strong></div>
+          <div><em>暴击率</em><strong>40% – 50%+</strong></div>
+          <div><em>暴击伤害</em><strong>150% – 180%+</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>绝缘之旗印 4 件套</b>。想加强站场可用追忆之注连 4</span></div>
+        <div class="row"><b>主词条</b><span>充能沙 / 雷伤杯 / 暴击或暴伤头</span></div>
+        <div class="row"><b>副词条</b><span>双暴 &gt; 充能 &gt; 攻击%</span></div>
+        <div class="row"><b>武器</b><span>薙草之稻光（专武）＞ <b>渔获</b>（钓鱼免费换满精炼，性价比天花板）＞ 西风长枪</span></div>
+        <div class="row"><b>天赋</b><span>爆发 ＞ 战技 ＞ 普攻</span></div>
+        <div class="note">按定位分三档：主 C 充能 220–250% / 攻击 2500+ / 暴击 50%+ / 爆伤 180%+；副 C 充能 250–270%；纯辅助充能 270%+ 且攻击 1800 够用。充能超过 250% 后多余属性堆双暴更划算。<b>雷国队真正的输出核心其实是香菱</b>（蒸发占比 40%+），别把资源全砸雷神。</div>
+      </div>
+    </div>
+
+    <!-- 香菱 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el fire">火</span>香菱 <span class="star">★★★★</span><span class="tag t-fire">平民最强后台火</span></div>
+        <div class="role">后台副 C · 长柄武器 · 深渊 3-3 免费获得</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>200% – 230%</strong></div>
+          <div><em>暴击率</em><strong>60%+</strong></div>
+          <div><em>暴击伤害</em><strong>160%+</strong></div>
+          <div><em>4 命</em><strong>重要质变</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>绝缘之旗印 4 件套</b> ＞ 2 魔女 + 2 宗室</span></div>
+        <div class="row"><b>主词条</b><span>充能沙或攻击沙 / 火伤杯 / 双暴头</span></div>
+        <div class="row"><b>副词条</b><span>双暴 &gt; 充能 &gt; 精通 &gt; 攻击</span></div>
+        <div class="row"><b>武器</b><span>渔获（免费）＞ 决斗之枪（月卡）＞ 薙草之稻光 / 断浪长鳍 / 护摩之杖</span></div>
+        <div class="row"><b>天赋</b><span>爆发 ＞ 战技 ≫ 普攻（参考 1/6/10）</span></div>
+        <div class="warn">⚠️ <b>旋火轮开大瞬间会"锁定面板"。</b>必须等班尼特先开大，香菱再开大，否则吃不到加攻。</div>
+        <div class="note">充能够用之后，把充能武器换成双暴 / 精通武器可以直接提伤害。班尼特双 E 手法下 200–220% 充能即可循环。</div>
+      </div>
+    </div>
+
+    <!-- 班尼特 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el fire">火</span>班尼特 <span class="star">★★★★</span></div>
+        <div class="role">加攻 + 治疗 · 单手剑 · 1 命质变</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>220%+</strong></div>
+          <div><em>大招等级</em><strong>9 级以上</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>宗室之仪 4 件套</b>（也可 4 教官给反应队加精通）</span></div>
+        <div class="row"><b>主词条</b><span>充能沙或生命沙 / 生命杯 / 治疗头。充能够就换「生生治」</span></div>
+        <div class="row"><b>副词条</b><span>充能 &gt; 生命</span></div>
+        <div class="row"><b>武器</b><span>风鹰剑（基础攻击高）＞ 原木刀 / 西风剑 / 祭礼剑</span></div>
+        <div class="row"><b>天赋</b><span>爆发 ≫ 战技 ＞ 普攻（参考 1/1/10）</span></div>
+        <div class="note">加攻量看武器的<b>基础攻击力</b>，所以高白值武器比花哨特效更有用。奶量看生命值，生命高才不容易暴毙。</div>
+      </div>
+    </div>
+
+    <!-- 行秋 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>行秋 <span class="star">★★★★</span></div>
+        <div class="role">后台挂水 + 减伤抗打断 · 单手剑</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>充能效率</em><strong>180% – 210%</strong></div>
+          <div><em>非祭礼剑</em><strong>需 225%</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>绝缘之旗印 4 件套</b> 或 2 水伤 + 2 宗室</span></div>
+        <div class="row"><b>主词条</b><span>充能沙 / 水伤杯 / 双暴头</span></div>
+        <div class="row"><b>武器</b><span><b>祭礼剑</b>（必带，重置战技让两次 E 攒够能量）。想提伤害可换双暴武器 + 充能沙</span></div>
+        <div class="row"><b>天赋</b><span>爆发 ＞ 战技 ＞ 普攻</span></div>
+        <div class="note">祭礼剑能重置战技，没有的话充能门槛直接抬到 225%，否则大招断档、蒸发链就断了。充能溢出后可以把充能沙换攻击沙。</div>
+      </div>
+    </div>
+
+    <!-- 那维莱特 -->
+    <div class="ch" data-c="main">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>那维莱特 <span class="star">★★★★★</span></div>
+        <div class="role">站场主 C · 法器 · 0 命机制完整，1 命质变</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>生命值</em><strong>35000 – 40000</strong></div>
+          <div><em>暴击率</em><strong>60% – 65%</strong></div>
+          <div><em>暴击伤害</em><strong>180%+</strong></div>
+          <div><em>充能效率</em><strong>120% – 130%</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>逐影猎人 4 件套</b>（生命变动叠暴击，重击自带扣血回血，几乎全程吃满）。过渡：2 猎人 + 2 花海甘露 / 千岩</span></div>
+        <div class="row"><b>主词条</b><span><b>生命沙</b> / 水伤杯 / 暴击或暴伤头</span></div>
+        <div class="row"><b>副词条</b><span>双暴 &gt; 生命% &gt; 精通 &gt; 攻击% &gt; 充能</span></div>
+        <div class="row"><b>武器</b><span>专属五星 ＞ 试作金珀 / 遗祀玉珑；四星匣里日月、流浪乐章</span></div>
+        <div class="row"><b>天赋</b><span>普攻点满 ＞ 战技 ＞ 爆发</span></div>
+        <div class="warn">⚠️ <b>别按传统主 C 思路堆攻击。</b>他的核心伤害吃生命值上限，攻击沙收益极低。他只能用法器，双手剑单手剑那些别选错。</div>
+        <div class="note">带猎人四件套时暴击堆到 40% 左右就能满爆，其他套装则要 60–70%。精通 80–120 够用（蒸发队收益更高，纯水队可略过）。充能太低会导致大招增益断档。1 命给霸体抗打断，可以摆脱护盾角色。</div>
+      </div>
+    </div>
+
+    <!-- 芙宁娜 -->
+    <div class="ch" data-c="sup">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>芙宁娜 <span class="star">★★★★★</span></div>
+        <div class="role">全队增伤 + 后台副 C · 单手剑 · 0 命即可</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>生命值</em><strong>4.2 万 – 4.5 万</strong></div>
+          <div><em>暴击率</em><strong>65%+</strong></div>
+          <div><em>暴击伤害</em><strong>130%+</strong></div>
+          <div><em>充能效率</em><strong>单水 180% / 双水 140%</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>黄金剧团 4 件套</b>（同词条下比其他套装高 20%+）。过渡：剧团 / 水仙 / 花海 / 沉沦 / 千岩 自由 2+2</span></div>
+        <div class="row"><b>主词条</b><span>生命沙或充能沙 / 生命杯或水伤杯 / 双暴头</span></div>
+        <div class="row"><b>副词条</b><span>双暴 &gt; 生命 &gt; 充能 &gt; 精通</span></div>
+        <div class="row"><b>武器</b><span>祭礼剑（快速叠气氛值）＞ 西风剑 / 腐殖之剑 ＞ 专属</span></div>
+        <div class="row"><b>天赋</b><span>爆发 ＞ 战技 ＞ 普攻（纯辅助把爆发点到 8 级就够，资源留给主 C）</span></div>
+        <div class="note">4 万生命吃满天赋。带祭礼剑可让充能门槛再降约 20%。充能不足会导致爆发断档、气氛值维持不住。<b>不推荐进胡桃队</b>——她的治疗会干扰压血线。爆发后普攻第 3、5 段有后摇，用冲刺取消可提升约 12% 输出。</div>
+      </div>
+    </div>
+
+    <!-- 万叶 -->
+    <div class="ch" data-c="sup">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>枫原万叶 <span class="star">★★★★★</span></div>
+        <div class="role">聚怪 + 减抗 + 增伤 · 单手剑 · 泛用辅助天花板</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>元素精通</em><strong>800+</strong></div>
+          <div><em>天赋</em><strong>可以不点</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>翠绿之影 4 件套</b>（风套，扩散后减对应元素抗性 40%）</span></div>
+        <div class="row"><b>主词条</b><span>精通沙 / 精通杯 / 精通头，全堆精通</span></div>
+        <div class="row"><b>武器</b><span>祭礼剑 / 西风剑 / 专属。纯辅助也可以带讨龙英杰谭给主 C 加攻</span></div>
+        <div class="note">精通直接转化为全队元素伤害加成，所以三件主词条全精通就完事，<b>不用追双暴</b>。技能是长按战技聚怪 + 爆发扩散。</div>
+      </div>
+    </div>
+
+    <!-- 砂糖 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>砂糖 <span class="star">★★★★</span></div>
+        <div class="role">聚怪 + 减抗 + 精通拐 · 法器 · 常驻池易出</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>元素精通</em><strong>越高越好</strong></div>
+          <div><em>副词条</em><strong>精通 + 充能</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span><b>翠绿之影 4 件套</b></span></div>
+        <div class="row"><b>主词条</b><span>精通沙 / 精通杯 / 精通头</span></div>
+        <div class="row"><b>武器</b><span>讨龙英杰谭（给主 C 加攻，三星但极强）、祭礼残章、西风秘典</span></div>
+        <div class="note">平民版的万叶。国家队里她负责扩散水火减抗并共享精通，让香菱的蒸发伤害再上一个台阶。</div>
+      </div>
+    </div>
+
+    <!-- 八重神子 -->
+    <div class="ch" data-c="sup star">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>八重神子 <span class="star">★★★★★</span></div>
+        <div class="role">后台高频挂雷 · 法器 · 星超导队最佳雷位</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>核心价值</em><strong>高频挂雷</strong></div>
+          <div><em>套装</em><strong>影中沉凝的幻灭</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span>星超导队<b>首选幻灭套</b>，未成套时用金色散件过渡</span></div>
+        <div class="row"><b>机制</b><span>星超导按"附着次数"叠层，高频挂雷的角色收益最高</span></div>
+        <div class="warn">⚠️ <b>别带剧团套。</b>星超导体系触发不了剧团套的增伤，会直接亏约 40% 伤害——这是新手最常踩的坑。</div>
+        <div class="note">替代位：阿罗夏（7.0 专属挂雷，满命提升明显）、北斗（宗室 4，充能 250%+）、菲谢尔、久岐忍。</div>
+      </div>
+    </div>
+
+    <!-- 久岐忍 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>久岐忍 <span class="star">★★★★</span></div>
+        <div class="role">治疗 + 超绽放触发器 · 单手剑</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>元素精通</em><strong>越高越好</strong></div>
+          <div><em>定位</em><strong>无脑堆精通</strong></div>
+        </div>
+        <div class="row"><b>圣遗物</b><span>精通向套装，主词条三件全精通即可</span></div>
+        <div class="row"><b>玩法</b><span>草 + 水生成草原核，她挂雷触发<b>超绽放</b>追踪弹</span></div>
+        <div class="note">平民"种门"的核心。不用刷极品圣遗物，精通堆上去就有稳定输出，同时兼任治疗位，一举两得。</div>
+      </div>
+    </div>
+
+    <!-- 菲谢尔 -->
+    <div class="ch" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>菲谢尔 <span class="star">★★★★</span></div>
+        <div class="role">后台雷输出 · 弓 · 6 命质变</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div class="hl"><em>6 命</em><strong>质变节点</strong></div>
+          <div><em>副词条</em><strong>双暴 &gt; 攻击 &gt; 精通</strong></div>
+        </div>
+        <div class="row"><b>定位</b><span>脱手雷伤，感电队 / 超绽放队 / 星超导队都能插进去</span></div>
+        <div class="note">资源投入顺序里排第三（班尼特 → 行秋/香菱 → 菲谢尔）。泛用性极强，几乎任何缺后台雷的队伍都能用。</div>
+      </div>
+    </div>
+
+    <!-- 安娜丝塔夏 -->
+    <div class="ch" data-c="new main sup">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>安娜丝塔夏 <span class="star">★★★★★</span><span class="tag t-new">7.3 待上线</span></div>
+        <div class="role">冰之女皇 · 弓 · 双形态：站场主 C 或辅助</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div><em>上线时间</em><strong>12 月 16 日</strong></div>
+          <div><em>配套五星弓</em><strong>银昼</strong></div>
+        </div>
+        <div class="row"><b>机制</b><span>星烁体系核心。能把力量集中在自己身上站场输出，也能分给队友做辅助；输出围绕<b>星超导</b>，辅助可支援星超导与星扩散</span></div>
+        <div class="row"><b>新圣遗物</b><span><b>肇史之遗</b>（2 件攻击 +18%；4 件施放战技/爆发/普攻攒「星火」，持星火时冰伤暴击率 +20%，星烁反应伤害再 +20%）</span></div>
+        <div class="row"><b>培养材料</b><span>新周本「永恒超验统辖矩阵」产出，含「慈爱」系列天赋书</span></div>
+        <div class="warn">⚠️ <b>具体面板数值等上线后实测。</b>她不是通用输出，而是体系核心——已有星烁队的号收益明显更高，从零搭成本偏高。</div>
+        <div class="note">预计走「攻击沙 + 攻击杯 + 双暴头」路线（星烁反应不吃元素伤害加成，与桑多涅、奥黛塔同理），但请以正式服数据为准。</div>
+      </div>
+    </div>
+
+    <!-- 达妮卡 -->
+    <div class="ch" data-c="new sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>达妮卡 <span class="star">★★★★★</span><span class="tag t-new">7.3 待上线</span></div>
+        <div class="role">雷系盾辅 · 双手剑 · 有一定站场能力</div>
+      </div>
+      <div class="bd">
+        <div class="stat">
+          <div><em>上线时间</em><strong>12 月 16 日</strong></div>
+          <div><em>配套五星</em><strong>春潮（双手剑）</strong></div>
+        </div>
+        <div class="row"><b>机制</b><span>星超导队的护盾辅助。提供护盾 + 队伍增益，并<b>降低敌人的冰、雷元素抗性</b>；施放战技唤出船锚后可进一步减抗</span></div>
+        <div class="row"><b>培养材料</b><span>世界首领「嵌合海盘兽」（同时操纵冰与火）</span></div>
+        <div class="row"><b>其他</b><span>完成传说任务可获得她的特殊发饰外观</span></div>
+        <div class="warn">⚠️ <b>面板数值等上线后实测。</b>作为生存位，预计堆生命 / 防御 + 充能，具体以正式服为准。</div>
+        <div class="note">队里缺生存、减抗和进攻辅助的话，她的优先级较高——实战容错提升最直接。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <b>面板速记口诀</b>
+    输出位先看<b>充能够不够循环</b>，再看双暴按 1:2 配平；星烁 / 月曜体系<b>用攻击杯不用元素杯</b>（反应不吃元素伤害加成）；辅助位主词条对就行，别在辅助身上刷极品圣遗物。
+  </div>
+</section>
+
+<!-- ============ 命座性价比 ============ -->
+<section id="const">
+  <h2><span class="dot"></span>命座性价比分析</h2>
+  <p class="lead">命座是<b>沉没成本最高</b>的投入——同样的原石抽新角色往往更值。下面按「值不值得追」拆解，只讲<b>关键命座</b>，过渡命座一笔带过。提升幅度是社区实测的<b>约数</b>，受配队和练度影响会有浮动。</p>
+
+  <div class="callout warn">
+    <b>先记住三条铁律</b>
+    ① <b>四星命座靠歪，不要为了四星下池子。</b>抽五星时顺带歪到的四星，攒着攒着就满了；专门为某个四星命座去抽限定池，性价比远低于直接抽个新五星。<br>
+    ② <b>五星命座和专武二选一时，多数情况优先命座。</b>命座往往带机制改变，专武多数只是数值——尤其星烁体系，命座对团队的收益远大于一把专武。<br>
+    ③ <b>0 命完整的角色就别追命座。</b>钟离、万叶这类「0 命即毕业」的角色，补命座等于把原石换成锦上添花。
+  </div>
+
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:13px;color:var(--sub);margin-bottom:4px">质变型</div>
+      <div style="font-size:16px;font-weight:700;color:#a86400;margin-bottom:6px">改了机制或配队</div>
+      <p style="font-size:13px;color:var(--sub)">如那维莱特 1 命给霸体、芙宁娜 2 命解放群奶。<b>这类最值得追</b>，因为它换来的是配队自由，不只是数字。</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:13px;color:var(--sub);margin-bottom:4px">数值型</div>
+      <div style="font-size:16px;font-weight:700;color:var(--brand);margin-bottom:6px">只是伤害变高</div>
+      <p style="font-size:13px;color:var(--sub)">如雷神 2 命 +40% 直伤、流浪者 2 命 +28%。<b>值得但别上头</b>——同样的原石换个新体系可能更划算。</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:13px;color:var(--sub);margin-bottom:4px">手感 / 循环型</div>
+      <div style="font-size:16px;font-weight:700;color:#0c8599;margin-bottom:6px">不加算伤害</div>
+      <p style="font-size:13px;color:var(--sub)">如魈 1 命多一次 E、珐露珊 6 命不用蓄力。<b>体验提升明显但伤害不变</b>，看你自己嫌不嫌麻烦。</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:13px;color:var(--sub);margin-bottom:4px">垫脚石</div>
+      <div style="font-size:16px;font-weight:700;color:#aab2c5;margin-bottom:6px">只为凑满命</div>
+      <p style="font-size:13px;color:var(--sub)">技能等级 +3、小额协同攻击。<b>单独抽它们毫无意义</b>，只有在冲 6 命的路上才有价值。</p>
+    </div>
+  </div>
+
+  <div class="filter" id="constFilter">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="worth">值得追</button>
+    <button data-f="zero">0 命够用</button>
+    <button data-f="star">星烁体系</button>
+    <button data-f="four">平民四星</button>
+  </div>
+
+  <div class="cst" id="constGrid">
+
+    <!-- 桑多涅 -->
+    <div class="ch2" data-c="worth star main">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>桑多涅 <span class="rec s">1 命起追</span></div>
+        <div class="role">站场主 C · 星超导核心 · 命座曲线最平滑的一个</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>质变</i></div>
+          <div class="st key"><b>2</b><i>质变</i></div>
+          <div class="st"><b>3</b><i>+10%</i></div>
+          <div class="st skip"><b>4</b><i>过渡</i></div>
+          <div class="st skip"><b>5</b><i>过渡</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>解算功率上涨速度 <b>-50%</b>，单轮重击从 3 次变 6 次射线；<b>全队星超导伤害 +30%</b>。手法直接简化一半，还顺带给未来所有星超导队友加伤害。</span></li>
+          <li class="key"><n>2 命</n><span>冷凝射线暴伤 <b>+40%</b>，且每次发射再叠 20% 暴伤（最多 3 层）。<b>配合 1 命的延长扫射，单轮 6 发的收益直接翻倍</b>——这是 1、2 命必须连着抽的原因。</span></li>
+          <li><n>3 命</n><span>普攻等级 +3。重击吃普攻倍率，约 +10%。不冲满命的话，<b>3 命是抽取上限</b>。</span></li>
+          <li class="skip"><n>4 / 5 命</n><span>4 命星超导命中召唤棱晶谐振炮协同攻击（125% 攻击，每 4 秒一次），伤害不高但能回能；5 命大招 +3。都是过渡。</span></li>
+          <li class="key"><n>6 命</n><span>第 3 发射线变<b>集束型</b>，额外 4 段 100% 攻击冰伤；辉映状态下转 4 段 80% 星超导伤害，且自身全部星超导伤害<b>擢升 20%</b>（独立乘区）。输出形态直接质变。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>0 命可玩，但 1 命是<b>性价比最高的档位</b>——手法简化 + 全队增伤双收益。1、2 命连抽收益最大。<b>专武机制不绑定</b>，所以<b>命座优先于专武</b>，到 6 命前再考虑武器都来得及。</div>
+      </div>
+    </div>
+
+    <!-- 奥黛塔 -->
+    <div class="ch2" data-c="worth star sup">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>奥黛塔 <span class="rec s">2 命质变</span></div>
+        <div class="role">后台副 C / 辅助 · 星烁反应的「少女」位 · 保值性极强</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>机制</i></div>
+          <div class="st key"><b>2</b><i>质变</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>过渡</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>特殊战技追加一段冰伤（300% 星超导 / 450% 星扩散）；「华彩」上限 <b>4 层 → 6 层</b>，星烁增伤从 60% 提到 <b>90%</b>；后台转移速度从每秒 1 层提到 2 层，队友吃满 buff 的时间缩短一半。</span></li>
+          <li class="key"><n>2 命</n><span><b>核心质变。</b>每层华彩额外 +7% 攻击（6 层共 <b>42% 攻击</b>，差不多一个攻击杯）——星超导体系最缺的就是加攻乘区；另外独舞倒影在场时<b>附近敌人减抗 20%</b>（星超导减冰/雷，星扩散减冰/风），几乎全程覆盖，能直接解放一个减抗位。团队提升约 <b>20–30%</b>。</span></li>
+          <li><n>4 命</n><span>大招效果分一半给队友（全队 +25% 星烁增伤），队友触发星烁时追加协同攻击（每 3.5 秒一次）。看着不错，但<b>星烁体系最不缺的就是增伤</b>，实际提升有限。</span></li>
+          <li class="key"><n>6 命</n><span>转移华彩时<b>自己层数不再减少</b>，全程吃满 90% 星烁增伤 + 42% 加攻，后台伤害质变；华彩影响下的角色星烁伤害<b>擢升 25%</b>，自身再额外擢升 20%。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0+0 极具性价比</b>，机制完整，兼具输出与辅助，和「少女」之于月反应一个定位——无论你已抽桑多涅还是等后续星烁大 C，她都能塞进队。推荐路线 <b>0+0 → 2+0 → 2+1 → 6+1</b>。<span class="red">专武优先级低于命座</span>，充能缺口让队友带充能武器补就行。<br><b>一个例外：</b>2 命的 42% 加攻对<b>精通倍率</b>角色（如梦见月瑞希的星扩散）提升很小，所以星扩散队的 2 命收益明显低于星超导队。</div>
+      </div>
+    </div>
+
+    <!-- 八重神子 -->
+    <div class="ch2" data-c="worth star sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>八重神子 <span class="rec a">按队伍定</span></div>
+        <div class="role">后台雷副 C · 加强后是星超导最佳雷后台</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>星队关键</i></div>
+          <div class="st"><b>2</b><i>手感</i></div>
+          <div class="st skip"><b>3</b><i>过渡</i></div>
+          <div class="st"><b>4</b><i>回能</i></div>
+          <div class="st skip"><b>5</b><i>过渡</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>除回能外，触发超导 / 星超导时给<b>全队 +50% 雷伤、+50% 星超导增伤</b>（10 秒）。<b>这个数值是同类里最高的</b>，让她从纯副 C 变成有团队增益的辅助位。<b>但只在星超导队关键</b>——其他队伍里基本只是容错率提升。</span></li>
+          <li><n>2 命</n><span>杀生樱初始等阶提升、索敌范围 +60%，并给自己和场上角色 <b>+200 精通</b>。多波次和怪物乱跑时手感差别很大，但队伍收益一般。</span></li>
+          <li><n>4 命</n><span>杀生樱命中给全队 20% 雷伤、给自己回能、大招 +100% 增伤。加强后从鸡肋变得相对强力，<b>彻底解放充能需求</b>，但神子的伤害大头依然是战技。</span></li>
+          <li class="key"><n>6 命</n><span>杀生樱无视 60% 防御（只对直伤有效），新增<b>自身星超导暴伤 +200%</b>。满命后星超导伤害能占到她总伤的 <b>60% 以上</b>，成为真正意义上的星超导大 C。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>分两种情况——<b>玩星超导队：1 命是关键，6 命大提升</b>，性价比最高的抽法是只抽本体然后日常白嫖 1 命；<b>玩其他队（激化、雷火直伤）：0 命即可</b>，命座性价比都一般。</div>
+      </div>
+    </div>
+
+    <!-- 芙宁娜 -->
+    <div class="ch2" data-c="worth sup">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>芙宁娜 <span class="rec s">2 命质变</span></div>
+        <div class="role">全队增伤辅助 · 0 命即 T0 · 命座改变配队逻辑</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>拔上限</i></div>
+          <div class="st key"><b>2</b><i>质变</i></div>
+          <div class="st"><b>3</b><i>+8%</i></div>
+          <div class="st"><b>4</b><i>回能</i></div>
+          <div class="st"><b>5</b><i>+12%</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>开大直接得 150 气氛值（保底 37.5% 增伤），气氛值上限 <b>300 → 400</b>，也就是<b>增伤上限从 75% 提到 100%</b>。直接解决 0 命「叠层慢」这个最大痛点，<b>0 命玩家的性价比神座</b>。</span></li>
+          <li class="key"><n>2 命</n><span><b>核心质变。</b>气氛值获取效率 <b>+250%</b>（每 1% 生命变动从得 1 点变成 3.5 点），基本开大就叠满；溢出部分还能转成自身生命上限（至多 140%）。<b>最大的意义是不再刚需群体奶</b>——可以直接配班尼特、希诺宁这类单体奶的强力辅助，配队自由度暴涨。</span></li>
+          <li><n>3 命</n><span>大招 +3 级，13 级可提供 124% 增伤，<b>建议点满</b>。</span></li>
+          <li><n>4 命</n><span>战技命中或歌者回血时回 4 点能量（每 5 秒一次），<b>相当于 40% 充能</b>。到这一档终于可以换掉充能沙改生命沙。</span></li>
+          <li class="key"><n>6 命</n><span>战技后获得 10 秒水附魔，普攻类伤害按生命上限加成；<b>烧血回血合二为一，彻底解绑奶妈</b>。另一个质变，但只生效 6 刀，属重氪向。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0 命核心机制完整</b>，是新手最值得入手的档位，不抽命座也完全够用。有原石的话<b>抽取顺序是 1 命 &gt; 2 命 &gt; 专武</b>——专武只拉高伤害，解决不了充能卡手和叠层慢这两个核心痛点。已有 1 命强烈建议补到 2 命。</div>
+      </div>
+    </div>
+
+    <!-- 那维莱特 -->
+    <div class="ch2" data-c="worth main">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>那维莱特 <span class="rec s">1 命质变</span></div>
+        <div class="role">站场主 C · 命座设计扎实，几乎每档都有实打实的收益</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>质变</i></div>
+          <div class="st"><b>2</b><i>+18%</i></div>
+          <div class="st"><b>3</b><i>+21%</i></div>
+          <div class="st"><b>4</b><i>多一轮</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span><b>最有性价比的一档。</b>蓄力和喷水时抗打断提到<b>霸体级别</b>，不会被击飞；登场时固定获得一层固有天赋。真正的作用是<b>解放配队</b>——0 命必须带盾，1 命后可以把盾位换成输出或辅助，战略意义远大于数值。</span></li>
+          <li><n>2 命</n><span>按天赋层数提高重击暴伤 42%，提升约 <b>15–20%</b>。有了它圣遗物可以灵活调整。</span></li>
+          <li><n>3 命</n><span>普攻等级上限 +3，比 2 命再提约 <b>21%</b>。</span></li>
+          <li><n>4 命</n><span>受到治疗时额外生成一个水球，三轮强化重击能多出 3 个球，<b>可以打出第 4 轮</b>。配合 6 命效果最好。</span></li>
+          <li class="key"><n>6 命</n><span>喷射过程中自动吸球，每吸一个延长 1 秒并回血，可持续攻击约 <b>11 秒</b>，不用再打 3 次重击；喷射时每 2 秒还额外生成小水波。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>1 命完全体</b>，不推荐 3 命以上。0 命要靠护盾位兜底，1 命后配队自由度质变——这个收益比任何数值命座都实在。<br><b>6 命有个反直觉的坑：</b>喷射太久会导致中途减抗增伤掉光，却没机会切人补 buff，所以满命配万叶时尽量让万叶开大而不是只放战技。</div>
+      </div>
+    </div>
+
+    <!-- 雷电将军 -->
+    <div class="ch2" data-c="worth main sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>雷电将军 <span class="rec a">0 命或 2 命</span></div>
+        <div class="role">充能辅助 + 站场 C · 命座策略最「非此即彼」的一个</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st bad"><b>1</b><i>&lt;8%</i></div>
+          <div class="st key"><b>2</b><i>+40%</i></div>
+          <div class="st"><b>3</b><i>+15%</i></div>
+          <div class="st bad"><b>4</b><i>性价比低</i></div>
+          <div class="st bad"><b>5</b><i>&lt;3%</i></div>
+          <div class="st bad"><b>6</b><i>性价比低</i></div>
+        </div>
+        <ul class="cl">
+          <li class="bad"><n>1 命</n><span>加速叠愿力，但 0 命常规循环就能叠到 48–56 层，<b>实际提升不到 8%</b>。看着香，实则鸡肋。</span></li>
+          <li class="key"><n>2 命</n><span><b>无视敌人 60% 防御，直伤约 +40%</b>，让她从充能拐跃升为能打单核的主 C。<b>是目前性价比最高的五星命座之一</b>。</span></li>
+          <li><n>3 命</n><span>在 2 命基础上再提约 15% 直伤。收益依然明显，但已是锦上添花。</span></li>
+          <li class="bad"><n>4 / 5 / 6 命</n><span>4 命无法增益自身、单核队价值低，且要第二轮循环才生效；5 命战技倍率低、9 级战技的增伤已到上限，提升不到 3%；6 命减队友大招 CD，但受队友战技冷却限制很难达到理想效果。<b>三档全是坑</b>。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>策略简单粗暴——<b>要么 0 命止步，要么 2 命起步</b>。0 命就是完整的辅助 + 副 C，能应对九成内容。<span class="red">玩超绽放流的话任何命座都没有提升</span>，0 命即完全体，抽命座纯属浪费原石。</div>
+      </div>
+    </div>
+
+    <!-- 七七 -->
+    <div class="ch2" data-c="star sup">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>七七 <span class="rec b">星导队 6 命</span></div>
+        <div class="role">冰系奶 · 星导加强后部分命座获得额外价值</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st"><b>1</b><i>回能</i></div>
+          <div class="st"><b>2</b><i>+50%攻</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>减攻</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>战技命中带真符的敌人回 2 点能量；星导状态下额外回 6 点（每 6 秒一次）。<b>缓解她 80 能量的高昂大招需求</b>。</span></li>
+          <li><n>2 命</n><span>对冰元素影响下的敌人普攻重击 +15%；星导状态下<b>七七自身攻击力 +50%</b>。可开「攻攻爆海染套」站场流，但不推荐新手这么玩。</span></li>
+          <li><n>4 命</n><span>被真符标记的敌人攻击力 -20%；星导状态下触发真符治疗时，额外为血量百分比最低的队友回血（七七攻击力的 180%）。<b>减攻是实打实的生存提升</b>。</span></li>
+          <li class="key"><n>6 命</n><span>大招可<b>复活倒下的队友</b>（恢复 50% 生命，15 分钟冷却）；星导状态下获得 4 层「玄奥之眼」，场上角色造成星导伤害时消耗一层，<b>提升该伤害七七攻击力的 600%</b>。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>0 命就能在星导队正常发挥作用，<b>不需要命座</b>。但 <b>6 命是她在星导队最大的提升</b>——如果你是星超导玩家且刚好卡在 5 命，升 6 命很值；否则不必强求。</div>
+      </div>
+    </div>
+
+    <!-- 珐露珊 -->
+    <div class="ch2" data-c="four sup worth">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>珐露珊 <span class="rec s">2 / 6 命</span></div>
+        <div class="role">唯一风拐 · 命座阶梯感极强 · 魈 / 流浪者 / 法尔伽的核心</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st skip"><b>1</b><i>过渡</i></div>
+          <div class="st key"><b>2</b><i>质变</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>回能</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>战技使用次数 +1，主要方便产球和挂风，提升不大。</span></li>
+          <li class="key"><n>2 命</n><span>大招持续时间延长，多面体多转一圈，<b>实际 buff 时间最长可达 22 秒</b>——这正好让魈的整个爆发期全程吃到加成。<b>对风 C 是实打实的覆盖率质变</b>。</span></li>
+          <li><n>4 命</n><span>每次风压坍缩按命中敌人数回能，缓解自身充能压力。<b>但单抽 4 命意义不大</b>，它需要 6 命配合才能完美发挥。</span></li>
+          <li class="key"><n>6 命</n><span>大招增益下的角色获得<b>风元素暴伤加成</b>；风伤攻击周期性自动产生风压坍缩，<b>后台每轮可产至多 8 个风元素微粒，且不再需要蓄力射箭</b>。既提伤害又简化操作，还大幅缓解充能。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>0 命机制完整可用（配西风猎弓 + 宗室套即可），<b>关键命座是 2 命和 6 命</b>。1、3、5 命基本是垫脚石。<br><b>实战差异：</b>非 6 命必须「E 接蓄力射箭」才能触发风涡回能，充能需求 250%+；6 命后<b>直接开大即可后台回能</b>，充能能降到 170% 左右。<b>7.3 下半风伤 +75% 的深渊里，她的优先级明显上升。</b></div>
+      </div>
+    </div>
+
+    <!-- 班尼特 -->
+    <div class="ch2" data-c="four sup worth">
+      <div class="hd">
+        <div class="nm"><span class="el fire">火</span>班尼特 <span class="rec s">1 命必备</span></div>
+        <div class="role">「六星火神」· 全游戏最泛用的攻击辅助</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>质变</i></div>
+          <div class="st skip"><b>2</b><i>—</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st skip"><b>4</b><i>—</i></div>
+          <div class="st"><b>5</b><i>稳定</i></div>
+          <div class="st bad"><b>6</b><i>有争议</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span><b>全游戏性价比最高的四星命座。</b>攻击加成<b>不再受生命值限制</b>（0 命时血量低了加攻会打折），并额外追加班尼特基础攻击力的 20%。这一命直接让他从「好用」变成「必带」。</span></li>
+          <li><n>5 命</n><span>大招等级 +3，进一步提高治疗和增伤数值。稳定提升。</span></li>
+          <li class="bad"><n>6 命</n><span>大招圈内角色普攻获得<b>火元素附魔</b>。<b>这是全游戏最著名的争议命座</b>——对火 C 队是增益，但对<b>雷神国家队、融化队、部分物理队是负收益</b>（会覆盖原本的附魔）。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>1 命必须拿到</b>，1 命之后不建议专门追命座，等歪就行。<br><span class="red">6 命开之前想清楚：</span>你主玩什么队。如果常玩雷国、融化或物理队，<b>6 命会帮倒忙</b>；只玩火 C 队则可以点。老玩家普遍建议停在 5 命。</div>
+      </div>
+    </div>
+
+    <!-- 香菱 -->
+    <div class="ch2" data-c="four sup worth">
+      <div class="hd">
+        <div class="nm"><span class="el fire">火</span>香菱 <span class="rec s">4 命质变</span></div>
+        <div class="role">后台火副 C · 锁面板之王 · 满命前 4 命最关键</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st"><b>1</b><i>减抗</i></div>
+          <div class="st skip"><b>2</b><i>鸡肋</i></div>
+          <div class="st"><b>3</b><i>稳定</i></div>
+          <div class="st key"><b>4</b><i>质变</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>攻速</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>命中后降低敌人火抗。属于独立乘区，小幅但实在。</span></li>
+          <li class="skip"><n>2 命</n><span>略微提升站场伤害，<b>实战几乎用不到</b>——她是开大就退场的后台角色。</span></li>
+          <li class="key"><n>4 命</n><span><b>旋火轮持续时间延长 4 秒</b>，相当于大招伤害 <b>+30%–40%</b>。<b>满命前性价比最高的一档</b>，雷国、万达、融甘这些队里都非常关键。想深渊满星，4 命十分关键。</span></li>
+          <li><n>6 命</n><span>旋火轮攻击速度 +30%，小幅提升伤害。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>4 命是质变点</b>，其他命座没必要专门补。香菱的就业面在当前版本有所收窄（数值偏旧、大招启动成本高），但后台挂火能力依旧是第一。<br><b>提醒：</b>她开大会<b>锁面板</b>，所以必须班尼特先开大再切她开大——顺序错了伤害直接少一截。</div>
+      </div>
+    </div>
+
+    <!-- 行秋 -->
+    <div class="ch2" data-c="four sup worth">
+      <div class="hd">
+        <div class="nm"><span class="el water">水</span>行秋 <span class="rec s">2 / 6 命</span></div>
+        <div class="role">万金油挂水副 C · 泛用性天花板 · 四星自选优先级最高</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st"><b>1</b><i>容错</i></div>
+          <div class="st key"><b>2</b><i>质变</i></div>
+          <div class="st"><b>3</b><i>稳定</i></div>
+          <div class="st"><b>4</b><i>独立乘区</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>雨帘剑最大数量 +1，提升减伤与挂水稳定性。</span></li>
+          <li class="key"><n>2 命</n><span><b>大招延长 3 秒（15 → 18 秒），并降低敌人 15% 水抗</b>。满命前最划算的命座之一——循环更丝滑，伤害提升显著。</span></li>
+          <li><n>4 命</n><span>大幅提高战技伤害，是独立乘区，打核爆副 C 的能力明显增强。</span></li>
+          <li class="key"><n>6 命</n><span>剑雨从 45 支提到 <b>60 支（伤害约 +33%）</b>，且雨帘剑命中回 2 点能量，<b>充能压力大幅缓解</b>——可以直接把充能沙换成攻击沙。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>满命前无脑补 2 命，再补 6 命</b>，中间的 3、4、5 命不用特意获取。泛用性全游戏第一——适配所有需要挂水、减伤、抗打断的阵容，也适配当下的月体系主 C。<b>如果有四星自选机会，行秋是首选。</b></div>
+      </div>
+    </div>
+
+    <!-- 久岐忍 -->
+    <div class="ch2" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>久岐忍 <span class="rec a">2 命</span></div>
+        <div class="role">精通奶妈 · 超绽放 / 超激绽触发器 · 培养成本极低</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st skip"><b>1</b><i>—</i></div>
+          <div class="st key"><b>2</b><i>无缝</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>—</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>免死</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>2 命</n><span>战技持续时间 <b>延长 3 秒</b>，消除真空期做到无缝循环，在超激绽队里能打出更多反应伤害。<b>性价比最高的一档。</b></span></li>
+          <li><n>6 命</n><span>获得一次免死机会，弥补她自扣血容易暴毙的缺点。<b>锦上添花，成本巨大</b>——只值得已经 5 命的玩家顺手捞。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>0 命就能用，<b>2 命是唯一值得专门补的档位</b>，6 命不推荐强求。她的优势是只需堆精通和等级，圣遗物用乐园遗落之花或饰金之梦即可，成型极快。</div>
+      </div>
+    </div>
+
+    <!-- 菲谢尔 -->
+    <div class="ch2" data-c="four sup star">
+      <div class="hd">
+        <div class="nm"><span class="el elec">雷</span>菲谢尔 <span class="rec a">6 命</span></div>
+        <div class="role">「雷行秋」· 后台高频挂雷 · 激化 / 超绽放 / 星超导通用</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st skip"><b>1</b><i>—</i></div>
+          <div class="st"><b>2</b><i>范围</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>回血</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>2 命</n><span>扩大奥兹的攻击范围，对群时更容易触发超绽放。</span></li>
+          <li><n>4 命</n><span>开大后回血，提高生存能力。</span></li>
+          <li class="key"><n>6 命</n><span><b>奥兹登场时间延长 2 秒并追加协同攻击</b>，提供更高频的雷元素附着。这是她最关键的命座——激化和超绽放的伤害都吃触发次数。<b>但成本高，只值得已 4–5 命的玩家下池捞。</b></span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b>低命也能当挂雷工具人用，<b>6 命是质变但性价比不高</b>，0–3 命的玩家绕行。她在星超导队里是最容易获取的雷后台之一（主线送阿罗夏之前是首选过渡）。</div>
+      </div>
+    </div>
+
+    <!-- 砂糖 -->
+    <div class="ch2" data-c="four sup">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>砂糖 <span class="rec b">1 命实用</span></div>
+        <div class="role">精通拐 + 聚怪 · 没有万叶时的最佳替代 · 7.3 下半风伤地脉的受益者</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>三段 E</i></div>
+          <div class="st skip"><b>2</b><i>—</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>减 CD</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>增伤</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>战技使用次数 +1，<b>配祭礼残章可以连放三次 E</b>，聚怪、削韧、产球能力都明显提升。<b>最实用的一档。</b></span></li>
+          <li><n>4 命</n><span>减少战技冷却，可多次触发双扩散。</span></li>
+          <li><n>6 命</n><span>大招发生元素转化后为对应元素增伤。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>1 命和 6 命是关键</b>，但都是锦上添花——0 命的砂糖就已经是合格的精通拐了。<b>7.3 下半风伤 +75% 期间她的价值上升</b>，但注意<b>她的风伤在后台吃不到这条加成</b>，别指望靠她打输出。</div>
+      </div>
+    </div>
+
+    <!-- 迪奥娜 -->
+    <div class="ch2" data-c="four sup star">
+      <div class="hd">
+        <div class="nm"><span class="el ice">冰</span>迪奥娜 <span class="rec b">0 命够用</span></div>
+        <div class="role">冰盾 + 治疗 · 命座偏功能性 · 星超导队的性价比生存位</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st"><b>1</b><i>充能</i></div>
+          <div class="st"><b>2</b><i>盾量</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st skip"><b>4</b><i>—</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>精通拐</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>降低充能需求，优化循环。</span></li>
+          <li><n>2 命</n><span>提高盾量和伤害，联机时还能给队友套盾。</span></li>
+          <li><n>6 命</n><span>为场上角色 <b>+200 元素精通</b>（有条件限制）。对反应队是不错的增益。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0 命完全够用</b>，命座整体偏功能性，没有质变档。<br><b>7.3 特别提醒：</b>下半 12-1 开眼者<b>只记录水 / 火 / 冰 / 雷，岩不计入</b>。她作为冰盾位能给队伍提供第二种可记录元素（配合班尼特的火），<b>把开眼者的触发次数从 15 次降到 3 次</b>——这期她的战术价值高于纯数值。</div>
+      </div>
+    </div>
+
+    <!-- 枫原万叶 -->
+    <div class="ch2" data-c="zero sup">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>枫原万叶 <span class="rec c">0 命毕业</span></div>
+        <div class="role">聚怪 + 增伤 + 减抗 · 全游戏泛用性最高的辅助</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st skip"><b>1</b><i>—</i></div>
+          <div class="st"><b>2</b><i>精通</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st skip"><b>4</b><i>—</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>减 CD</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>2 命</n><span>施放战技后<b>额外为全队提供元素精通</b>（自身精通的 200）。对反应队有一定收益，但不算质变。</span></li>
+          <li><n>6 命</n><span>施放战技或大招后，普攻与重击获得风元素附魔，并按精通提升风伤。解锁站场输出玩法，属重氪向。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0 命即毕业，不推荐补命座。</b>增伤、聚怪、减抗在 0 命就已完整。<span class="red">同样的原石抽个新体系，收益远高于给万叶补命座。</span><br><b>但 7.3 有个例外值得知道：</b>下半风伤 +75% <b>只算当前站场角色</b>，万叶作为后台辅助吃不到这条加成——别为了蹭加成硬让他站场。</div>
+      </div>
+    </div>
+
+    <!-- 钟离 -->
+    <div class="ch2" data-c="zero sup">
+      <div class="hd">
+        <div class="nm"><span class="el rock">岩</span>钟离 <span class="rec c">0 命毕业</span></div>
+        <div class="role">护盾 + 全减抗 · 0 命解锁全部核心功能</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st skip"><b>1</b><i>—</i></div>
+          <div class="st"><b>2</b><i>联机</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st"><b>4</b><i>—</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st"><b>6</b><i>回血</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>2 命</n><span>大招为队友附加玉璋护盾，<b>大幅提升联机体验和护盾覆盖率</b>。联机玩家价值高，单人几乎无感。</span></li>
+          <li><n>6 命</n><span>护盾受击时回复生命，<b>可以解放治疗位</b>。改变配队逻辑，但成本极高。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0 命毕业，不需要命座。</b>护盾、减抗、控制在 0 命齐全。<br><span class="red">7.3 下半 12-1 的坑：</span>他的岩元素<b>不被开眼者记录</b>。如果队伍里只有班尼特的火这一种可记录元素，第 2 次记录要 15 次而不是 3 次——<b>这期下半的盾位优先考虑冰盾（莱依拉 / 迪奥娜）</b>。</div>
+      </div>
+    </div>
+
+    <!-- 魈 -->
+    <div class="ch2" data-c="main zero">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>魈 <span class="rec b">0 命或 6 命</span></div>
+        <div class="role">下落主 C · 命座最极端的一个 · 0 命即完全体</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st key"><b>1</b><i>手感</i></div>
+          <div class="st bad"><b>2</b><i>提升小</i></div>
+          <div class="st skip"><b>3</b><i>—</i></div>
+          <div class="st bad"><b>4</b><i>鸡肋</i></div>
+          <div class="st skip"><b>5</b><i>—</i></div>
+          <div class="st key"><b>6</b><i>质变</i></div>
+        </div>
+        <ul class="cl">
+          <li class="key"><n>1 命</n><span>战技使用次数 +1。<b>所有命座里性价比最高的</b>——大幅改善输出手感和充能效率，大世界体验也更好。但 0 命的双 E 本身就能对上轴，所以不刚需。</span></li>
+          <li class="bad"><n>2 命</n><span>大招期间<b>后台</b>充能提升 25%。<b>注意是后台</b>——魈是站场主 C，前台吃球时完全无效，提升很小。</span></li>
+          <li class="bad"><n>4 命</n><span>生命低于 50% 时防御力 +100%。和输出没关系，<b>被公认为最鸡肋的命座之一</b>。</span></li>
+          <li class="key"><n>6 命</n><span>下落攻击命中 <b>2 个及以上敌人</b>时刷新战技冷却，可连续冲刺突进。<b>对群质变</b>，但有硬限制：<b>场上只剩 1 只怪时完全失效</b>，而且快速放 E 容易丢班尼特的 buff。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>要么 0 命，要么 6 命</b>，中间档都不推荐。0 命机制完整，足够应对当前所有内容；6 命虽强但造价高且限制多——深渊每间最后往往只剩一只怪，这时满命约等于 1 命。<br><b>7.3 提醒：</b>他的顶配是闲云，但<b>闲云不带盾</b>，下半 12-3 古岩龙蜥需要盾反——这期建议把闲云换成冰盾位。</div>
+      </div>
+    </div>
+
+    <!-- 流浪者 -->
+    <div class="ch2" data-c="main zero">
+      <div class="hd">
+        <div class="nm"><span class="el wind">风</span>流浪者 <span class="rec b">0 命完全体</span></div>
+        <div class="role">高空主 C · 大世界体验天花板 · 命座纯数值</div>
+      </div>
+      <div class="bd">
+        <div class="ladder">
+          <div class="st"><b>1</b><i>+9%</i></div>
+          <div class="st key"><b>2</b><i>+28%</i></div>
+          <div class="st skip"><b>3</b><i>垫脚石</i></div>
+          <div class="st skip"><b>4</b><i>垫脚石</i></div>
+          <div class="st skip"><b>5</b><i>垫脚石</i></div>
+          <div class="st key"><b>6</b><i>+100%</i></div>
+        </div>
+        <ul class="cl">
+          <li><n>1 命</n><span>约 +9% 伤害，除数值外更多是手感体验改善。</span></li>
+          <li class="key"><n>2 命</n><span>约 <b>+28%</b> 伤害。纯数值命座里性价比最高的一档。</span></li>
+          <li class="skip"><n>3 / 4 / 5 命</n><span>技能等级提升，属于为满命铺路的垫脚石。<b>没有满命打算就不考虑。</b></span></li>
+          <li class="key"><n>6 命</n><span>约 <b>+100%</b> 伤害，直接翻倍。</span></li>
+        </ul>
+        <div class="verdict"><b>结论：</b><b>0 命完全体</b>。大世界飞行是核心抽取点，0 命就已完整。<b>1、2、6 命是性价比玩家着重考虑的档位</b>，3/4/5 命跳过。<br><b>他的真正门槛不在命座，在队友：</b>0 命珐露珊就能带来约 50% 提升，而<b>珐露珊 6 命</b>才是完全体——从 0 抽到 6 命珐露珊往往要 2–3 金，这笔账要一起算。<br><span class="red">专武不建议抽</span>：四风原典、天空之卷约为专武的 90%，实战差距还会进一步缩小。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>抽卡预算怎么分配</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">预算档位</th>
+          <th style="width:42%">建议做法</th>
+          <th style="width:42%">为什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>零氪 / 月卡</b><br><span class="tag t-new">一个版本约 60–70 抽</span></td>
+          <td>只抽<b>新角色 0 命</b>，不碰命座和专武。四星命座全靠歪。</td>
+          <td>一个版本攒不出一个保底。命座是<b>线性递减收益</b>——第 2 个命座永远不如第 1 个新角色带来的体系拓展。</td>
+        </tr>
+        <tr>
+          <td><b>小月卡 + 偶尔双倍</b><br><span class="tag t-new">一个版本约 1–1.5 金</span></td>
+          <td>抽<b>关键 0 命 + 攒 1–2 个质变命座</b>（如芙宁娜 2 命、桑多涅 1 命）。</td>
+          <td>质变命座带来的是<b>配队自由度</b>，这种收益不会随版本贬值。数值命座会。</td>
+        </tr>
+        <tr>
+          <td><b>稳定氪金</b><br><span class="tag t-new">每版本 2–4 金</span></td>
+          <td>主力队<b>主 C 追到关键命座 + 核心辅助补关键命座</b>，专武放在命座之后。</td>
+          <td>主 C 的关键命座（如那维莱特 1 命）改变配队结构；辅助的关键命座（如奥黛塔 2 命）全队受益，收益面更宽。</td>
+        </tr>
+        <tr>
+          <td><b>重氪</b></td>
+          <td>直接 <b>2+1 或 6+1</b>，但仍建议<b>命座先于专武</b>。</td>
+          <td>星烁体系里命座对团队的收益普遍大于专武；专武只是补数值，命座补机制。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0;font-size:15px">命座投入的四个信号</h4>
+      <ul class="tight" style="font-size:13.5px">
+        <li><b>「0 命即完整」的角色别追。</b>钟离、万叶、魈、流浪者这类，补命座等于把原石换成锦上添花。</li>
+        <li><b>质变命座在 1 或 2 命时最值。</b>芙宁娜 2 命、奥黛塔 2 命、那维莱特 1 命都是这一档，收益曲线在这里最陡。</li>
+        <li><b>4、5 命基本都是垫脚石。</b>技能等级 +3 单独看毫无意义，只有冲 6 命的路上才有价值。</li>
+        <li><b>六星「命座陷阱」要避开。</b>班尼特 6 命火附魔、雷神 4/5/6 命、魈 2/4 命——这些档位花了原石却可能帮倒忙。</li>
+      </ul>
+      <p style="margin-top:10px">
+        <a href="genshin-const-signals-dark.html" style="display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);border:1px solid #3f4a8c;border-radius:8px;padding:5px 12px;font-weight:600;font-size:13.5px">
+          📋 四个信号 · 一页速查表（可打印）
+        </a>
+      </p>
+      <p style="font-size:12.5px;color:var(--sub);margin-top:6px">含四步判断流程、每条信号的判断方法与典型角色，以及 19 个角色的「追 / 不追 / 跳过」速查表。</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0;font-size:15px">7.3 版本的具体建议</h4>
+      <ul class="tight" style="font-size:13.5px">
+        <li><b>打算抽安娜丝塔夏或达妮卡：</b>先抽 0 命看机制是否契合，<b>别一上来就追命座</b>——新角色首期命座数据不足，等实测。</li>
+        <li><b>已有桑多涅：</b>1 命是当前版本性价比最高的投入，且星超导 1 命给全队 +30%，未来星烁队友都能吃到。</li>
+        <li><b>已有奥黛塔：</b>2 命的 42% 加攻 + 20% 减抗是星超导队最缺的乘区，优先级高于她的专武。</li>
+        <li><b>玩风系主 C：</b>珐露珊的 2 命和 6 命比主 C 自己的命座更值得——她的覆盖率提升是全队收益。</li>
+        <li><b>法尔伽在下半复刻：</b>他是双元输出（风伤 + 染色伤害），风伤占比低于染色伤害，<b>下半风伤 +75% 只能覆盖他一部分输出</b>，别指望这条地脉让他质变。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>关于数据可信度</b>
+    命座提升幅度来自社区实测，<b>会随配队、练度、武器精炼变化而浮动</b>，页面里的百分比是量级参考不是精确值。几处来源存在分歧，我按多数来源和官方机制描述取值：<b>珐露珊 2 命</b>有「延长大招持续时间」和「周期回能」两种说法，页面采用前者（多数攻略一致）；<b>雷神 2 命</b>提升幅度在 40%–50% 之间浮动，页面取 40%；<b>芙宁娜 2 命</b>有来源写作「全队生命上限提升」，但官方机制描述是「气氛值获取效率 +250%，溢出部分转化为芙宁娜自身生命上限」，页面采用官方描述。<b>安娜丝塔夏和达妮卡 12 月 16 日才上线，命座数据未收录。</b>
+  </div>
+</section>
+
+<!-- ============ 养成 ============ -->
+<section id="build">
+  <h2><span class="dot"></span>角色养成</h2>
+  <p class="lead">养成优先级：<b>角色等级 &gt; 武器 ≈ 天赋 &gt; 圣遗物</b>。圣遗物是最费时也最玄学的部分，所以放最后。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">圣遗物</h3>
+      <ul class="tight">
+        <li>五个部位：生之花、死之羽、时之沙、空之杯、理之冠。两件或四件同套触发套装效果。</li>
+        <li><b>主词条是固定的、可预期</b>，加成最大，前期只挑主词条对的就够用：<br>
+          时之沙 → 攻击% / 充能 / 精通（看角色）；空之杯 → 对应元素伤害加成；理之冠 → 暴击率或暴击伤害。</li>
+        <li>副词条看"有效词条"数量。输出角色追双暴、攻击%、精通；辅助追充能、生命、元素精通。</li>
+        <li>前中期<b>不用管套装</b>，用一键装配把主词条配对即可。AR 45 之后才开始真正刷本。</li>
+        <li>背包里开启"锁定辅助"，按通用方案自动锁定，别手滑把好货分解了。合成台可以用"还圣奥迹"把废件重合成随机套装。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">武器</h3>
+      <ul class="tight">
+        <li><b>56 级前不建议下武器池</b>。四星武器和专武的差距通常在 10%–30%，但成本天差地别。珍珠纪行送的高暴击武器性价比很高。</li>
+        <li>锻造武器是宝藏：绝弦、匣里灭辰、铁蜂刺、试作金珀……很多不输五星。</li>
+        <li>这些<b>抽不到的三星武器请留着</b>：讨龙英杰谭（加攻）、黎明神剑（双暴）、黑樱枪（生命）、白樱枪（暴击 + 普攻增伤）、弹弓、飞天御剑、反曲弓。</li>
+        <li>主 C 的武器等级尽量拉满，辅助的够用就行。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">天赋</h3>
+      <ul class="tight">
+        <li><b>主 C</b>：主要输出天赋先点到 8–9 级，再点元素爆发 8 级。</li>
+        <li><b>辅助</b>（班尼特、行秋、菲谢尔）：元素战技和爆发点到 8 级就够，普通攻击停 1 级别浪费。</li>
+        <li>天赋书每种只在固定两天开放（周日全开），提前规划好哪天刷哪种。</li>
+        <li>周本材料是天赋升级的硬门槛，<b>每周首通奖励别浪费</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">资源规划</h3>
+      <ul class="tight">
+        <li>摩拉和经验书永远不够用，所以<b>练角色要有取舍</b>：先把主 C 拉到当前等阶上限，再轮到副 C 和辅助。</li>
+        <li>升级顺序建议<b>先辅后 C</b>：班尼特（1 命质变）→ 行秋 / 香菱（堆充能）→ 菲谢尔（6 命质变）→ 再补体系四星。</li>
+        <li>别硬练四星主 C。开荒期脱手副 C 和辅助的收益远高于四星主 C。</li>
+        <li>别忽视充能。香菱、行秋靠大招吃饭，充能不够就循环断档，伤害直接塌一半。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 树脂 ============ -->
+<section id="resin">
+  <h2><span class="dot"></span>树脂规划与计算器</h2>
+  <p class="lead">原粹树脂上限 160，每 8 分钟恢复 1 点，一天自然恢复 180 点。<b>溢出的树脂等于白扔</b>。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">树脂计算器</h3>
+      <div class="field">
+        <label>当前树脂</label>
+        <input type="number" id="rNow" value="0" min="0" max="160">
+      </div>
+      <div class="field">
+        <label>距离下次上线（小时）</label>
+        <input type="number" id="rHours" value="24" min="0" step="0.5">
+      </div>
+      <button class="btn" id="rCalc">计算</button>
+      <div class="res" id="rRes">
+        <div class="row"><span>下次上线时树脂</span><span id="rThen">180</span></div>
+        <div class="row"><span>是否溢出</span><span id="rOver">否</span></div>
+        <div class="row"><span>建议</span><span id="rTip" style="font-weight:500;color:var(--sub)">—</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">树脂使用要点</h3>
+      <ul class="tight">
+        <li><b>浓缩树脂</b>：一次消耗 40 点拿双倍奖励，等于省一半时间。上线先合成先清，别囤过夜。</li>
+        <li><b>脆弱树脂</b>：别在 AR 45 前用掉，攒到 45 级后刷五星圣遗物才是正解。</li>
+        <li>日常优先刷天赋材料和周本，圣遗物本留给主力输出。</li>
+        <li>周本每周每个 BOSS 的<b>首次掉落</b>最关键，一定打完。</li>
+        <li>睡觉前把树脂花到接近 0，起床刚好回满。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 抽卡 ============ -->
+<section id="gacha">
+  <h2><span class="dot"></span>抽卡规划</h2>
+  <p class="lead">限定角色池 <b>90 抽必出五星</b>；如果歪成常驻角色，则下一个五星<b>必定是当期限定</b>（也就是最多 180 抽）。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">抽卡预算计算器</h3>
+      <div class="field">
+        <label>现有原石</label>
+        <input type="number" id="gStone" value="0" min="0">
+      </div>
+      <div class="field">
+        <label>现有纠缠之缘（粉球）</label>
+        <input type="number" id="gFate" value="0" min="0">
+      </div>
+      <div class="field">
+        <label>距离上次五星已垫抽数（没有就填 0）</label>
+        <input type="number" id="gPity" value="0" min="0" max="89">
+      </div>
+      <div class="field">
+        <label>上次五星是否歪了（本次必出限定）</label>
+        <select id="gGuar"><option value="0">否（本次五星 50% 是限定）</option><option value="1">是（本次必出限定）</option></select>
+      </div>
+      <button class="btn" id="gCalc">计算</button>
+      <div class="res" id="gRes">
+        <div class="big" id="gTotal">0 抽</div>
+        <div class="row"><span>到小保底（出五星）还差</span><span id="gToFive">—</span></div>
+        <div class="row"><span>稳定拿到当期限定</span><span id="gToLimited">—</span></div>
+        <div class="row"><span>结论</span><span id="gTip" style="font-weight:500;color:var(--sub)">—</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">抽卡原则</h3>
+      <ul class="tight">
+        <li><b>常驻池尽量不碰</b>。限定角色强度和泛用性普遍更高，也更符合你的审美偏好。</li>
+        <li>原石优先攒给<b>你真心喜欢的角色</b>。强度会变，喜欢不会。</li>
+        <li>别在卡池中途把资源抽到见底。先算清楚"这一期能不能保底拿下一个"，再决定下不下场。</li>
+        <li>想抽 7.3 上半的两个新五星，<b>需要备两份保底</b>。</li>
+        <li>原石来源：每日委托、活动、深渊、版本补偿、开宝箱、成就、尘歌壶。把能拿的都拿上。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 避坑 ============ -->
+<section id="pit">
+  <h2><span class="dot"></span>新手避坑 12 条</h2>
+  <div class="card">
+    <ol class="num">
+      <li><b>AR 45 前别刷圣遗物。</b>五星出率惨不忍睹，把树脂留给摩拉和经验书。</li>
+      <li><b>别把资源摊太薄。</b>10 个角色练到 40 级，不如 4 个练到 80 级。先死磕一个主 C。</li>
+      <li><b>别用原石抽常驻池。</b>蓝球只能抽常驻，粉球才是限定池的入场券。</li>
+      <li><b>别让树脂溢出。</b>每天上线第一件事就是清树脂。</li>
+      <li><b>别硬闯解谜。</b>卡住了先看任务文本，里面通常有线索；再查米游社地图工具按标记点搜索。有些解谜需要切主角元素或调整游戏内时间。</li>
+      <li><b>神瞳一定要找齐。</b>神像的体力上限直接影响跑图和战斗，探索度 100% 不代表每个宝箱都拿了。</li>
+      <li><b>地下锚点别硬闯。</b>层岩巨渊地下矿区、渊下宫、沉玉谷这些地方的锚点通常需要对应任务道具，按需升级道具再进。</li>
+      <li><b>伤害刮痧先查反应。</b>很多人打不动是没用对元素反应。比如物理队要先挂冰再挂雷触发超导减抗，伤害立刻不一样。</li>
+      <li><b>注意"快照机制"。</b>香菱旋火轮在开大瞬间锁定面板，班尼特要先开大再让香菱开大。</li>
+      <li><b>别忽视充能。</b>循环断档比双暴不够致命得多。低配号先把武器等级、天赋等级和充能门槛解决，再谈圣遗物词条。</li>
+      <li><b>打不过就标记。</b>遇到打不过的怪或解不开的谜，标个点等练度上来再回头清，别在一个点死磕。</li>
+      <li><b>限时活动优先。</b>活动奖励比日常丰厚得多，而且过期就没了——7.3 的「炎烈狮牙」就是活动限定，错过永久缺一把。</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>本攻略为个人整理，数值与机制以游戏内实际表现为准 · 制作日期 2026-12-11（命座板块 12-12 补充）· 适配 7.3 版本</p>
+</footer>
+
+<script>
+// ---------- 角色面板筛选 ----------
+const fbtns = [...document.querySelectorAll('#charFilter button')];
+const cards = [...document.querySelectorAll('#charGrid .ch')];
+fbtns.forEach(btn=>btn.addEventListener('click', ()=>{
+  const f = btn.dataset.f;
+  fbtns.forEach(b=>b.classList.toggle('on', b===btn));
+  cards.forEach(c=>{
+    const tags = (c.dataset.c||'').split(/\s+/);
+    c.classList.toggle('hide', !(f==='all' || tags.includes(f)));
+  });
+}));
+
+// ---------- 命座筛选 ----------
+const cbtns = [...document.querySelectorAll('#constFilter button')];
+const ccards = [...document.querySelectorAll('#constGrid .ch2')];
+cbtns.forEach(btn=>btn.addEventListener('click', ()=>{
+  const f = btn.dataset.f;
+  cbtns.forEach(b=>b.classList.toggle('on', b===btn));
+  ccards.forEach(c=>{
+    const tags = (c.dataset.c||'').split(/\s+/);
+    c.classList.toggle('hide', !(f==='all' || tags.includes(f)));
+  });
+}));
+
+// ---------- 每日清单 ----------
+const KEY = 'genshin_daily_v1';
+const boxes = [...document.querySelectorAll('#checklist input')];
+const bar = document.getElementById('progBar');
+const txt = document.getElementById('progTxt');
+
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function load(){
+  let s={};
+  try{ s = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  if(s.day !== today()) s = {day: today(), items:{}};
+  boxes.forEach(b=>{ b.checked = !!(s.items && s.items[b.dataset.k]); });
+  render();
+}
+function save(){
+  const items={};
+  boxes.forEach(b=>items[b.dataset.k]=b.checked);
+  try{ localStorage.setItem(KEY, JSON.stringify({day: today(), items})); }catch(e){}
+}
+function render(){
+  const done = boxes.filter(b=>b.checked).length;
+  txt.textContent = done + ' / ' + boxes.length;
+  bar.style.width = (done/boxes.length*100) + '%';
+  boxes.forEach(b=>b.closest('.check').classList.toggle('done', b.checked));
+}
+boxes.forEach(b=>b.addEventListener('change', ()=>{ save(); render(); }));
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  boxes.forEach(b=>b.checked=false); save(); render();
+});
+load();
+
+// ---------- 树脂计算器 ----------
+document.getElementById('rCalc').addEventListener('click', ()=>{
+  const now = Math.max(0, Math.min(160, +document.getElementById('rNow').value || 0));
+  const hrs = Math.max(0, +document.getElementById('rHours').value || 0);
+  const gain = Math.floor(hrs*60/8);
+  const then = now + gain;
+  const capped = Math.min(160, then);
+  const wasted = Math.max(0, then - 160);
+  document.getElementById('rThen').textContent = capped + (wasted>0 ? '（溢出 ' + wasted + ' 点）' : '');
+  document.getElementById('rOver').textContent = wasted>0 ? '是，浪费 ' + wasted + ' 点' : '否';
+  const tip = wasted>0
+    ? '别等那么久。溢出部分按 8 分钟 1 点算，直接白扔。'
+    : (capped >= 120 ? '回来先清树脂，优先天赋书和周本。' : '还不够满，可以先做别的。');
+  document.getElementById('rTip').textContent = tip;
+  document.getElementById('rOver').style.color = wasted>0 ? 'var(--red)' : 'var(--green)';
+});
+document.getElementById('rCalc').click();
+
+// ---------- 抽卡计算器 ----------
+document.getElementById('gCalc').addEventListener('click', ()=>{
+  const stone = Math.max(0, +document.getElementById('gStone').value || 0);
+  const fate  = Math.max(0, +document.getElementById('gFate').value || 0);
+  const pity  = Math.max(0, Math.min(89, +document.getElementById('gPity').value || 0));
+  const guar  = document.getElementById('gGuar').value === '1';
+  const total = Math.floor(stone/160) + fate;
+  document.getElementById('gTotal').textContent = total + ' 抽';
+
+  const toFive = 90 - pity;                       // 距离下一个五星
+  document.getElementById('gToFive').textContent = total >= toFive
+    ? '够（还需 ' + toFive + ' 抽）'
+    : '不够，还差 ' + (toFive - total) + ' 抽';
+
+  const needLimited = guar ? toFive : toFive + 90;
+  const canLimited = total >= needLimited;
+  document.getElementById('gToLimited').textContent = canLimited
+    ? '稳（需 ' + needLimited + ' 抽）'
+    : '不稳，差 ' + (needLimited - total) + ' 抽';
+
+  let tip;
+  if(canLimited) tip = guar ? '本次五星必是限定，可以放心下池。' : '即使歪了也还有 90 抽兜底，稳。';
+  else if(total >= toFive) tip = '够出五星，但歪了就拿不到限定。要么接受风险，要么继续攒。';
+  else tip = '建议继续攒原石，攒够再下池，避免抽到一半断粮。';
+  document.getElementById('gTip').textContent = tip;
+  document.getElementById('gToLimited').style.color = canLimited ? 'var(--green)' : 'var(--gold)';
+});
+document.getElementById('gCalc').click();
+</script>
+</body>
+</html>
