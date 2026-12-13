@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原神命座投入的四个信号 · 该不该抽命座速查｜攻略局</title>
+<style>
+
+:root{
+  --bg:#13162a; --card:#1d2240; --ink:#e9edfb; --sub:#9ba4c4; --line:#2f3660;
+  --brand:#7c93ff; --brand-soft:#252b52; --gold:#e9b84f; --gold-soft:#2c2718;
+  --red:#ff6b6f; --green:#4cc98a; --purple:#a985ff;
+  --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.36),0 14px 32px rgba(0,0,0,.42);
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;font-size:13px;
+  position:relative;min-height:100vh;
+}
+/* 背景：深蓝紫柔光 + 星点 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 10% -6%,rgba(124,147,255,.22),transparent 62%),
+    radial-gradient(820px 480px at 92% 2%,rgba(169,133,255,.17),transparent 60%),
+    linear-gradient(180deg,#181c38 0%,#13162a 48%,#0f1224 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(150,170,255,.22) 1px,transparent 1.2px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.6) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.6) 100%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 28px}
+
+/* 顶栏 */
+header{
+  background:
+    radial-gradient(560px 280px at 88% 8%,rgba(233,184,79,.22),transparent 60%),
+    radial-gradient(420px 240px at 8% 110%,rgba(124,147,255,.32),transparent 65%),
+    linear-gradient(125deg,#1a1f45 0%,#2b3273 50%,#3f3180 100%);
+  border:1px solid #38407a;
+  color:#fff;padding:22px 26px 22px;border-radius:14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,184,79,.18) 0%,rgba(233,184,79,0) 68%);
+  pointer-events:none;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#e9b84f 0%,#ff9f6b 34%,#c77dff 68%,#7c93ff 100%);
+}
+header h1{font-size:23px;font-weight:800;letter-spacing:.4px;display:flex;align-items:center;gap:9px}
+header h1 .spark{
+  flex:none;width:26px;height:26px;border-radius:8px;
+  background:linear-gradient(135deg,#ffe08a,#e9a23f);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;color:#3a2a00;box-shadow:0 2px 10px rgba(233,184,79,.5);
+}
+header .s{font-size:12.5px;opacity:.86;margin-top:6px}
+header .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+header .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+header .chip{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);
+  padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;
+}
+header .src{font-size:11.5px;opacity:.8}
+header .src a{color:#ffe08a;text-decoration:none;font-weight:600}
+header .src a:hover{text-decoration:underline}
+
+/* 提示条 */
+.bar{
+  display:flex;gap:11px;align-items:flex-start;
+  background:linear-gradient(100deg,#2d2718 0%,#28231a 60%,#2b261c 100%);
+  border:1px solid #5c4c22;border-left:4px solid var(--gold);
+  border-radius:10px;padding:11px 15px;margin-bottom:14px;font-size:12.5px;line-height:1.7;
+  color:#d9d2c0;
+}
+.bar .ico{flex:none;font-size:15px;line-height:1.5}
+.bar b{color:#f3cd74}
+.bar .warn{color:#ff8b8f;font-weight:700}
+
+/* 决策流程 */
+.flow{
+  background:linear-gradient(180deg,#1f2547 0%,#1b2040 100%);
+  border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px 16px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.flow h3{margin-top:0}
+.flow .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.flow .step{
+  border:1px solid #333b6b;border-radius:10px;padding:9px 11px;background:#232a4f;
+  position:relative;display:flex;align-items:center;gap:8px;
+  transition:transform .18s,box-shadow .18s;
+}
+.flow .step:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.flow .step::after{
+  content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);
+  color:#5c6696;font-size:14px;font-weight:700;
+}
+.flow .step:last-child::after{display:none}
+.flow .step i{
+  font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.flow .step .q{font-size:12.5px;font-weight:700;line-height:1.35;flex:1}
+.flow .step .act{
+  flex:none;font-size:11.5px;font-weight:700;white-space:nowrap;
+  padding:2px 10px;border-radius:999px;
+}
+.flow .step.stop{background:#31212e;border-color:#5c3040}
+.flow .step.stop i{background:var(--red)}
+.flow .step.stop .act{background:#3d2029;color:#ff9497;border-color:#6b3340}
+.flow .step.go{background:#1b3731;border-color:#2c5c4d}
+.flow .step.go i{background:var(--green)}
+.flow .step.go .act{background:#1d4037;color:#72e2ab;border-color:#2f6653}
+
+/* 主体四信号 */
+h3{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand)}
+
+.signals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.sig{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .22s,transform .22s;
+  display:flex;flex-direction:column;
+}
+.sig:hover{transform:translateY(-3px)}
+.sig.s1{box-shadow:var(--shadow),0 12px 30px -14px rgba(255,107,111,.5)}
+.sig.s2{box-shadow:var(--shadow),0 12px 30px -14px rgba(233,184,79,.5)}
+.sig.s3{box-shadow:var(--shadow),0 12px 30px -14px rgba(140,152,185,.45)}
+.sig.s4{box-shadow:var(--shadow),0 12px 30px -14px rgba(169,133,255,.5)}
+.sig.s1:hover{box-shadow:var(--shadow-hover),0 16px 36px -12px rgba(255,107,111,.6)}
+.sig.s2:hover{box-shadow:var(--shadow-hover),0 16px 36px -12px rgba(233,184,79,.6)}
+.sig.s3:hover{box-shadow:var(--shadow-hover),0 16px 36px -12px rgba(140,152,185,.55)}
+.sig.s4:hover{box-shadow:var(--shadow-hover),0 16px 36px -12px rgba(169,133,255,.6)}
+.sig > .hd{padding:13px 16px;color:#fff;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden}
+.sig > .hd::before{
+  content:attr(data-no);position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);
+  font-size:56px;font-weight:800;line-height:1;color:rgba(255,255,255,.22);pointer-events:none;
+  text-shadow:0 2px 10px rgba(0,0,0,.16);
+}
+.sig > .hd::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+}
+.sig.s1 > .hd{background:linear-gradient(100deg,#8e2f36,#cc3d44 60%,#e4605a)}
+.sig.s2 > .hd{background:linear-gradient(100deg,#8a5a10,#bb8520 60%,#d8a53c)}
+.sig.s3 > .hd{background:linear-gradient(100deg,#3d4763,#566180 60%,#727e9f)}
+.sig.s4 > .hd{background:linear-gradient(100deg,#4c309e,#7953d8 60%,#9876ec)}
+.sig > .hd .no{
+  flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;
+  font-size:14.5px;font-weight:800;position:relative;z-index:1;
+}
+.sig > .hd .tt{font-size:15.5px;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.sig > .hd .tg{
+  margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.36);
+  padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;
+  position:relative;z-index:1;
+}
+.sig .bd{padding:14px 16px 15px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.sig .say{font-size:13px;line-height:1.75;color:#aab3d2}
+.sig .say b{color:var(--ink);font-weight:700}
+.sig .who{
+  margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--sub);line-height:1.6;
+}
+.sig .who em{font-style:normal;font-weight:700;color:var(--ink);margin-right:4px}
+.sig .who span{
+  display:inline-block;background:#262c4c;border:1px solid #353d6b;
+  border-radius:7px;padding:2px 8px;margin:2px 4px 2px 0;font-size:11.5px;font-weight:600;color:var(--ink);
+  transition:transform .15s;
+}
+.sig .who span:hover{transform:translateY(-1px)}
+.sig.s1 .who span{background:#33222a;border-color:#5c3040;color:#ff9a9d}
+.sig.s2 .who span{background:#30291a;border-color:#5c4c22;color:#f3cd74}
+.sig.s3 .who span{background:#262c44;border-color:#3d466c;color:#bcc5df}
+.sig.s4 .who span{background:#2a2352;border-color:#493c84;color:#c7b1ff}
+
+/* 底部速查表 */
+.full{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px 6px;box-shadow:var(--shadow);
+}
+.full h3{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{
+  background:linear-gradient(180deg,#272e56 0%,#21274a 100%);
+  font-weight:700;color:#bcc5df;font-size:11px;white-space:nowrap;letter-spacing:.3px;
+  border-bottom:2px solid #363e70;
+}
+thead th:first-child{border-radius:8px 0 0 0}
+thead th:last-child{border-radius:0 8px 0 0}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#1a1f3d}
+tbody tr:hover td{background:#252c55}
+td.k{font-weight:700;white-space:nowrap;font-size:12.5px;color:#fff}
+.dim{color:var(--sub)}
+.bad{color:#ff8b8f;font-weight:700}
+/* 按建议档位给角色名加左侧色条 */
+tbody tr:has(.pill.yes) td.k{box-shadow:inset 3px 0 0 #4cc98a}
+tbody tr:has(.pill.mid) td.k{box-shadow:inset 3px 0 0 #e9b84f}
+tbody tr:has(.pill.no) td.k{box-shadow:inset 3px 0 0 #ff6b6f}
+tbody tr:has(.pill.skip) td.k{box-shadow:inset 3px 0 0 #6b7599}
+.pill{
+  display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  white-space:nowrap;
+}
+.pill.yes{background:#17332b;color:#72e2ab;border:1px solid #2c5c4d}
+.pill.no{background:#3a2029;color:#ff9497;border:1px solid #6b3340}
+.pill.mid{background:#33291a;color:#f3cd74;border:1px solid #5c4c22}
+.pill.skip{background:#252b48;color:#9ba4c4;border:1px solid #363e70}
+
+footer{
+  margin-top:14px;font-size:11px;color:var(--sub);text-align:center;line-height:1.85;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:11px 16px;
+}
+footer b{color:#c9d1ec}
+footer a{color:#ffe08a;text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .signals{grid-template-columns:1fr}
+  .flow .steps{grid-template-columns:1fr 1fr;gap:8px}
+  .flow .step::after{display:none}
+  header .r{align-items:flex-start}
+  header .chips{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .flow .steps{grid-template-columns:1fr}
+  header{padding:18px 18px}
+  header h1{font-size:20px}
+}
+/* 打印时切回浅色，避免深色块耗墨 */
+@media print{
+  body{background:#fff;color:#1c2030;font-size:10.5px}
+  body::before,body::after,header::before,header::after{display:none}
+  .wrap{max-width:none;padding:0}
+  header{background:#27306b!important;border:none;border-radius:0;margin-bottom:8px;padding:10px 14px;box-shadow:none}
+  header .s,header .src{opacity:.9}
+  .bar{background:#fdf5e6!important;border-color:#f0dfae!important;color:#5b6478!important;box-shadow:none;margin-bottom:8px}
+  .bar b{color:#8a6a12!important}
+  .flow,.full,.sig,footer{background:#fff!important;border-color:#e4e7f0!important;box-shadow:none!important;break-inside:avoid}
+  .flow,.full,.sig{border-radius:6px}
+  .sig:hover,.flow .step:hover{transform:none}
+  .signals{gap:8px}
+  h3{color:#5b6478!important}
+  .flow .step{background:#fafbfd!important;border-color:#e4e7f0!important}
+  .flow .step.stop{background:#fdf4f4!important}
+  .flow .step.go{background:#f2fbf6!important}
+  .flow .step .q{color:#1c2030!important}
+  .flow .step .act{background:#fff!important;color:#1c2030!important;border-color:#b9c0d0!important}
+  .sig .say,.sig .who{color:#5b6478!important}
+  .sig .say b,.sig .who em{color:#1c2030!important}
+  .sig .who{border-top-color:#e4e7f0!important}
+  .sig .who span{background:#f4f6fb!important;border-color:#e4e7f0!important;color:#1c2030!important}
+  thead th{background:#f1f3f9!important;color:#4a5468!important;border-bottom-color:#dfe3ef!important}
+  tbody td,tbody td.k{color:#1c2030!important;border-bottom-color:#e4e7f0!important}
+  tbody tr:nth-child(even) td{background:#fbfcff!important}
+  tbody tr:hover td{background:#fbfcff!important}
+  .pill{background:#fff!important;color:#1c2030!important;border-color:#b9c0d0!important}
+  .dim{color:#5b6478!important}
+  .bad{color:#c0392b!important}
+  footer{background:none!important;color:#5b6478!important}
+  footer b{color:#1c2030!important}
+  th,td{padding:3px 5px}
+}
+
+</style>
+  <meta name="description" content="原神命座性价比判断指南：四步判断法＋19个角色建议速查表，帮你判断该不该花原石抽命座，避开4/5命垫脚石与命座陷阱。">
+  <meta name="keywords" content="原神命座,原神命座性价比,原神抽卡,原神命座推荐,原神命座陷阱,原神原石规划">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="攻略局">
+  <meta property="og:title" content="原神命座投入的四个信号 · 该不该抽命座速查｜攻略局">
+  <meta property="og:description" content="原神命座性价比判断指南：四步判断法＋19个角色建议速查表，帮你判断该不该花原石抽命座，避开4/5命垫脚石与命座陷阱。">
+  <meta property="og:url" content="https://gonglueju.com/ys/genshin-const-signals.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://gonglueju.com/ys/genshin-const-signals.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"原神命座投入的四个信号 · 该不该抽命座速查｜攻略局","description":"原神命座性价比判断指南：四步判断法＋19个角色建议速查表，帮你判断该不该花原石抽命座，避开4/5命垫脚石与命座陷阱。","inLanguage":"zh-CN","url":"https://gonglueju.com/ys/genshin-const-signals.html"}
+  </script>
+<!-- ===== mobile optimization ===== -->
+<style>
+html,body{overflow-x:hidden}
+@media (max-width:900px){
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border-radius:10px}
+  .table-scroll table{width:100%}
+  .table-scroll::-webkit-scrollbar{height:6px}
+  .table-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:3px}
+  .table-scroll::-webkit-scrollbar-thumb{background:#5863a8;border-radius:3px}
+  .table-scroll::after{content:"";display:block;height:1px}
+  table{font-size:12px !important}
+  th,td{padding:7px 8px !important}
+}
+@media (max-width:420px){
+  table{font-size:11px !important}
+  th,td{padding:6px 7px !important}
+}
+.tbl-hint{display:none;font-size:11px;color:#9ba4c4;margin:6px 0 -8px;padding-left:2px}
+@media (max-width:900px){.tbl-hint{display:block}}
+</style>
+<script>
+(function(){
+  function wrapTables(){
+    var tables=document.querySelectorAll('table');
+    for(var i=0;i<tables.length;i++){
+      var t=tables[i];
+      var p=t.parentElement;
+      if(!p) continue;
+      if(p.classList && p.classList.contains('table-scroll')) continue;
+      var ox='';
+      try{ ox=window.getComputedStyle(p).overflowX; }catch(e){}
+      if(ox==='auto'||ox==='scroll') continue;
+      var cols=t.querySelectorAll('thead th').length;
+      if(!cols){ var tr=t.querySelector('tr'); cols=tr?tr.children.length:0; }
+      var wrap=document.createElement('div');
+      wrap.className='table-scroll';
+      p.insertBefore(wrap,t);
+      wrap.appendChild(t);
+      if(cols>=4){ t.style.minWidth=(cols*118)+'px'; }
+      var hint=document.createElement('div');
+      hint.className='tbl-hint';
+      hint.textContent='← 左右滑动查看完整表格 →';
+      wrap.parentNode.insertBefore(hint,wrap);
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',wrapTables);
+  }else{ wrapTables(); }
+})();
+</script>
+
+<!-- ===== mobile header fix ===== -->
+<style>
+@media (max-width:640px){
+  header{display:block !important}
+  header .r{margin-top:8px;text-align:left !important;max-width:100%}
+  header h1,header .s{max-width:100%;overflow-wrap:anywhere}
+}
+</style>
+
+<style>
+@media (max-width:900px){
+  .bar,.callout,.callout.warn,.callout.danger,.chamber .key,p,.p,.desc,.s,.meta,header .r{overflow-wrap:anywhere;word-break:break-word}
+  .bar *, .callout *{max-width:100%}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 顶栏 ============ -->
+  <header>
+    <div>
+      <h1><span class="spark">✦</span>命座投入的四个信号</h1>
+      <div class="s">抽命座前先过一遍这四条 · 判断「该不该花这份原石」的一页速查</div>
+    </div>
+    <div class="r">
+      <div class="chips">
+        <span class="chip">适用 7.3 版本</span>
+        <span class="chip">可 A4 打印</span>
+      </div>
+      <div class="src">配套完整攻略：genshin-guide.html · <a href="genshin-const-signals-dark.html">深色配色版</a></div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <span class="ico">💡</span>
+    <div><b>一句话原则：</b>命座是<b>沉没成本最高</b>的投入——同样的原石抽新角色往往更值。判断标准不是「这个命座强不强」，而是<b>「它换来的东西会不会随版本贬值」</b>：机制和配队自由度不会，纯数值会。</div>
+  </div>
+
+  <!-- ============ 决策流程 ============ -->
+  <div class="flow">
+    <h3>四步判断：按顺序问自己</h3>
+    <div class="steps">
+      <div class="step stop"><i>1</i><span class="q">0 命机制已完整？</span><b class="act">停手</b></div>
+      <div class="step go"><i>2</i><span class="q">质变在 1 / 2 命？</span><b class="act">值得追</b></div>
+      <div class="step stop"><i>3</i><span class="q">瞄准的是 4 / 5 命？</span><b class="act">跳过</b></div>
+      <div class="step stop"><i>4</i><span class="q">这一档是陷阱？</span><b class="act">避开</b></div>
+    </div>
+  </div>
+
+  <!-- ============ 四个信号 ============ -->
+  <div class="signals">
+
+    <!-- 信号 1 -->
+    <div class="sig s1">
+      <div class="hd" data-no="1">
+        <span class="no">1</span>
+        <span class="tt">「0 命即完整」的角色别追</span>
+        <span class="tg">最常见的浪费</span>
+      </div>
+      <div class="bd">
+        <div class="say">钟离、万叶、魈、流浪者这类，核心功能在 0 命就已全部解锁，<b>补命座等于把原石换成锦上添花</b>。</div>
+        <div class="who"><em>典型：</em><span>钟离</span><span>万叶</span><span>魈</span><span>流浪者</span><span>迪奥娜</span><span>砂糖</span></div>
+      </div>
+    </div>
+
+    <!-- 信号 2 -->
+    <div class="sig s2">
+      <div class="hd" data-no="2">
+        <span class="no">2</span>
+        <span class="tt">质变命座在 1 或 2 命时最值</span>
+        <span class="tg">最值得花原石的地方</span>
+      </div>
+      <div class="bd">
+        <div class="say">芙宁娜 2 命、奥黛塔 2 命、那维莱特 1 命都是这一档，<b>收益曲线在这里最陡</b>——换来的是配队自由度，不会随版本贬值。</div>
+        <div class="who"><em>典型：</em><span>桑多涅 1</span><span>奥黛塔 2</span><span>芙宁娜 2</span><span>那维莱特 1</span><span>珐露珊 2</span></div>
+      </div>
+    </div>
+
+    <!-- 信号 3 -->
+    <div class="sig s3">
+      <div class="hd" data-no="3">
+        <span class="no">3</span>
+        <span class="tt">4、5 命基本都是垫脚石</span>
+        <span class="tg">别单独抽</span>
+      </div>
+      <div class="bd">
+        <div class="say">技能等级 +3 单独看毫无意义，<b>只有冲 6 命的路上才有价值</b>。描述里写着「造成一次协同攻击」这类纯倍率补充的，多半都是。</div>
+        <div class="who"><em>典型：</em><span>桑多涅 4 / 5</span><span>奥黛塔 4</span><span>流浪者 3 / 4 / 5</span><span>雷神 4 / 5</span></div>
+      </div>
+    </div>
+
+    <!-- 信号 4 -->
+    <div class="sig s4">
+      <div class="hd" data-no="4">
+        <span class="no">4</span>
+        <span class="tt">六星「命座陷阱」要避开</span>
+        <span class="tg">花了原石还帮倒忙</span>
+      </div>
+      <div class="bd">
+        <div class="say">班尼特 6 命火附魔、雷神 4/5/6 命、魈 2/4 命——<b>这些档位花了原石却可能帮倒忙</b>，班尼特 6 命甚至会永久影响常用队伍。</div>
+        <div class="who"><em>典型：</em><span>班尼特 6</span><span>雷神 4 / 5 / 6</span><span>魈 2 / 4</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 速查表 ============ -->
+  <div class="full">
+    <h3>19 个角色速查：追 / 不追 / 跳过</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%">角色</th>
+          <th style="width:9%">0 命状态</th>
+          <th style="width:12%">关键命座</th>
+          <th style="width:11%">建议</th>
+          <th style="width:55%">一句话</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">桑多涅</td>
+          <td>可玩</td>
+          <td><b>1、2</b>（6 质变）</td>
+          <td><span class="pill yes">1 命起追</span></td>
+          <td>1、2 命<b>必须连着抽</b>——2 命的暴伤叠层要靠 1 命的延长扫射才吃满。<b>专武机制不绑定，命座优先于专武。</b></td>
+        </tr>
+        <tr>
+          <td class="k">奥黛塔</td>
+          <td>机制完整</td>
+          <td><b>2</b>（6 质变）</td>
+          <td><span class="pill yes">2 命质变</span></td>
+          <td>0+0 极具性价比。推荐 <b>0+0 → 2+0 → 2+1 → 6+1</b>，专武优先级低于命座。<span class="dim">2 命加攻对精通倍率角色（瑞希）提升小。</span></td>
+        </tr>
+        <tr>
+          <td class="k">芙宁娜</td>
+          <td>T0 辅助</td>
+          <td><b>1、2</b></td>
+          <td><span class="pill yes">1 命 &gt; 2 命</span></td>
+          <td>抽取顺序 <b>1 命 &gt; 2 命 &gt; 专武</b>——专武只拉高伤害，解决不了充能卡手和叠层慢。已有 1 命强烈建议补 2 命。</td>
+        </tr>
+        <tr>
+          <td class="k">那维莱特</td>
+          <td>需带盾</td>
+          <td><b>1</b>（6 质变）</td>
+          <td><span class="pill yes">1 命完全体</span></td>
+          <td>1 命霸体解放配队，战略意义远大于数值。<b>不推荐 3 命以上。</b></td>
+        </tr>
+        <tr>
+          <td class="k">珐露珊</td>
+          <td>可用</td>
+          <td><b>2、6</b></td>
+          <td><span class="pill yes">2 / 6 命</span></td>
+          <td>0 命配西风猎弓 + 宗室套即可。<b>她的覆盖率提升是全队收益</b>，比风 C 自己的命座更值得。1、3、5 命是垫脚石。</td>
+        </tr>
+        <tr>
+          <td class="k">八重神子</td>
+          <td>完整</td>
+          <td><b>1、6</b>（仅星超导队）</td>
+          <td><span class="pill mid">按队伍定</span></td>
+          <td>1 命给全队 +50% 雷伤 +50% 星超导，<b>只在星超导队关键</b>；其他队 0 命即可。6 命星超导暴伤 +200%。</td>
+        </tr>
+        <tr>
+          <td class="k">雷电将军</td>
+          <td>完整</td>
+          <td><b>2</b></td>
+          <td><span class="pill mid">0 命或 2 命</span></td>
+          <td>非此即彼。2 命无视 60% 防御、直伤约 +40%。<span class="bad">玩超绽放流任何命座都没有提升。</span></td>
+        </tr>
+        <tr>
+          <td class="k">七七</td>
+          <td>够用</td>
+          <td><b>6</b>（星导队）</td>
+          <td><span class="pill mid">5 命才考虑</span></td>
+          <td>0 命就能在星导队正常发挥作用。<b>6 命是星导队最大提升</b>——卡在 5 命时升很值，否则不必强求。</td>
+        </tr>
+        <tr>
+          <td class="k">班尼特</td>
+          <td>需 1 命</td>
+          <td><b>1</b></td>
+          <td><span class="pill yes">1 命必备</span></td>
+          <td>1 命是全游戏性价比最高的四星命座（攻击加成不再受生命值限制 + 额外 20% 基础攻击力）。<span class="bad">6 命火附魔有争议，慎点。</span></td>
+        </tr>
+        <tr>
+          <td class="k">香菱</td>
+          <td>可用</td>
+          <td><b>4</b></td>
+          <td><span class="pill yes">4 命质变</span></td>
+          <td>旋火轮延长 4 秒，伤害 +30%–40%，满命前性价比最高。2 命提升站场伤害，<b>实战几乎用不到</b>。</td>
+        </tr>
+        <tr>
+          <td class="k">行秋</td>
+          <td>可用</td>
+          <td><b>2、6</b></td>
+          <td><span class="pill yes">2 / 6 命</span></td>
+          <td>2 命大招延长 3 秒 + 减 15% 水抗；6 命剑雨 45 → 60 支且回能，<b>可把充能沙换成攻击沙</b>。中间 3、4、5 命不用特意获取。</td>
+        </tr>
+        <tr>
+          <td class="k">久岐忍</td>
+          <td>可用</td>
+          <td><b>2</b></td>
+          <td><span class="pill yes">2 命</span></td>
+          <td>战技延长 3 秒消除真空期，超激绽队能多打反应。6 命免死是锦上添花，<b>只值得 5 命玩家顺手捞</b>。</td>
+        </tr>
+        <tr>
+          <td class="k">菲谢尔</td>
+          <td>可用</td>
+          <td><b>6</b></td>
+          <td><span class="pill mid">6 命但成本高</span></td>
+          <td>6 命奥兹延长 2 秒并追加协同攻击，激化 / 超绽放都吃触发次数。<b>但只值得已 4–5 命的玩家下池捞</b>，0–3 命绕行。</td>
+        </tr>
+        <tr>
+          <td class="k">砂糖</td>
+          <td>完整</td>
+          <td><b>1</b>（6 增伤）</td>
+          <td><span class="pill mid">1 命实用</span></td>
+          <td>1 命战技次数 +1，配祭礼残章可连放三次 E。<b>但都是锦上添花</b>——0 命就已经是合格的精通拐。</td>
+        </tr>
+        <tr>
+          <td class="k">迪奥娜</td>
+          <td>够用</td>
+          <td>无质变档</td>
+          <td><span class="pill skip">0 命够用</span></td>
+          <td>命座整体偏功能性。1 命降充能需求、2 命提盾量、6 命给 200 精通，<b>都没有质变</b>。</td>
+        </tr>
+        <tr>
+          <td class="k">枫原万叶</td>
+          <td>毕业</td>
+          <td>无</td>
+          <td><span class="pill no">别追</span></td>
+          <td>增伤、聚怪、减抗 0 命完整。<b>同样的原石抽个新体系，收益远高于补命座。</b></td>
+        </tr>
+        <tr>
+          <td class="k">钟离</td>
+          <td>毕业</td>
+          <td>无</td>
+          <td><span class="pill no">别追</span></td>
+          <td>护盾、减抗、控制 0 命齐全。2 命只对联机有价值，6 命回血成本极高。</td>
+        </tr>
+        <tr>
+          <td class="k">魈</td>
+          <td>完全体</td>
+          <td><b>1</b>（6 质变）</td>
+          <td><span class="pill no">非 0 即 6</span></td>
+          <td>中间档都不推荐：2 命是后台充能（站场无效）、4 命鸡肋、6 命需命中 2 只以上敌人。<b>0 命足够应对当前所有内容。</b></td>
+        </tr>
+        <tr>
+          <td class="k">流浪者</td>
+          <td>完全体</td>
+          <td><b>2、6</b></td>
+          <td><span class="pill skip">0 命够用</span></td>
+          <td>1 命 +9%、2 命 +28%、6 命 +100%，3/4/5 命是垫脚石。<b>专武不建议抽</b>（四风原典、天空之卷约专武 90%）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <b>两条补充原则：</b>① <b>四星命座靠歪，不要为了四星下池子</b>——抽五星时顺带歪到的四星攒着攒着就满了，专门为某个四星命座去抽限定池，性价比远低于直接抽个新五星。　② <b>五星命座和专武二选一时，多数情况优先命座</b>——命座往往带机制改变，专武多数只是数值。<br>
+    提升幅度来自社区实测，会随配队、练度、武器精炼浮动，表中数值为量级参考 · 安娜丝塔夏、达妮卡 12 月 16 日上线，命座数据未收录 · 完整版见 <a href="genshin-guide.html">genshin-guide.html</a>
+  </footer>
+
+</div>
+</body>
+</html>
