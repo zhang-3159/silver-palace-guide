@@ -289,6 +289,66 @@ footer a:hover{text-decoration:underline}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"原神命座四个信号 · 深色版速查｜攻略局","description":"原神命座投入四个信号速查页的深色配色版本，内容与浅色版一致，含四步判断流程与19角色建议表。","inLanguage":"zh-CN","url":"https://gonglueju.com/genshin/genshin-const-signals-dark.html"}
   </script>
+<!-- ===== mobile optimization ===== -->
+<style>
+html,body{overflow-x:hidden}
+@media (max-width:900px){
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border-radius:10px}
+  .table-scroll table{width:100%}
+  .table-scroll::-webkit-scrollbar{height:6px}
+  .table-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:3px}
+  .table-scroll::-webkit-scrollbar-thumb{background:#5863a8;border-radius:3px}
+  .table-scroll::after{content:"";display:block;height:1px}
+  table{font-size:12px !important}
+  th,td{padding:7px 8px !important}
+}
+@media (max-width:420px){
+  table{font-size:11px !important}
+  th,td{padding:6px 7px !important}
+}
+.tbl-hint{display:none;font-size:11px;color:#9ba4c4;margin:6px 0 -8px;padding-left:2px}
+@media (max-width:900px){.tbl-hint{display:block}}
+</style>
+<script>
+(function(){
+  function wrapTables(){
+    var tables=document.querySelectorAll('table');
+    for(var i=0;i<tables.length;i++){
+      var t=tables[i];
+      var p=t.parentElement;
+      if(!p) continue;
+      if(p.classList && p.classList.contains('table-scroll')) continue;
+      var ox='';
+      try{ ox=window.getComputedStyle(p).overflowX; }catch(e){}
+      if(ox==='auto'||ox==='scroll') continue;
+      var cols=t.querySelectorAll('thead th').length;
+      if(!cols){ var tr=t.querySelector('tr'); cols=tr?tr.children.length:0; }
+      var wrap=document.createElement('div');
+      wrap.className='table-scroll';
+      p.insertBefore(wrap,t);
+      wrap.appendChild(t);
+      if(cols>=4){ t.style.minWidth=(cols*118)+'px'; }
+      var hint=document.createElement('div');
+      hint.className='tbl-hint';
+      hint.textContent='← 左右滑动查看完整表格 →';
+      wrap.parentNode.insertBefore(hint,wrap);
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',wrapTables);
+  }else{ wrapTables(); }
+})();
+</script>
+
+<!-- ===== mobile header fix ===== -->
+<style>
+@media (max-width:640px){
+  header{display:block !important}
+  header .r{margin-top:8px;text-align:left !important;max-width:100%}
+  header h1,header .s{max-width:100%;overflow-wrap:anywhere}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
