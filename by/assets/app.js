@@ -208,10 +208,13 @@
       var rewards = c.rewards.map(function (r) {
         return '<span class="reward-chip">' + t(r) + " <b>×" + r.qty + "</b></span>";
       }).join("");
+      var codeTitle = c.code === "SILVERPALACE1214"
+        ? pick("官方前瞻公布", "Official preview")
+        : pick("第三方媒体汇总", "Third-party roundup");
       return '<div class="card card--pad-lg">' +
         '<div class="flex-between mb-14">' +
         '<div><span class="eyebrow">' + pick("公测兑换码", "Launch code") + '</span>' +
-        '<h3 style="margin-top:4px">' + pick("前瞻特别节目限定", "Launch Preview exclusive") + '</h3></div>' +
+        '<h3 style="margin-top:4px">' + codeTitle + '</h3></div>' +
         '<span class="badge badge--warn">' + pick("12.14 开服后生效", "Active from 14 Dec") + '</span>' +
         "</div>" +
         '<div class="code-box"><span class="code-text">' + c.code + '</span>' +
@@ -291,6 +294,28 @@
       var c = D.characters.filter(function (x) { return x.id === id; })[0];
       return c ? charCardHtml(c) : "";
     }).join("");
+  }
+
+  function renderTierList() {
+    var host = document.getElementById("tier-list");
+    var data = D.tierList;
+    if (!host || !data) return;
+    var tierCls = { T0: "badge--gold", T1: "badge--ok", T2: "", T3: "badge--warn" };
+    var html = '<div class="callout callout--warn">' + t(data.disclaimer) + "</div>";
+    html += data.tiers.map(function (tier) {
+      var rows = tier.chars.map(function (c) {
+        return '<li><strong>' + t(c.name) + "</strong> — " + t(c.reason) + "</li>";
+      }).join("");
+      return '<div class="card card--pad-lg">' +
+        '<div class="flex-between mb-14">' +
+        '<div><span class="badge ' + (tierCls[tier.tier] || "") + '">' + tier.tier + "</span>" +
+        ' <strong style="margin-left:8px">' + t(tier.label) + "</strong></div>" +
+        '<span class="small muted">' + t(tier.note) + "</span>" +
+        "</div>" +
+        '<ul class="num-list">' + rows + "</ul>" +
+        "</div>";
+    }).join("");
+    host.innerHTML = html;
   }
 
   var filterState = { q: "", el: "all", role: "all", rarity: "all" };
@@ -646,6 +671,7 @@
     renderCountdown();
     renderCodes();
     renderCharPreview();
+    renderTierList();
     renderCharFilters();
     renderCharList();
     renderCombatStyles();

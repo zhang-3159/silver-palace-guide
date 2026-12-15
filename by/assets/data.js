@@ -9,7 +9,7 @@
 
 window.SP_DATA = {
   meta: {
-    updated: "2026-12-07",
+    updated: "2026-12-15",
     launchDate: "2026-12-14T10:00:00+08:00",
     predownload: "2026-12-11",
     versionEnd: "2027-01-24"
@@ -353,6 +353,67 @@ window.SP_DATA = {
     }
   ],
 
+  /* ---------------- 公测角色强度参考（社区整理，非官方） ----------------
+     来源：公测后多家游戏媒体/社区整理（九游、52PK、3DM、微信公众号攻略号等）
+     口径不完全一致，本站取多来源交叉印证的分档；非官方数值，仅供培养优先级参考。
+  ------------------------------------------------------------------ */
+  tierList: {
+    updated: "2026-12-15",
+    disclaimer: {
+      zh: "以下分档整理自公测后多家游戏媒体与社区攻略（九游、52PK、3DM、游戏狗等），各来源口径并不完全一致，本站取交叉印证后的一致部分。强度榜属第三方观点、非官方数据，且随版本与实机环境变化，仅供培养优先级参考，请以自己的队伍与游戏内实际表现为准。",
+      en: "These tiers are compiled from multiple game-media and community guides after launch (9Game, 52PK, 3DM, GameDog, etc.). Their rankings do not fully agree; this site keeps only the parts they cross-confirm. Tier lists are third-party opinions, not official data, and shift with patches and real-game conditions — use them only as a rough priority guide and trust your own roster and in-game results."
+    },
+    tiers: [
+      {
+        tier: "T0",
+        label: { zh: "资源优先拉满", en: "Top priority" },
+        note: { zh: "开荒与攻坚都泛用，优先投入资源", en: "Versatile for story and endgame; invest first" },
+        chars: [
+          { name: { zh: "灰姑娘", en: "Cinderella" }, reason: { zh: "开服最强燃烧主 C，大招倍率高，清怪与对单兼备（1.0 上半限定）", en: "Top combustion DPS at launch, high-burst ultimate, strong for both mobs and bosses (1.0 phase 1 limited)" } },
+          { name: { zh: "馨西亚二世", en: "Cynthia II" }, reason: { zh: "签到免费获取的泛用增伤辅助，挂全元素易伤，适配任何队伍", en: "Free login 5-star support; applies all-element vulnerability, fits any team" } },
+          { name: { zh: "汀思黎", en: "Tinsley" }, reason: { zh: "顶级副 C / 压制手，蓄力射程远带追踪，功能与输出兼备", en: "Top sub-DPS / suppressor, long-range homing charge attacks, utility plus damage" } }
+        ]
+      },
+      {
+        tier: "T1",
+        label: { zh: "体系核心", en: "Core of a composition" },
+        note: { zh: "成体系后强度高，需搭配对应队友", en: "Strong within a dedicated team; needs matching partners" },
+        chars: [
+          { name: { zh: "侦探", en: "Detective" }, reason: { zh: "免费五星主 C，手法正确时枪械循环流畅，官方钦定的开荒搭档", en: "Free 5-star DPS with smooth firearm cycling when played well; the official story-mode partner" } },
+          { name: { zh: "雷可司", en: "Rekis" }, reason: { zh: "电激振幅主 C，持续输出强，需电系辅助配合", en: "Electric-resonance DPS with sustained damage; wants electric supports" } },
+          { name: { zh: "摩戈", en: "Mogo" }, reason: { zh: "守墓人，范围压制与留场输出，体系核心", en: "Gravekeeper with area suppression and lingering damage; a team core" } },
+          { name: { zh: "库拉蒂", en: "Gratia" }, reason: { zh: "泛用生存位，全队护盾 + 充能，开荒高难保命首选", en: "Universal sustain: party-wide shield and energy, the safest pick for hard content" } },
+          { name: { zh: "古科", en: "Guco" }, reason: { zh: "为全队增伤，蓄力技能让敌人受更多纯化伤害", en: "Party damage buff; charged skills make enemies take more Purification damage" } }
+        ]
+      },
+      {
+        tier: "T2",
+        label: { zh: "按需培养", en: "Situational" },
+        note: { zh: "补齐缺口或对应属性时使用", en: "Use to fill a gap or cover an element" },
+        chars: [
+          { name: { zh: "边沁", en: "Bentham" }, reason: { zh: "冰队缺主 C 时可顶上，但需先攒资源", en: "Stand-in ice DPS, but needs ramp-up" } },
+          { name: { zh: "劳伦", en: "Lauren" }, reason: { zh: "贴脸连拳打晕，手短是短板", en: "Close-range stun combos; limited reach is the drawback" } },
+          { name: { zh: "考狄莱", en: "Cordelia" }, reason: { zh: "可免费获取，火队缺打晕时带", en: "Free to obtain; useful when a fire team needs stun" } },
+          { name: { zh: "格林", en: "Green" }, reason: { zh: "让敌人受更多电击伤害，配雷可司更佳", en: "Amplifies Electric damage; best paired with Rekis" } },
+          { name: { zh: "梭闪", en: "Suoshan" }, reason: { zh: "聚怪并提高群伤，配合蓄力一发打穿", en: "Groups enemies and boosts AoE for a charged finisher" } },
+          { name: { zh: "菲斯", en: "Fayce" }, reason: { zh: "防御越高全队护盾越厚，已有库拉蒂可先不养", en: "Shield scales with DEF; skip if you already have Gratia" } },
+          { name: { zh: "阿芙", en: "Afu" }, reason: { zh: "远程火系输出，已有灰姑娘则不急", en: "Ranged fire DPS; lower priority if you have Cinderella" } }
+        ]
+      },
+      {
+        tier: "T3",
+        label: { zh: "功能位 / 后期再练", en: "Niche / later" },
+        note: { zh: "有特定缺口或后期资源充裕时再考虑", en: "Pick for a specific need or after your core roster is built" },
+        chars: [
+          { name: { zh: "咯噔队长", en: "Captain Gudeng" }, reason: { zh: "打晕首领快，但动作耗时，易耽误主力输出", en: "Fast boss stuns, but long animations can cost DPS time" } },
+          { name: { zh: "蓝舌", en: "Blue Tongue" }, reason: { zh: "需攒满飞镖才有全队增伤，大招偏辐射队", en: "Needs full dart stacks for party buff; ultimate suits radiation teams" } },
+          { name: { zh: "尔阁", en: "Erge" }, reason: { zh: "出手快，为凝结队增伤；非该体系收益低", en: "Quick hits and Condensation buff; weak outside that team" } },
+          { name: { zh: "法索", en: "Fasuo" }, reason: { zh: "能回血加攻，缺治疗时别跳过", en: "Heals and buffs ATK; worth it if you lack a healer" } }
+        ]
+      }
+    ]
+  },
+
   /* ---------------- 战斗：11 种作战风格 ---------------- */
   combatStyles: [
     { zh: "战技输出", en: "Skill Damage", group: "输出", groupEn: "Damage" },
@@ -457,6 +518,20 @@ window.SP_DATA = {
         zh: "游戏内【设置】→【账户】→【兑换码】输入使用；同一角色仅限使用 1 次。奖励通过【邮件】发放，邮件有效期 30 天。也可在官网兑换。",
         en: "In game: Settings → Account → Redeem Code. One use per character. Rewards arrive via Mail and stay valid for 30 days. The official website also accepts it."
       }
+    },
+    {
+      code: "SILVERPALACE1217",
+      status: "active",
+      validFrom: "2026-12-14",
+      validUntil: "2026-12-21 23:59 (UTC+8)",
+      source: { zh: "多家游戏媒体汇总（官方前瞻节目未公布此码，以游戏内可兑换为准）", en: "Aggregated by multiple game media (not announced in the official preview; use only if redeemable in game)" },
+      rewards: [
+        { zh: "具体奖励以游戏内兑换提示为准", en: "Exact rewards shown in game on redemption", qty: 1 }
+      ],
+      how: {
+        zh: "游戏内【设置】→【账户】→【兑换码】输入；此码来自第三方媒体汇总，官方前瞻节目只公布了 SILVERPALACE1214，能否兑换请以游戏内实际提示为准。",
+        en: "In game: Settings → Account → Redeem Code. This code comes from third-party media round-ups; the official preview only announced SILVERPALACE1214, so check the in-game prompt to see whether it works."
+      }
     }
   ],
 
@@ -484,19 +559,20 @@ window.SP_DATA = {
       note: { zh: "全球预约已突破 3000 万；3000 万档奖励是一个新四星角色，目前只有剪影，身份未确认", en: "Pre-registrations passed 30 million; the 30M tier is a new 4-star shown only as a silhouette, identity unconfirmed" }
     },
     {
-      name: { zh: "「疑案开幕」预抽卡活动", en: "Case Opening pre-draw event" },
+      name: { zh: "「疑案开幕」预抽卡活动（已结束）", en: "Case Opening pre-draw event (ended)" },
       items: [
-        { zh: "10 抽内必得 4 星动机卡", en: "4-star Motive guaranteed within 10 pulls" },
+        { zh: "10 抽内必得 4 星动机卡「求知欲之谜」", en: "4-star Motive 'Thirst for Knowledge' guaranteed within 10 pulls" },
         { zh: "参与可抽 5080 显卡与实物周边", en: "Chance to win an RTX 5080 and physical merch" }
       ],
-      note: { zh: "网页活动，公测前就能参与", en: "A web event, open before launch" }
+      note: { zh: "网页活动，已于 12 月 13 日 23:59 结束，现在无法再参与", en: "Web event, ended 13 December 23:59 — no longer available" }
     },
     {
-      name: { zh: "前瞻兑换码", en: "Preview redeem code" },
+      name: { zh: "公测兑换码", en: "Launch redeem codes" },
       items: [
-        { zh: "SILVERPALACE1214 → 1600 反应釜晶体（约 10 抽）+ 养成材料", en: "SILVERPALACE1214 → 1,600 crystals (~10 pulls) + materials" }
+        { zh: "SILVERPALACE1214 → 1600 反应釜晶体（约 10 抽）+ 养成材料（官方前瞻公布）", en: "SILVERPALACE1214 → 1,600 crystals (~10 pulls) + materials (announced in official preview)" },
+        { zh: "SILVERPALACE1217 → 多家媒体汇总，奖励以游戏内提示为准", en: "SILVERPALACE1217 → aggregated by media outlets; rewards shown in game" }
       ],
-      note: { zh: "12 月 14 日开服后才生效，12 月 21 日 23:59 截止", en: "Works from launch on 14 Dec, expires 21 Dec 23:59 UTC+8" }
+      note: { zh: "12 月 14 日开服后生效，12 月 21 日 23:59 截止（UTC+8）", en: "Active from launch on 14 Dec, expires 21 Dec 23:59 UTC+8" }
     }
   ],
 
@@ -719,7 +795,7 @@ window.SP_DATA = {
     {
       date: "2026-12-14 → 12-21",
       title: { zh: "兑换码有效期", en: "Redeem code window" },
-      desc: { zh: "SILVERPALACE1214 到 12 月 21 日 23:59（UTC+8）为止，过期作废", en: "SILVERPALACE1214 runs until 21 December 23:59 UTC+8 and is void afterwards" },
+      desc: { zh: "SILVERPALACE1214（官方公布）与 SILVERPALACE1217（媒体汇总）均到 12 月 21 日 23:59（UTC+8）为止，过期作废", en: "SILVERPALACE1214 (official) and SILVERPALACE1217 (media-roundup) both run until 21 December 23:59 UTC+8 and are void afterwards" },
       now: false
     },
     {
@@ -781,10 +857,10 @@ window.SP_DATA = {
       }
     },
     {
-      q: { zh: "兑换码 SILVERPALACE1214 什么时候能用？", en: "When can I use the code SILVERPALACE1214?" },
+      q: { zh: "有哪些兑换码？什么时候截止？", en: "What redeem codes are there, and when do they expire?" },
       a: {
-        zh: "公测开启后（12 月 14 日）才生效，有效期至 12 月 21 日 23:59（UTC+8）。在游戏内【设置】→【账户】→【兑换码】输入，同一角色限用 1 次，奖励通过邮件发放，邮件有效期 30 天。",
-        en: "Only from launch on 14 December, expiring 21 December 23:59 UTC+8. Redeem in game under Settings → Account → Redeem Code, once per character. Rewards arrive by mail and stay valid for 30 days."
+        zh: "SILVERPALACE1214 是官方前瞻节目公布的兑换码，12 月 14 日开服后生效，有效期至 12 月 21 日 23:59（UTC+8），给 1600 反应釜晶体等奖励。另有 SILVERPALACE1217 由多家游戏媒体汇总公布、官方前瞻未提及，能否兑换以游戏内提示为准。都在【设置】→【账户】→【兑换码】输入，同一角色限用 1 次，奖励通过邮件发放，邮件有效期 30 天。",
+        en: "SILVERPALACE1214 was announced in the official preview, active from launch on 14 December until 21 December 23:59 UTC+8, giving 1,600 crystals and more. A second code, SILVERPALACE1217, is aggregated by several game media but was not mentioned in the official preview — check the in-game prompt to see if it works. Redeem under Settings → Account → Redeem Code, once per character; rewards arrive by mail and stay valid for 30 days."
       }
     },
     {
