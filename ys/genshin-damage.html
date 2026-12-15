@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原神伤害计算与数值机制 7.3 · 伤害公式/双暴配平/抗性减防｜攻略局</title>
+  <meta name="description" content="原神7.3伤害机制详解：伤害公式五大乘区、暴击爆伤配平、元素精通、抗性削减、防御减免，附带可交互伤害估算器，搞懂伤害怎么算出来。">
+  <meta name="keywords" content="原神伤害公式,原神伤害计算,原神暴击爆伤比例,原神元素精通,原神抗性减免,原神伤害乘区,原神数值机制,原神计算器">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="攻略局">
+  <meta property="og:title" content="原神伤害计算与数值机制 7.3 · 伤害公式/双暴配平/抗性减防｜攻略局">
+  <meta property="og:description" content="原神7.3伤害机制详解：伤害公式五大乘区、暴击爆伤配平、元素精通、抗性削减、防御减免，附带可交互伤害估算器。">
+  <meta property="og:url" content="https://gonglueju.com/ys/genshin-damage.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://gonglueju.com/ys/genshin-damage.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"原神伤害计算与数值机制 7.3 · 伤害公式/双暴配平/抗性减防｜攻略局","description":"原神7.3伤害机制详解：伤害公式五大乘区、暴击爆伤配平、元素精通、抗性削减、防御减免，附带可交互伤害估算器。","inLanguage":"zh-CN","url":"https://gonglueju.com/ys/genshin-damage.html"}
+  </script>
+  <style>
+    :root{
+      --bg:#13162a; --card:#1d2240; --ink:#e9edfb; --sub:#9ba4c4; --line:#2f3660;
+      --brand:#7c93ff; --brand-soft:#252b52; --gold:#e9b84f; --gold-soft:#2c2718;
+      --red:#ff6b6f; --green:#4cc98a; --blue:#5ab8ff; --purple:#a985ff;
+      --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;min-height:100vh;
+      background-image:
+        radial-gradient(700px 360px at 12% -8%,rgba(124,147,255,.16),transparent 62%),
+        radial-gradient(620px 340px at 90% 4%,rgba(233,184,79,.12),transparent 60%),
+        radial-gradient(500px 420px at 50% 108%,rgba(124,92,240,.12),transparent 62%);
+      background-attachment:fixed;
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+    header{position:relative;overflow:hidden;color:#fff;padding:46px 24px 34px;border-radius:0 0 20px 20px;
+      background:linear-gradient(135deg,#1a2b52 0%,#2b3273 52%,#3f3180 100%)}
+    header::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-260px;border-radius:50%;
+      background:radial-gradient(circle,rgba(233,184,79,.28),transparent 68%)}
+    header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#e9b84f,#f0803c,#8e5cf0,#7c93ff)}
+    .hd-in{position:relative;max-width:1080px;margin:0 auto}
+    .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 14px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:14px}
+    header h1{font-size:30px;font-weight:800;letter-spacing:.5px}
+    header h1 .star{color:var(--gold);margin-right:8px}
+    header .s{margin-top:9px;font-size:14.5px;opacity:.92;max-width:720px}
+    header .meta{margin-top:12px;font-size:12.5px;opacity:.8}
+    .back{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:#ffe08a;text-decoration:none;font-weight:600}
+    .back:hover{text-decoration:underline}
+    .hero-portrait{position:absolute;right:0;top:0;bottom:0;width:44%;opacity:.18;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+
+    nav.toc{position:sticky;top:0;z-index:20;display:flex;gap:4px;flex-wrap:wrap;background:rgba(19,22,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 20px;margin:0 -20px 26px}
+    nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:0;margin:0 auto;width:100%}
+    nav.toc a{font-size:12.5px;color:var(--sub);text-decoration:none;padding:5px 11px;border-radius:8px;white-space:nowrap}
+    nav.toc a:hover{background:rgba(124,147,255,.14);color:var(--ink)}
+
+    section{margin-bottom:34px;scroll-margin-top:64px}
+    .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+    .sec-h .n{font-size:12px;font-weight:800;color:var(--gold);border:1px solid rgba(233,184,79,.4);border-radius:6px;padding:2px 8px}
+    .sec-h h2{font-size:21px;font-weight:800}
+    .sec-h .hint{font-size:12.5px;color:var(--sub);margin-left:auto}
+    .lead{font-size:14px;color:var(--sub);margin-bottom:16px}
+    .lead b{color:var(--ink)}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+    .callout{background:rgba(233,184,79,.09);border:1px solid rgba(233,184,79,.32);border-left:4px solid var(--gold);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--sub);line-height:1.8;margin:14px 0}
+    .callout b{color:var(--ink)}
+    .callout.info{background:rgba(90,184,255,.08);border-color:rgba(90,184,255,.3);border-left-color:var(--blue)}
+    .callout.green{background:rgba(76,201,138,.08);border-color:rgba(76,201,138,.3);border-left-color:var(--green)}
+
+    table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+    th{background:#252b52;color:var(--sub);font-weight:600;font-size:12.5px;white-space:nowrap}
+    td.k{font-weight:700;color:var(--gold);white-space:nowrap}
+    tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+    .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(124,147,255,.14);border:1px solid rgba(124,147,255,.3);color:var(--brand);margin:1px 3px 1px 0}
+    .pill.g{background:rgba(76,201,138,.12);border-color:rgba(76,201,138,.3);color:var(--green)}
+    .pill.r{background:rgba(255,107,111,.12);border-color:rgba(255,107,111,.3);color:var(--red)}
+    .pill.y{background:rgba(233,184,79,.12);border-color:rgba(233,184,79,.32);color:var(--gold)}
+
+    .formula{background:#141830;border:1px solid rgba(124,147,255,.3);border-radius:12px;padding:16px 18px;margin:14px 0;font-size:14px;line-height:2.1;color:var(--ink);overflow-x:auto}
+    .formula .seg{display:inline-block;background:rgba(124,147,255,.12);border:1px solid rgba(124,147,255,.28);border-radius:7px;padding:2px 9px;margin:2px 3px;color:var(--brand);font-weight:600;white-space:nowrap}
+    .formula .op{color:var(--gold);font-weight:800;margin:0 2px}
+
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+    .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+    .box.gold::before{background:var(--gold)}
+    .box.green::before{background:var(--green)}
+    .box.purple::before{background:var(--purple)}
+    .box.blue::before{background:var(--blue)}
+    .box.red::before{background:var(--red)}
+    .box h3{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .box p{font-size:13px;color:var(--sub);line-height:1.75}
+    .box p b{color:var(--ink)}
+    .box ul{margin:8px 0 0 18px;font-size:13px;color:var(--sub)}
+    .box li{margin:4px 0;line-height:1.65}
+    .box li b{color:var(--ink)}
+
+    .zone{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-top:1px dashed var(--line)}
+    .zone:first-of-type{border-top:none}
+    .zone .zn{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;background:var(--brand);flex-shrink:0}
+    .zone.z2 .zn{background:var(--gold);color:#231a05}
+    .zone.z3 .zn{background:var(--purple)}
+    .zone.z4 .zn{background:var(--green)}
+    .zone.z5 .zn{background:var(--red)}
+    .zone .zc h4{font-size:14.5px;font-weight:700;margin-bottom:3px}
+    .zone .zc p{font-size:12.5px;color:var(--sub);line-height:1.75}
+    .zone .zc p b{color:var(--ink)}
+
+    /* 计算器 */
+    .calc{background:linear-gradient(135deg,#1b2145,#20264f);border:1px solid rgba(124,147,255,.32);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+    .calc h3{font-size:17px;font-weight:800;margin-bottom:4px}
+    .calc .cs{font-size:12.5px;color:var(--sub);margin-bottom:18px}
+    .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 20px}
+    .field label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-bottom:5px}
+    .field label b{color:var(--gold);font-weight:700}
+    .field input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer}
+    .field select{width:100%;background:#141830;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;margin-top:2px}
+    .calc-out{margin-top:20px;padding:16px 18px;border-radius:12px;background:rgba(233,184,79,.08);border:1px solid rgba(233,184,79,.3);text-align:center}
+    .calc-out .big{font-size:34px;font-weight:900;color:var(--gold);line-height:1.2}
+    .calc-out .lbl{font-size:12.5px;color:var(--sub);margin-top:4px}
+    .calc-out .avg{font-size:13px;color:var(--green);margin-top:8px}
+    .calc-note{font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.7}
+
+    footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;line-height:1.9}
+    footer a{color:var(--gold);text-decoration:none}
+
+    html,body{overflow-x:hidden}
+    @media (max-width:900px){
+      .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border-radius:10px}
+      .table-scroll table{width:100%}
+      .table-scroll::-webkit-scrollbar{height:6px}
+      .table-scroll::-webkit-scrollbar-thumb{background:#5863a8;border-radius:3px}
+      table{font-size:12px}
+      th,td{padding:7px 8px}
+      .sec-h .hint{margin-left:0;width:100%}
+      .hero-portrait{width:62%;opacity:.12}
+      .formula{font-size:12.5px}
+    }
+    @media (max-width:640px){
+      header{padding:34px 18px 28px}
+      header h1{font-size:25px}
+      .wrap{padding-left:14px;padding-right:14px}
+      nav.toc{margin-left:-14px;margin-right:-14px}
+      header .s,header .meta{overflow-wrap:anywhere;word-break:break-word}
+      .zone{grid-template-columns:38px 1fr;gap:10px}
+      .zone .zn{width:38px;height:38px;font-size:13px}
+      .calc{padding:16px}
+    }
+    @media print{
+      body{background:#fff;color:#1c2030;background-image:none}
+      header{background:#27306b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#fff}
+      nav.toc,.hero-portrait{display:none}
+      .card,.box,.calc{box-shadow:none;break-inside:avoid;background:#fff;border-color:#e4e7f0}
+      th,td{border-color:#e4e7f0}
+      th{background:#f6f8fd;color:#1c2030}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-portrait" style="background-image:url(assets/art_Xiao.png)"></div>
+    <div class="hd-in">
+      <div class="badge">7.3 版本 · 数值机制</div>
+      <h1><span class="star">✦</span>伤害机制与计算</h1>
+      <div class="s">看懂伤害公式五大乘区、双暴怎么配、精通与抗性怎么算——从"抄作业"到"懂原理"</div>
+      <div class="meta">公式为主流社区通用整理 · 具体技能倍率与机制以游戏内为准</div>
+      <a class="back" href="index.html">← 返回攻略入口</a>
+    </div>
+  </header>
+
+  <nav class="toc"><div class="wrap">
+    <a href="#formula">伤害公式</a>
+    <a href="#zones">五大乘区</a>
+    <a href="#crit">双暴配平</a>
+    <a href="#em">元素精通</a>
+    <a href="#res">抗性减防</a>
+    <a href="#calculator">伤害估算器</a>
+    <a href="#myths">常见误区</a>
+  </div></nav>
+
+  <div class="wrap">
+
+    <!-- 伤害公式 -->
+    <section id="formula">
+      <div class="sec-h"><span class="n">01</span><h2>伤害公式总览</h2><span class="hint">先记住这张式子</span></div>
+      <p class="lead">原神的伤害由几个<b>互相独立的乘区</b>相乘得到。各乘区之间做乘法，乘区内部做加法——这就是"为什么堆什么、堆多少"的根本逻辑。</p>
+      <div class="formula">
+        <span class="seg">技能倍率</span><span class="op">×</span>
+        <span class="seg">攻击力</span><span class="op">×</span>
+        <span class="seg">伤害加成</span><span class="op">×</span>
+        <span class="seg">暴击区</span><span class="op">×</span>
+        <span class="seg">反应区</span><span class="op">×</span>
+        <span class="seg">防御区</span><span class="op">×</span>
+        <span class="seg">抗性区</span>
+      </div>
+      <div class="callout info"><b>核心直觉：</b>因为乘区之间是<b>相乘</b>关系，所以"把某一项从 0 堆到 100%"的收益，往往大于"在已经很高的项上继续加"。这就是为什么<b>增伤、双暴、攻击要均衡堆</b>，而不是只堆一项堆到爆。</div>
+    </section>
+
+    <!-- 五大乘区 -->
+    <section id="zones">
+      <div class="sec-h"><span class="n">02</span><h2>逐区拆解</h2><span class="hint">每一项从哪来</span></div>
+      <div class="card">
+        <div class="zone"><div class="zn">1</div><div class="zc"><h4>攻击力区</h4><p><b>攻击力 = 白字（角色+武器基础）× (1 + 攻击%) + 固定攻击</b>。攻击杯、攻击沙、宗室套、班尼特都加在这里。注意攻击%乘的是白字，不是总攻击。</p></div></div>
+        <div class="zone z2"><div class="zn">2</div><div class="zc"><h4>伤害加成区</h4><p><b>伤害加成 = 元素伤害加成 + 普攻/重击/战技/爆发加成 + 增伤 buff</b>，同类相加。元素杯、专属武器、芙宁娜增伤都进这里。<b>这一区堆太高会稀释</b>。</p></div></div>
+        <div class="zone z3"><div class="zn">3</div><div class="zc"><h4>暴击区</h4><p><b>期望 = 1 + 暴击率 × 暴击伤害</b>。暴击率与暴伤要<b>按约 1:2 配比</b>才能收益最大化。超过 100% 的暴击率毫无用处。</p></div></div>
+        <div class="zone z4"><div class="zn">4</div><div class="zc"><h4>反应区</h4><p>蒸发 / 融化等元素反应造成的倍率加成，取决于<b>触发者的元素精通</b>与反应类型。增幅反应（蒸发、融化）与剧变反应（激化、绽放）算法不同。</p></div></div>
+        <div class="zone z5"><div class="zn">5</div><div class="zc"><h4>防御区与抗性区</h4><p>防御按<b>敌人等级与角色等级差</b>计算减伤；抗性则按敌人抗性减到负数后减半计算。<b>减抗（如钟离、万能减抗套）收益极高</b>，因为直接放大结果。</p></div></div>
+      </div>
+    </section>
+
+    <!-- 双暴配平 -->
+    <section id="crit">
+      <div class="sec-h"><span class="n">03</span><h2>暴击 / 暴伤配平</h2><span class="hint">1:2 黄金比例</span></div>
+      <p class="lead">在暴击率不超过 100% 的前提下，<b>暴击率 : 暴击伤害 ≈ 1 : 2</b> 时期望伤害最高。例如 70% 暴击配 140% 暴伤，就比 90% 暴击配 100% 暴伤更优。</p>
+      <div class="grid2">
+        <div class="box gold">
+          <h3>通用目标</h3>
+          <ul>
+            <li>主 C 常用目标：<b>暴击 70% / 暴伤 140%+</b></li>
+            <li>武器暴伤时，头像/杯子优先补暴击率</li>
+            <li>武器暴击时，反过来补暴伤</li>
+          </ul>
+        </div>
+        <div class="box green">
+          <h3>常见踩坑</h3>
+          <ul>
+            <li>暴击率<b>堆过 100%</b>：溢出部分全浪费</li>
+            <li>只看暴伤数字、忽略暴击率：实际打不出</li>
+            <li>为了双暴牺牲太多攻击/增伤：整体反而降</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 元素精通 -->
+    <section id="em">
+      <div class="sec-h"><span class="n">04</span><h2>元素精通怎么算</h2><span class="hint">反应队的关键属性</span></div>
+      <p class="lead">元素精通主要放大<b>元素反应的伤害</b>。对打蒸发/融化的角色，精通是核心属性；对纯直伤角色，精通收益很低，不必刻意堆。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>反应类型</th><th>代表</th><th>精通收益</th><th>堆叠建议</th></tr></thead>
+          <tbody>
+            <tr><td class="k">增幅反应</td><td>蒸发、融化</td><td>直接放大该次伤害，收益<b>高但会稀释</b></td><td>堆到合理值后转向双暴/攻击</td></tr>
+            <tr><td class="k">剧变反应</td><td>激化、绽放、超导</td><td>决定反应基础伤害，收益<b>稳定且重要</b></td><td>触发者尽量多堆精通</td></tr>
+            <tr><td class="k">纯直伤</td><td>无反应普攻/重击</td><td>几乎<b>无收益</b></td><td>不用管精通，堆攻击/双暴/增伤</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>要点：</b>精通要看<b>谁触发反应</b>。增幅反应里让主 C 触发才能吃到它自己的精通与双暴；剧变反应则记得给"反应触发位"堆精通。这也是配队时"谁先挂元素、谁后触发"很重要的原因。</div>
+    </section>
+
+    <!-- 抗性减防 -->
+    <section id="res">
+      <div class="sec-h"><span class="n">05</span><h2>抗性削减与防御</h2><span class="hint">最容易被低估的乘区</span></div>
+      <div class="grid2">
+        <div class="box blue">
+          <h3>抗性区</h3>
+          <ul>
+            <li>敌人默认抗性多为 <b>10%</b>，部分更高</li>
+            <li>减抗把抗性压到<b>负数</b>后，负抗收益减半</li>
+            <li>所以从 10% 减到 0 的收益，<b>大于</b>从 0 减到 -10%</li>
+            <li>钟离护盾的全抗削减、元素共鸣/圣遗物减抗都在这里</li>
+          </ul>
+        </div>
+        <div class="box purple">
+          <h3>防御区</h3>
+          <ul>
+            <li>由<b>角色等级 vs 敌人等级</b>决定减伤</li>
+            <li>无视防御（如部分技能/反应）收益极高</li>
+            <li>提升角色等级可<b>降低等级差减伤</b>，别忽略练级</li>
+            <li>减防与减抗是不同乘区，叠加收益更明显</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout info"><b>为什么辅助保值：</b>减抗、减防类辅助直接放大<b>整个乘区的结果</b>，且不挑主 C。这就是强度榜里"辅助优先于主 C"的数值层面的原因。</div>
+    </section>
+
+    <!-- 计算器 -->
+    <section id="calculator">
+      <div class="sec-h"><span class="n">06</span><h2>伤害估算器</h2><span class="hint">拖动看变化</span></div>
+      <p class="lead">填入大致数值，实时估算<b>单次技能期望伤害</b>。这是理解乘区关系的辅助工具，非精确模拟——不含完整技能机制、敌人动画与 buff 时序。</p>
+      <div class="calc">
+        <h3>单次伤害估算</h3>
+        <div class="cs">调整下方滑块，观察各乘区对最终伤害的影响</div>
+        <div class="calc-grid">
+          <div class="field">
+            <label>技能倍率 <b><span id="vMult">200</span>%</b></label>
+            <input type="range" id="mult" min="50" max="500" step="10" value="200">
+          </div>
+          <div class="field">
+            <label>攻击力 <b><span id="vAtk">2000</span></b></label>
+            <input type="range" id="atk" min="800" max="4000" step="50" value="2000">
+          </div>
+          <div class="field">
+            <label>伤害加成 <b><span id="vBonus">60</span>%</b></label>
+            <input type="range" id="bonus" min="0" max="300" step="5" value="60">
+          </div>
+          <div class="field">
+            <label>暴击率 <b><span id="vCr">70</span>%</b></label>
+            <input type="range" id="cr" min="0" max="100" step="1" value="70">
+          </div>
+          <div class="field">
+            <label>暴击伤害 <b><span id="vCd">140</span>%</b></label>
+            <input type="range" id="cd" min="0" max="300" step="5" value="140">
+          </div>
+          <div class="field">
+            <label>反应倍率 <b><span id="vReact">1.0</span>×</b></label>
+            <input type="range" id="react" min="1" max="3" step="0.1" value="1">
+          </div>
+          <div class="field">
+            <label>敌人等级 <b><span id="vLevel">90</span></b></label>
+            <input type="range" id="level" min="1" max="100" step="1" value="90">
+          </div>
+          <div class="field">
+            <label>敌人抗性 <b><span id="vRes">10</span>%</b></label>
+            <input type="range" id="res" min="-50" max="70" step="5" value="10">
+          </div>
+          <div class="field">
+            <label>角色等级 <b><span id="vMyLevel">90</span></b></label>
+            <input type="range" id="mylevel" min="1" max="90" step="1" value="90">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="big" id="result">—</div>
+          <div class="lbl">单次技能期望伤害（估算）</div>
+          <div class="avg" id="critHint">暴击配比提示</div>
+        </div>
+        <div class="calc-note">计算式：倍率 × 攻击 × (1+增伤) × [1+暴击率×暴伤] × 反应 × 防御系数 × 抗性系数。防御系数按角色/敌人等级差近似；抗性为负时按减半计算。仅供理解乘区，非游戏内精确值。</div>
+      </div>
+    </section>
+
+    <!-- 常见误区 -->
+    <section id="myths">
+      <div class="sec-h"><span class="n">07</span><h2>常见误区</h2><span class="hint">这些坑很多人踩</span></div>
+      <div class="grid2">
+        <div class="box red">
+          <h3>❌ 只看面板攻击力</h3>
+          <p>攻击 3000 但增伤、双暴一塌糊涂，伤害可能<b>不如攻击 2000 但配平的角色</b>。乘区要均衡，别盯着一个数字。</p>
+        </div>
+        <div class="box red">
+          <h3>❌ 暴击率堆到 100%+</h3>
+          <p>超过 100% 的部分<b>完全浪费</b>。暴击率 95% 已经够用，多出来的词条不如换暴伤或攻击。</p>
+        </div>
+        <div class="box red">
+          <h3>❌ 增伤越高越好</h3>
+          <p>增伤区同类相加，堆到 300% 后<b>边际收益递减</b>。此时补攻击或双暴往往更划算。</p>
+        </div>
+        <div class="box red">
+          <h3>❌ 忽视等级</h3>
+          <p>角色等级低会造成<b>等级差减伤</b>，直接压低伤害。主 C 尽量拉到 90 级，收益比想象中大。</p>
+        </div>
+      </div>
+      <div class="callout green"><b>记住一句话：</b>伤害是乘区相乘的结果。<b>缺哪补哪、均衡发展</b>，永远比"把某一项堆到极端"更有效。</div>
+    </section>
+
+    <div class="callout" style="margin-top:24px">
+      <b>关于内容可信度：</b>伤害公式与乘区机制为主流社区通用整理，估算器为简化模型；具体技能倍率、反应系数与机制细节以官方说明及游戏内实际为准，未编造数值。
+    </div>
+
+    <footer>个人整理 · 制作日期 2026-12-15 · 数值机制以游戏内实际表现为准<br>
+      <a href="index.html">← 返回攻略入口</a> · <a href="https://gonglueju.com/">返回攻略局首页</a>
+    </footer>
+  </div>
+
+  <script>
+  (function(){
+    function $(id){return document.getElementById(id)}
+    var ids=['mult','atk','bonus','cr','cd','react','level','res','mylevel'];
+    var labels={mult:'vMult',atk:'vAtk',bonus:'vBonus',cr:'vCr',cd:'vCd',react:'vReact',level:'vLevel',res:'vRes',mylevel:'vMyLevel'};
+    function fmt(n){
+      if(n>=10000) return (n/10000).toFixed(2)+' 万';
+      return Math.round(n).toLocaleString('zh-CN');
+    }
+    function calc(){
+      var mult=+$('mult').value/100;
+      var atk=+$('atk').value;
+      var bonus=+$('bonus').value/100;
+      var cr=+$('cr').value/100;
+      var cd=+$('cd').value/100;
+      var react=+$('react').value;
+      var lv=+$('level').value;
+      var mylv=+$('mylevel').value;
+      var res=+$('res').value/100;
+      // 更新标签
+      $('vMult').textContent=$('mult').value;
+      $('vAtk').textContent=+$('atk').value;
+      $('vBonus').textContent=$('bonus').value;
+      $('vCr').textContent=$('cr').value;
+      $('vCd').textContent=$('cd').value;
+      $('vReact').textContent=react.toFixed(1);
+      $('vLevel').textContent=lv;
+      $('vRes').textContent=$('res').value;
+      $('vMyLevel').textContent=mylv;
+      // 防御系数：近似 (角色等级+100)/(敌人等级+100)，等级差修正
+      var def=(mylv+100)/(lv+100);
+      if(def>1)def=1;
+      // 抗性系数
+      var resMul;
+      if(res<0){resMul=1-res/2;}else{resMul=1-res;}
+      var crit=1+cr*cd;
+      var dmg=mult*atk*(1+bonus)*crit*react*def*resMul;
+      $('result').textContent=fmt(dmg);
+      // 双暴提示
+      var targetCr=Math.min(cr,1);
+      var ratio=targetCr>0?(cd/targetCr):0;
+      var hint;
+      if(cr>1){hint='暴击率已超 100%，溢出浪费';}
+      else if(ratio<1.6){hint='暴伤偏低，双暴建议接近 1:2';}
+      else if(ratio>2.6){hint='暴击率偏低，双暴建议接近 1:2';}
+      else{hint='双暴配比良好（接近 1:2）';}
+      $('critHint').textContent=hint;
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',calc)});
+    calc();
+  })();
+  </script>
+</body>
+</html>
