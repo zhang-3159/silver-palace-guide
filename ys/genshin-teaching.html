@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原神配队方法论 7.3 · 配队公式/元素共鸣/四大定位｜攻略局</title>
+  <meta name="description" content="原神7.3配队方法论：从抄作业到自己配队，讲清四大定位、万能配队公式、元素共鸣、输出轴与buff时序，让你看懂阵容背后的逻辑。">
+  <meta name="keywords" content="原神配队,原神配队公式,原神元素共鸣,原神组队思路,原神四大定位,原神配队教程,原神输出轴,原神buff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="攻略局">
+  <meta property="og:title" content="原神配队方法论 7.3 · 配队公式/元素共鸣/四大定位｜攻略局">
+  <meta property="og:description" content="原神7.3配队方法论：从抄作业到自己配队，讲清四大定位、万能配队公式、元素共鸣、输出轴与buff时序。">
+  <meta property="og:url" content="https://gonglueju.com/ys/genshin-teaching.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://gonglueju.com/ys/genshin-teaching.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"原神配队方法论 7.3 · 配队公式/元素共鸣/四大定位｜攻略局","description":"原神7.3配队方法论：从抄作业到自己配队，讲清四大定位、万能配队公式、元素共鸣、输出轴与buff时序。","inLanguage":"zh-CN","url":"https://gonglueju.com/ys/genshin-teaching.html"}
+  </script>
+  <style>
+    :root{
+      --bg:#13162a; --card:#1d2240; --ink:#e9edfb; --sub:#9ba4c4; --line:#2f3660;
+      --brand:#7c93ff; --brand-soft:#252b52; --gold:#e9b84f; --gold-soft:#2c2718;
+      --red:#ff6b6f; --green:#4cc98a; --blue:#5ab8ff; --purple:#a985ff;
+      --shadow:0 1px 2px rgba(0,0,0,.32),0 8px 22px rgba(0,0,0,.28);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;min-height:100vh;
+      background-image:
+        radial-gradient(700px 360px at 12% -8%,rgba(124,147,255,.16),transparent 62%),
+        radial-gradient(620px 340px at 90% 4%,rgba(233,184,79,.12),transparent 60%),
+        radial-gradient(500px 420px at 50% 108%,rgba(124,92,240,.12),transparent 62%);
+      background-attachment:fixed;
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+    header{position:relative;overflow:hidden;color:#fff;padding:46px 24px 34px;border-radius:0 0 20px 20px;
+      background:linear-gradient(135deg,#1a2b52 0%,#2b3273 52%,#3f3180 100%)}
+    header::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-260px;border-radius:50%;
+      background:radial-gradient(circle,rgba(233,184,79,.28),transparent 68%)}
+    header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#e9b84f,#f0803c,#8e5cf0,#7c93ff)}
+    .hd-in{position:relative;max-width:1080px;margin:0 auto}
+    .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 14px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:14px}
+    header h1{font-size:30px;font-weight:800;letter-spacing:.5px}
+    header h1 .star{color:var(--gold);margin-right:8px}
+    header .s{margin-top:9px;font-size:14.5px;opacity:.92;max-width:720px}
+    header .meta{margin-top:12px;font-size:12.5px;opacity:.8}
+    .back{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:#ffe08a;text-decoration:none;font-weight:600}
+    .back:hover{text-decoration:underline}
+    .hero-portrait{position:absolute;right:0;top:0;bottom:0;width:44%;opacity:.18;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+
+    nav.toc{position:sticky;top:0;z-index:20;display:flex;gap:4px;flex-wrap:wrap;background:rgba(19,22,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 20px;margin:0 -20px 26px}
+    nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:0;margin:0 auto;width:100%}
+    nav.toc a{font-size:12.5px;color:var(--sub);text-decoration:none;padding:5px 11px;border-radius:8px;white-space:nowrap}
+    nav.toc a:hover{background:rgba(124,147,255,.14);color:var(--ink)}
+
+    section{margin-bottom:34px;scroll-margin-top:64px}
+    .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+    .sec-h .n{font-size:12px;font-weight:800;color:var(--gold);border:1px solid rgba(233,184,79,.4);border-radius:6px;padding:2px 8px}
+    .sec-h h2{font-size:21px;font-weight:800}
+    .sec-h .hint{font-size:12.5px;color:var(--sub);margin-left:auto}
+    .lead{font-size:14px;color:var(--sub);margin-bottom:16px}
+    .lead b{color:var(--ink)}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+    .callout{background:rgba(233,184,79,.09);border:1px solid rgba(233,184,79,.32);border-left:4px solid var(--gold);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--sub);line-height:1.8;margin:14px 0}
+    .callout b{color:var(--ink)}
+    .callout.info{background:rgba(90,184,255,.08);border-color:rgba(90,184,255,.3);border-left-color:var(--blue)}
+    .callout.green{background:rgba(76,201,138,.08);border-color:rgba(76,201,138,.3);border-left-color:var(--green)}
+
+    table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+    th{background:#252b52;color:var(--sub);font-weight:600;font-size:12.5px;white-space:nowrap}
+    td.k{font-weight:700;color:var(--gold);white-space:nowrap}
+    tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+    .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(124,147,255,.14);border:1px solid rgba(124,147,255,.3);color:var(--brand);margin:1px 3px 1px 0}
+    .pill.g{background:rgba(76,201,138,.12);border-color:rgba(76,201,138,.3);color:var(--green)}
+    .pill.r{background:rgba(255,107,111,.12);border-color:rgba(255,107,111,.3);color:var(--red)}
+    .pill.y{background:rgba(233,184,79,.12);border-color:rgba(233,184,79,.32);color:var(--gold)}
+
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+    .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+    .box.gold::before{background:var(--gold)}
+    .box.green::before{background:var(--green)}
+    .box.purple::before{background:var(--purple)}
+    .box.blue::before{background:var(--blue)}
+    .box.red::before{background:var(--red)}
+    .box h3{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .box p{font-size:13px;color:var(--sub);line-height:1.75}
+    .box p b{color:var(--ink)}
+    .box ul{margin:8px 0 0 18px;font-size:13px;color:var(--sub)}
+    .box li{margin:4px 0;line-height:1.65}
+    .box li b{color:var(--ink)}
+
+    .formula{background:#141830;border:1px solid rgba(124,147,255,.3);border-radius:12px;padding:16px 18px;margin:14px 0;font-size:14px;line-height:2.1;color:var(--ink);text-align:center}
+    .formula .seg{display:inline-block;background:rgba(124,147,255,.12);border:1px solid rgba(124,147,255,.28);border-radius:7px;padding:3px 12px;margin:3px;color:var(--brand);font-weight:600}
+    .formula .seg.gold{background:rgba(233,184,79,.12);border-color:rgba(233,184,79,.3);color:var(--gold)}
+
+    .role{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:13px 0;border-top:1px dashed var(--line)}
+    .role:first-of-type{border-top:none}
+    .role .ri{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--brand-soft);flex-shrink:0}
+    .role .rc h4{font-size:14.5px;font-weight:700;margin-bottom:3px}
+    .role .rc p{font-size:12.5px;color:var(--sub);line-height:1.7}
+    .role .rc p b{color:var(--ink)}
+
+    .step{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+    .step:first-of-type{border-top:none}
+    .step .sn{font-size:20px;font-weight:900;color:var(--gold);text-align:center;line-height:1.3}
+    .step .sc h4{font-size:14px;font-weight:700;margin-bottom:3px}
+    .step .sc p{font-size:12.5px;color:var(--sub);line-height:1.7}
+    .step .sc p b{color:var(--ink)}
+
+    .axis{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin:14px 0}
+    .axis .ax{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);padding:12px;text-align:center;position:relative}
+    .axis .ax:first-child{border-radius:12px 0 0 12px}
+    .axis .ax:last-child{border-radius:0 12px 12px 0}
+    .axis .ax .t{font-size:12.5px;font-weight:700;color:var(--gold)}
+    .axis .ax .d{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+
+    footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;line-height:1.9}
+    footer a{color:var(--gold);text-decoration:none}
+
+    html,body{overflow-x:hidden}
+    @media (max-width:900px){
+      .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:14px 0;border-radius:10px}
+      .table-scroll table{width:100%}
+      .table-scroll::-webkit-scrollbar{height:6px}
+      .table-scroll::-webkit-scrollbar-thumb{background:#5863a8;border-radius:3px}
+      table{font-size:12px}
+      th,td{padding:7px 8px}
+      .sec-h .hint{margin-left:0;width:100%}
+      .hero-portrait{width:62%;opacity:.12}
+      .formula{font-size:12.5px}
+    }
+    @media (max-width:640px){
+      header{padding:34px 18px 28px}
+      header h1{font-size:25px}
+      .wrap{padding-left:14px;padding-right:14px}
+      nav.toc{margin-left:-14px;margin-right:-14px}
+      header .s,header .meta{overflow-wrap:anywhere;word-break:break-word}
+      .role{grid-template-columns:44px 1fr;gap:10px}
+      .role .ri{width:44px;height:44px;font-size:18px}
+      .axis .ax{min-width:100%;border-radius:12px!important;margin-bottom:6px}
+    }
+    @media print{
+      body{background:#fff;color:#1c2030;background-image:none}
+      header{background:#27306b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#fff}
+      nav.toc,.hero-portrait{display:none}
+      .card,.box{box-shadow:none;break-inside:avoid;background:#fff;border-color:#e4e7f0}
+      th,td{border-color:#e4e7f0}
+      th{background:#f6f8fd;color:#1c2030}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-portrait" style="background-image:url(assets/art_Venti.png)"></div>
+    <div class="hd-in">
+      <div class="badge">7.3 版本 · 配队方法论</div>
+      <h1><span class="star">✦</span>配队方法论</h1>
+      <div class="s">从抄作业到自己配队——讲清四大定位、万能公式、元素共鸣与输出轴，看懂阵容背后的逻辑</div>
+      <div class="meta">方法为主流社区通用思路 · 具体角色适配以游戏内为准</div>
+      <a class="back" href="index.html">← 返回攻略入口</a>
+    </div>
+  </header>
+
+  <nav class="toc"><div class="wrap">
+    <a href="#roles">四大定位</a>
+    <a href="#formula">万能公式</a>
+    <a href="#resonance">元素共鸣</a>
+    <a href="#reaction">围绕反应配</a>
+    <a href="#axis">输出轴</a>
+    <a href="#build">自己配一队</a>
+  </div></nav>
+
+  <div class="wrap">
+
+    <!-- 四大定位 -->
+    <section id="roles">
+      <div class="sec-h"><span class="n">01</span><h2>四大定位</h2><span class="hint">一支队的四把椅子</span></div>
+      <p class="lead">绝大多数队伍都可以拆成四个角色定位。配队的本质，就是<b>让四个位置各司其职、互相放大</b>。不是四个主 C 堆一起就强。</p>
+      <div class="card">
+        <div class="role"><div class="ri">⚔️</div><div class="rc"><h4>主 C（站场输出核心）</h4><p>吃最多资源、占最多站场时间、打出主要伤害的角色。一支队<b>通常只需要一个主 C</b>。</p></div></div>
+        <div class="role"><div class="ri">🔁</div><div class="rc"><h4>副 C（后台补充输出）</h4><p>靠战技/爆发<b>脱手挂元素或协同攻击</b>，不抢站场时间。好的副 C 能持续补伤害、触发反应。</p></div></div>
+        <div class="role"><div class="ri">🛡️</div><div class="rc"><h4>辅助（增伤 / 减抗 / 充能）</h4><p>提供<b>增益、减抗、聚怪或充能</b>，把自己"借"给主 C。保值度最高，换主 C 也常能复用。</p></div></div>
+        <div class="role"><div class="ri">💚</div><div class="rc"><h4>治疗 / 护盾（生存位）</h4><p>保证队伍<b>活得下来</b>。护盾还能提供霸体、防打断，对站场主 C 尤其重要。</p></div></div>
+      </div>
+      <div class="callout info"><b>常见变形：</b>有的角色一身兼两职（比如钟离既是护盾也是减抗辅助，雷电将军既是主 C 也是充能）。定位是思考工具，不是死板标签。</div>
+    </section>
+
+    <!-- 万能公式 -->
+    <section id="formula">
+      <div class="sec-h"><span class="n">02</span><h2>万能配队公式</h2><span class="hint">先套模板再微调</span></div>
+      <p class="lead">记住这个模板，绝大多数队伍都能往里套：<b>1 主 C + 1 副 C + 1 增益辅助 + 1 生存位</b>。</p>
+      <div class="formula">
+        <span class="seg gold">主 C</span> ＋
+        <span class="seg">副 C / 挂元素</span> ＋
+        <span class="seg">增伤 / 减抗辅助</span> ＋
+        <span class="seg">治疗 / 护盾</span>
+      </div>
+      <div class="grid2">
+        <div class="box gold">
+          <h3>模板怎么填</h3>
+          <ul>
+            <li>先定<b>主 C 与反应类型</b>（决定了要挂什么元素）</li>
+            <li>再补<b>能挂该元素的副 C / 辅助</b></li>
+            <li>塞一个<b>增伤或减抗件</b>放大主 C</li>
+            <li>最后加<b>奶盾</b>保障站场</li>
+          </ul>
+        </div>
+        <div class="box blue">
+          <h3>什么时候能变形</h3>
+          <ul>
+            <li>主 C 自带生存（如吸血/护盾）→ 生存位可换成第二个辅助</li>
+            <li>辅助能兼奶（如芙宁娜+治疗拐）→ 省出一个位置</li>
+            <li>速切队没有固定主 C → 四个都是功能件轮转</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 元素共鸣 -->
+    <section id="resonance">
+      <div class="sec-h"><span class="n">03</span><h2>元素共鸣</h2><span class="hint">双人同元素的隐藏收益</span></div>
+      <p class="lead">队伍里放<b>两个同元素角色</b>会触发元素共鸣，提供额外加成。这是配队时容易被忽略的免费收益。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>共鸣</th><th>条件</th><th>主要效果（概述）</th></tr></thead>
+          <tbody>
+            <tr><td class="k">壮烈之岩</td><td>双岩</td><td>提升护盾强度、<b>降低敌人岩抗</b>，护盾存在时增伤</td></tr>
+            <tr><td class="k">炽烈之炎</td><td>双火</td><td>提升<b>攻击力</b>，是通用增伤共鸣</td></tr>
+            <tr><td class="k">涌动之泉</td><td>双水</td><td>提升生命值，间接增强<b>治疗与部分角色伤害</b></td></tr>
+            <tr><td class="k">雷鸣之雷</td><td>双雷</td><td>触发反应时<b>掉落雷元素微粒</b>，缓解充能</td></tr>
+            <tr><td class="k">冰风迷途</td><td>双冰</td><td>对冻结/冰附着敌人<b>提升暴击率</b></td></tr>
+            <tr><td class="k">风之眷顾</td><td>双风</td><td>降低体力消耗、<b>提升移动与元素爆发充能效率</b></td></tr>
+            <tr><td class="k">蔓生之草</td><td>双草</td><td>提升<b>元素精通</b>，利好反应队</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><b>抉择：</b>是凑双元素共鸣，还是用四个不同元素覆盖更多反应？没有标准答案。看你的主 C 更吃"共鸣加成"还是"多元素反应"——例如岩队常凑双岩，而激化/绽放队更需要多元素配合。</div>
+    </section>
+
+    <!-- 围绕反应配 -->
+    <section id="reaction">
+      <div class="sec-h"><span class="n">04</span><h2>围绕元素反应配队</h2><span class="hint">配队的核心驱动力</span></div>
+      <p class="lead">大多数队伍的强度来自<b>元素反应</b>。先确定要打哪种反应，再倒推需要哪些元素角色，这是最高效的配队思路。</p>
+      <div class="grid2">
+        <div class="box gold">
+          <h3>增幅反应队</h3>
+          <p>代表：<b>蒸发 / 融化</b>。用水/冰给火 C 打底，让主 C 触发反应吃倍率。<b>关键是挂元素频率与触发顺序</b>。</p>
+        </div>
+        <div class="box green">
+          <h3>剧变反应队</h3>
+          <p>代表：<b>激化 / 绽放 / 超绽放</b>。靠雷+草或水+草持续触发，<b>反应触发位堆精通</b>收益最高。</p>
+        </div>
+        <div class="box blue">
+          <h3>永冻 / 控制队</h3>
+          <p>冰+水冻结敌人，配合双冰暴击共鸣，<b>主打安全稳定的输出环境</b>，适合新手与群怪场景。</p>
+        </div>
+        <div class="box purple">
+          <h3>纯色 / 直伤队</h3>
+          <p>不依赖反应，靠<b>增伤、减抗与高倍率</b>硬打。配队简单，但通常需要高练度与专武支持。</p>
+        </div>
+      </div>
+      <div class="callout info"><b>关键概念——谁触发：</b>元素反应由<b>后手挂元素的人</b>触发，吃的是触发者的精通与属性。所以配队时要清楚"谁先挂、谁后打"，让主 C 或指定的反应位去触发，才能吃到该吃的加成。详见 <a href="genshin-damage.html" style="color:var(--gold)">伤害机制</a>。</div>
+    </section>
+
+    <!-- 输出轴 -->
+    <section id="axis">
+      <div class="sec-h"><span class="n">05</span><h2>输出轴与 buff 时序</h2><span class="hint">同样的人，打得不一样</span></div>
+      <p class="lead">配好队只是第一步，<b>按什么顺序放技能</b>同样决定伤害。核心原则：<b>先铺 buff 和减抗，再让主 C 站场输出</b>。</p>
+      <div class="axis">
+        <div class="ax"><div class="t">① 起手挂元素</div><div class="d">副 C / 辅助先上战技、爆发，挂好元素底</div></div>
+        <div class="ax"><div class="t">② 铺增益减抗</div><div class="d">开增伤、减抗、聚怪技能，覆盖输出窗口</div></div>
+        <div class="ax"><div class="t">③ 主 C 站场</div><div class="d">在 buff 生效期内打完主要输出</div></div>
+        <div class="ax"><div class="t">④ 循环重置</div><div class="d">切人充能、补元素，进入下一轮循环</div></div>
+      </div>
+      <div class="callout"><b>避坑：</b>别在主 C 输出时切人打断，也别在 buff 没铺好时就开爆发。很多"同样队伍伤害差一大截"的情况，问题都出在<b>时序</b>而非练度。魈 / 流浪者的具体输出轴见 <a href="genshin-teams-cheatsheet.html" style="color:var(--gold)">阵容速查表</a>。</div>
+    </section>
+
+    <!-- 自己配一队 -->
+    <section id="build">
+      <div class="sec-h"><span class="n">06</span><h2>动手配一队</h2><span class="hint">五步走完</span></div>
+      <div class="card">
+        <div class="step"><div class="sn">1</div><div class="sc"><h4>选主 C 与反应</h4><p>从你箱子里强度最高的主 C 出发，决定这队<b>打什么反应</b>（蒸发/激化/永冻…）。</p></div></div>
+        <div class="step"><div class="sn">2</div><div class="sc"><h4>补挂元素的人</h4><p>按反应需要，找一个<b>能稳定挂对应元素</b>的副 C 或辅助，保证反应能持续触发。</p></div></div>
+        <div class="step"><div class="sn">3</div><div class="sc"><h4>加增益 / 减抗件</h4><p>塞一个能<b>放大主 C 伤害</b>的角色（增伤、减抗、充能都算），让输出更狠。</p></div></div>
+        <div class="step"><div class="sn">4</div><div class="sc"><h4>配生存位</h4><p>补奶或盾。若主 C 自带生存，可换成第二个功能位。</p></div></div>
+        <div class="step"><div class="sn">5</div><div class="sc"><h4>检查共鸣与充能</h4><p>最后看有没有<b>元素共鸣</b>可蹭、全队<b>充能是否循环得起来</b>，再微调角色或圣遗物。</p></div></div>
+      </div>
+      <div class="callout green"><b>验证：</b>配好后去目标场景实战几次，看循环顺不顺、buff 覆盖够不够、有没有卡手。理论成立不等于手感好，实战才是最终标准。</div>
+      <div class="callout info"><b>想直接抄作业？</b>先看 <a href="genshin-tierlist.html" style="color:var(--gold)">角色强度榜</a> 定主 C，再看 <a href="genshin-teams-cheatsheet.html" style="color:var(--gold)">魈 / 流浪者速查</a> 学完整成队思路，理解后再套用自己的角色。</div>
+    </section>
+
+    <div class="callout" style="margin-top:24px">
+      <b>关于内容可信度：</b>配队方法论整理自主流社区通用思路，元素共鸣效果为概述，具体数值与机制以官方说明及游戏内实际为准。
+    </div>
+
+    <footer>个人整理 · 制作日期 2026-12-15 · 配队思路以游戏内实际表现为准<br>
+      <a href="index.html">← 返回攻略入口</a> · <a href="https://gonglueju.com/">返回攻略局首页</a>
+    </footer>
+  </div>
+</body>
+</html>
