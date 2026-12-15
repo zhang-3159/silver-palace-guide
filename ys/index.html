@@ -85,7 +85,10 @@
       header{background:#27306b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .card{box-shadow:none;break-inside:avoid}
     }
-  </style>
+    .card-face{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 20%;
+    border:2px solid rgba(255,255,255,.18);float:right;margin:-4px -4px 4px 10px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  @media(max-width:640px){.card-face{width:44px;height:44px}}
+</style>
   <meta name="description" content="原神7.3「她所眷爱的世界」完整攻略入口：深渊12层打法、角色毕业面板、命座性价比、配队推荐、地图资源采集路线、元素反应全表、树脂与抽卡计算器。">
   <meta name="keywords" content="原神,原神攻略,原神7.3,原神深渊,原神配队,原神命座,原神圣遗物,原神角色面板,原神地图,原神采集路线,原神资源点">
   <meta property="og:type" content="website">
@@ -166,6 +169,28 @@ html,body{overflow-x:hidden}
 }
 </style>
 
+
+<style>
+/* ===== 角色与地图图片 ===== */
+img.ch-avatar{width:60px;height:60px;border-radius:14px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.32);flex-shrink:0;background:#20264a}
+img.ch-avatar.sm{width:48px;height:48px;border-radius:12px}
+.hero-portrait{position:absolute;right:-6px;top:0;bottom:0;width:46%;opacity:.20;pointer-events:none;
+  background-repeat:no-repeat;background-position:right center;background-size:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+@media(max-width:640px){.hero-portrait{width:66%;opacity:.13}}
+.art-strip{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px}
+.art-strip figure{margin:0;text-align:center}
+.art-strip img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.34)}
+.art-strip figcaption{font-size:11px;color:var(--sub);margin-top:5px}
+.region .rface{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.2);flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.region .rh h3{flex:1}
+.portrait-cap{font-size:10.5px;color:var(--sub);text-align:center;opacity:.72;margin-top:6px}
+@media print{.hero-portrait,.art-strip{display:none}}
+</style>
+
 </head>
 <body>
   <header>
@@ -179,6 +204,7 @@ html,body{overflow-x:hidden}
     <div class="grid">
       <a class="card c1" href="genshin-guide.html">
         <div class="no">01 · 完整攻略</div>
+        <img class="card-face" src="assets/char_Xiao.png" alt="">
         <h2>攻略手册</h2>
         <p>版本速览、30 天开荒、元素反应全表、深渊 12 层打法轴（7.2 + 7.3）、17 张角色毕业面板、19 张命座性价比卡，外加树脂与抽卡计算器。</p>
         <div class="tags"><span>深渊打法</span><span>角色面板</span><span>命座分析</span><span>计算器</span></div>
@@ -187,6 +213,7 @@ html,body{overflow-x:hidden}
 
       <a class="card c2" href="genshin-teams-cheatsheet.html">
         <div class="no">02 · 阵容速查</div>
+        <img class="card-face" src="assets/char_Wanderer.png" alt="">
         <h2>魈 / 流浪者</h2>
         <p>7.3 下半风伤 +75% 专属配队。双栏对照队伍构成、四人配置、输出轴与三间适配，含 7 种变体取舍，可 A4 打印。</p>
         <div class="tags"><span>风伤地脉</span><span>完整配置</span><span>输出轴</span></div>
@@ -195,6 +222,7 @@ html,body{overflow-x:hidden}
 
       <a class="card c3" href="genshin-const-signals.html">
         <div class="no">03 · 决策速查</div>
+        <img class="card-face" src="assets/char_Shougun.png" alt="">
         <h2>命座四个信号</h2>
         <p>抽命座前过一遍四步判断：0 命完整就停手、质变在 1/2 命值得追、4/5 命跳过、陷阱避开。附 19 角色建议速查表。</p>
         <div class="tags"><span>四步判断</span><span>19 角色</span><span>深色配色</span></div>
@@ -203,6 +231,7 @@ html,body{overflow-x:hidden}
 
       <a class="card c4" href="genshin-const-signals-dark.html">
         <div class="no">04 · 同内容备选</div>
+        <img class="card-face" src="assets/char_Zhongli.png" alt="">
         <h2>四个信号 · 另版</h2>
         <p>与上一页内容一致的独立版本，可直接对照配色。两页顶栏都有互跳链接，方便在两种呈现间切换。</p>
         <div class="tags"><span>内容相同</span><span>配色对照</span></div>
@@ -211,6 +240,7 @@ html,body{overflow-x:hidden}
 
       <a class="card c5" href="genshin-map.html">
         <div class="no">05 · 地图探索</div>
+        <img class="card-face" src="assets/char_Venti.png" alt="">
         <h2>提瓦特地图攻略</h2>
         <p>七大区域图鉴、资源特产与周常 BOSS，附角色突破材料采集路线和探索工具用法。抽象区域示意图＋资源速查表，开荒锄大地都够用。</p>
         <div class="tags"><span>区域图鉴</span><span>采集路线</span><span>资源速查</span></div>
