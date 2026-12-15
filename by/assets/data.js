@@ -389,15 +389,15 @@ window.SP_DATA = {
       {
         tier: "T2",
         label: { zh: "按需培养", en: "Situational" },
-        note: { zh: "补齐缺口或对应属性时使用", en: "Use to fill a gap or cover an element" },
+        note: { zh: "补齐缺口或对应属性时使用；档内顺序为本站按泛用性与成本推断，社区原榜未分先后", en: "Fill a gap or cover an element; within-tier order is this site's estimate by versatility and cost — community lists do not rank within tiers" },
         chars: [
-          { name: { zh: "边沁", en: "Bentham" }, reason: { zh: "冰队缺主 C 时可顶上，但需先攒资源", en: "Stand-in ice DPS, but needs ramp-up" } },
-          { name: { zh: "劳伦", en: "Lauren" }, reason: { zh: "贴脸连拳打晕，手短是短板", en: "Close-range stun combos; limited reach is the drawback" } },
-          { name: { zh: "考狄莱", en: "Cordelia" }, reason: { zh: "可免费获取，火队缺打晕时带", en: "Free to obtain; useful when a fire team needs stun" } },
-          { name: { zh: "格林", en: "Green" }, reason: { zh: "让敌人受更多电击伤害，配雷可司更佳", en: "Amplifies Electric damage; best paired with Rekis" } },
-          { name: { zh: "梭闪", en: "Suoshan" }, reason: { zh: "聚怪并提高群伤，配合蓄力一发打穿", en: "Groups enemies and boosts AoE for a charged finisher" } },
-          { name: { zh: "菲斯", en: "Fayce" }, reason: { zh: "防御越高全队护盾越厚，已有库拉蒂可先不养", en: "Shield scales with DEF; skip if you already have Gratia" } },
-          { name: { zh: "阿芙", en: "Afu" }, reason: { zh: "远程火系输出，已有灰姑娘则不急", en: "Ranged fire DPS; lower priority if you have Cinderella" } }
+          { name: { zh: "梭闪", en: "Suoshan" }, reason: { zh: "聚怪并提高群伤，能配免费主 C 侦探打蓄力一发，泛用性最高", en: "Groups enemies and boosts AoE; pairs with the free DPS Detective for a charged finisher — most versatile here" } },
+          { name: { zh: "考狄莱", en: "Cordelia" }, reason: { zh: "免费获取，火队缺打晕就能上，零成本但转速依赖连击", en: "Free to obtain; fills fire-team stun at no cost, though rotation depends on combos" } },
+          { name: { zh: "格林", en: "Green" }, reason: { zh: "电伤增幅，配 T1 雷可司体系价值明确；换属性队优势缩水", en: "Amplifies Electric damage; clear synergy with T1 Rekis, less useful off-element" } },
+          { name: { zh: "菲斯", en: "Fayce" }, reason: { zh: "护盾随防御成长，缺盾时好用；与 T1 库拉蒂功能重叠", en: "Shield scales with DEF; useful when you lack sustain, but overlaps with T1 Gratia" } },
+          { name: { zh: "边沁", en: "Bentham" }, reason: { zh: "冰队缺主 C 可顶，但要先攒资源，小怪战常没叠起来就结束", en: "Stand-in ice DPS, but needs ramp-up that short fights rarely allow" } },
+          { name: { zh: "阿芙", en: "Afu" }, reason: { zh: "远程火系输出不差，但已有 T0 灰姑娘就没位置", en: "Solid ranged fire DPS, but displaced once you have T0 Cinderella" } },
+          { name: { zh: "劳伦", en: "Lauren" }, reason: { zh: "贴脸连拳打晕，手短是硬伤，敌人后跳容易空后几拳", en: "Close-range stun combos; short reach means later punches often miss after an enemy backstep" } }
         ]
       },
       {
