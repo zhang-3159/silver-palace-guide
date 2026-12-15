@@ -449,6 +449,28 @@ html,body{overflow-x:hidden}
 }
 </style>
 
+
+<style>
+/* ===== 角色与地图图片 ===== */
+img.ch-avatar{width:60px;height:60px;border-radius:14px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.32);flex-shrink:0;background:#20264a}
+img.ch-avatar.sm{width:48px;height:48px;border-radius:12px}
+.hero-portrait{position:absolute;right:-6px;top:0;bottom:0;width:46%;opacity:.20;pointer-events:none;
+  background-repeat:no-repeat;background-position:right center;background-size:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+@media(max-width:640px){.hero-portrait{width:66%;opacity:.13}}
+.art-strip{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px}
+.art-strip figure{margin:0;text-align:center}
+.art-strip img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.34)}
+.art-strip figcaption{font-size:11px;color:var(--sub);margin-top:5px}
+.region .rface{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.2);flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.region .rh h3{flex:1}
+.portrait-cap{font-size:10.5px;color:var(--sub);text-align:center;opacity:.72;margin-top:6px}
+@media print{.hero-portrait,.art-strip{display:none}}
+</style>
+
 </head>
 <body>
 
@@ -1504,6 +1526,24 @@ html,body{overflow-x:hidden}
 <!-- ============ 角色毕业面板 ============ -->
 <section id="chars">
   <h2><span class="dot"></span>角色毕业面板</h2>
+  <div class="art-strip" id="charsAvatarStrip">
+    <figure><img src="assets/char_Xiao.png" alt="魈"><figcaption>魈</figcaption></figure>
+    <figure><img src="assets/char_Wanderer.png" alt="流浪者"><figcaption>流浪者</figcaption></figure>
+    <figure><img src="assets/char_Zhongli.png" alt="钟离"><figcaption>钟离</figcaption></figure>
+    <figure><img src="assets/char_Shougun.png" alt="雷电将军"><figcaption>雷电将军</figcaption></figure>
+    <figure><img src="assets/char_Ganyu.png" alt="甘雨"><figcaption>甘雨</figcaption></figure>
+    <figure><img src="assets/char_Keqing.png" alt="刻晴"><figcaption>刻晴</figcaption></figure>
+    <figure><img src="assets/char_Furina.png" alt="芙宁娜"><figcaption>芙宁娜</figcaption></figure>
+    <figure><img src="assets/char_Nahida.png" alt="纳西妲"><figcaption>纳西妲</figcaption></figure>
+    <figure><img src="assets/char_Diona.png" alt="迪奥娜"><figcaption>迪奥娜</figcaption></figure>
+    <figure><img src="assets/char_Venti.png" alt="温迪"><figcaption>温迪</figcaption></figure>
+    <figure><img src="assets/char_Ayaka.png" alt="神里绫华"><figcaption>神里绫华</figcaption></figure>
+    <figure><img src="assets/char_Kokomi.png" alt="珊瑚宫心海"><figcaption>心海</figcaption></figure>
+    <figure><img src="assets/char_Diluc.png" alt="迪卢克"><figcaption>迪卢克</figcaption></figure>
+    <figure><img src="assets/char_Neuvillette.png" alt="那维莱特"><figcaption>那维莱特</figcaption></figure>
+  </div>
+  <div class="portrait-cap">↑ 角色头像示意（素材来自游戏公开资源，仅作识别辅助）</div>
+
   <p class="lead">按定位筛选。面板数值是<b>目标区间</b>不是硬门槛——先保证充能够循环，再追双暴。带"避坑"的条目是最容易练错的点。</p>
 
   <div class="filter" id="charFilter">
