@@ -163,9 +163,32 @@
       th{background:#f6f8fd;color:#1c2030}
     }
   </style>
+
+<style>
+/* ===== 角色与地图图片 ===== */
+img.ch-avatar{width:60px;height:60px;border-radius:14px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.32);flex-shrink:0;background:#20264a}
+img.ch-avatar.sm{width:48px;height:48px;border-radius:12px}
+.hero-portrait{position:absolute;right:-6px;top:0;bottom:0;width:46%;opacity:.20;pointer-events:none;
+  background-repeat:no-repeat;background-position:right center;background-size:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+@media(max-width:640px){.hero-portrait{width:66%;opacity:.13}}
+.art-strip{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px}
+.art-strip figure{margin:0;text-align:center}
+.art-strip img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.34)}
+.art-strip figcaption{font-size:11px;color:var(--sub);margin-top:5px}
+.region .rface{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.2);flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.region .rh h3{flex:1}
+.portrait-cap{font-size:10.5px;color:var(--sub);text-align:center;opacity:.72;margin-top:6px}
+@media print{.hero-portrait,.art-strip{display:none}}
+</style>
+
 </head>
 <body>
   <header>
+    <div class="hero-portrait" style="background-image:url(assets/art_Venti.png)"></div>
     <div class="hd-in">
       <div class="badge">7.3 版本 · 地图与探索</div>
       <h1><span class="star">✦</span>提瓦特地图攻略</h1>
@@ -227,7 +250,7 @@
       <div class="sec-h"><span class="n">02</span><h2>区域图鉴</h2><span class="hint">代表特产 / 周常BOSS / 探索要点</span></div>
       <div class="regions">
         <div class="region" id="r-mondstadt" data-el="风">
-          <div class="rh"><h3>蒙德</h3><span class="el">风元素</span></div>
+          <div class="rh"><img class="rface" src="assets/char_Venti.png" alt="温迪 头像"><h3>蒙德</h3><span class="el">风元素</span></div>
           <div class="en">MONDSTADT · 自由之邦</div>
           <div class="row"><b>代表特产</b><span>蒲公英籽、风车菊、塞西莉亚花、落落莓</span></div>
           <div class="row"><b>突破材料</b><span>风元素晶核、指定系列怪物掉落物</span></div>
@@ -235,7 +258,7 @@
           <div class="row"><b>探索要点</b><span class="dim">地形开阔，风神像与传送点密集；蒲公英籽需用风元素吹散采集</span></div>
         </div>
         <div class="region" id="r-liyue" data-el="岩">
-          <div class="rh"><h3>璃月</h3><span class="el">岩元素</span></div>
+          <div class="rh"><img class="rface" src="assets/char_Zhongli.png" alt="钟离 头像"><h3>璃月</h3><span class="el">岩元素</span></div>
           <div class="en">LIYUE · 契约之邦</div>
           <div class="row"><b>代表特产</b><span>琉璃袋、清心、霓虹花、石蕊</span></div>
           <div class="row"><b>突破材料</b><span>岩元素晶核、史莱姆凝液系列</span></div>
@@ -243,7 +266,7 @@
           <div class="row"><b>探索要点</b><span class="dim">山地立体、攀爬消耗大；琉璃袋多长在绝壁，优先解锁就近锚点</span></div>
         </div>
         <div class="region" id="r-inazuma" data-el="雷">
-          <div class="rh"><h3>稻妻</h3><span class="el">雷元素</span></div>
+          <div class="rh"><img class="rface" src="assets/char_Shougun.png" alt="雷电将军 头像"><h3>稻妻</h3><span class="el">雷元素</span></div>
           <div class="en">INAZUMA · 永恒之邦</div>
           <div class="row"><b>代表特产</b><span>绯花、海露花、鸣草、天云草实</span></div>
           <div class="row"><b>突破材料</b><span>雷元素晶核、刀镡系列</span></div>
@@ -251,7 +274,7 @@
           <div class="row"><b>探索要点</b><span class="dim">群岛需渡海与雷种子；部分区域常驻雷暴，靠雷种子与相位之门通行</span></div>
         </div>
         <div class="region" id="r-sumeru" data-el="草">
-          <div class="rh"><h3>须弥</h3><span class="el">草元素</span></div>
+          <div class="rh"><img class="rface" src="assets/char_Nahida.png" alt="纳西妲 头像"><h3>须弥</h3><span class="el">草元素</span></div>
           <div class="en">SUMERU · 智慧之邦</div>
           <div class="row"><b>代表特产</b><span>帕蒂沙兰、万相草、香辛果、赤念果</span></div>
           <div class="row"><b>突破材料</b><span>草元素晶核、孢囊/蘑菇系列</span></div>
@@ -259,7 +282,7 @@
           <div class="row"><b>探索要点</b><span class="dim">分雨林与沙漠两大片区；四相机关、藤蔓与幻境解谜多，善用草元素互动</span></div>
         </div>
         <div class="region" id="r-fontaine" data-el="水">
-          <div class="rh"><h3>枫丹</h3><span class="el">水元素</span></div>
+          <div class="rh"><img class="rface" src="assets/char_Furina.png" alt="芙宁娜 头像"><h3>枫丹</h3><span class="el">水元素</span></div>
           <div class="en">FONTAINE · 正义之邦</div>
           <div class="row"><b>代表特产</b><span>夏栎、柔柔花、虹彩花（水域相关）</span></div>
           <div class="row"><b>突破材料</b><span>水元素晶核、枫丹机械掉物</span></div>
