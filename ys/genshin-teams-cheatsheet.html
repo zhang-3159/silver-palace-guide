@@ -38,7 +38,7 @@ body::after{
 .wrap{max-width:1220px;margin:0 auto;padding:18px 18px 30px}
 
 /* 顶栏 */
-header{
+header{position:relative;
   background:
     radial-gradient(620px 300px at 90% 14%,rgba(233,184,79,.2),transparent 62%),
     linear-gradient(135deg,#1a1f45 0%,#2b3273 52%,#3f3180 100%);
@@ -243,11 +243,34 @@ html,body{overflow-x:hidden}
 }
 </style>
 
+
+<style>
+/* ===== 角色与地图图片 ===== */
+img.ch-avatar{width:60px;height:60px;border-radius:14px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.32);flex-shrink:0;background:#20264a}
+img.ch-avatar.sm{width:48px;height:48px;border-radius:12px}
+.hero-portrait{position:absolute;right:-6px;top:0;bottom:0;width:46%;opacity:.20;pointer-events:none;
+  background-repeat:no-repeat;background-position:right center;background-size:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+@media(max-width:640px){.hero-portrait{width:66%;opacity:.13}}
+.art-strip{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px}
+.art-strip figure{margin:0;text-align:center}
+.art-strip img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:2px solid var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.34)}
+.art-strip figcaption{font-size:11px;color:var(--sub);margin-top:5px}
+.region .rface{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 20%;
+  border:2px solid rgba(255,255,255,.2);flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.region .rh h3{flex:1}
+.portrait-cap{font-size:10.5px;color:var(--sub);text-align:center;opacity:.72;margin-top:6px}
+@media print{.hero-portrait,.art-strip{display:none}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
 
   <header>
+    <div class="hero-portrait" style="background-image:url(assets/art_Xiao.png)"></div>
     <div>
       <h1>魈 / 流浪者 阵容速查表</h1>
       <div class="s">7.3 深渊 12 层下半 · 站场风 C · 吃满「当前场上角色风伤 +75%」</div>
@@ -268,6 +291,7 @@ html,body{overflow-x:hidden}
     <!-- ============ 魈 ============ -->
     <div class="team xiao">
       <div class="hd">
+        <img class="ch-avatar" style="align-self:center" src="assets/char_Xiao.png" alt="魈 头像">
         <h2>方案 C · 魈下落队</h2>
         <span class="tag">吃满 +75%</span>
         <span class="tag">零命完全体</span>
@@ -356,6 +380,7 @@ html,body{overflow-x:hidden}
     <!-- ============ 流浪者 ============ -->
     <div class="team wan">
       <div class="hd">
+        <img class="ch-avatar" style="align-self:center" src="assets/char_Wanderer.png" alt="流浪者 头像">
         <h2>方案 D · 流浪者高空队</h2>
         <span class="tag">吃满 +75%</span>
         <span class="tag">零命完全体</span>
