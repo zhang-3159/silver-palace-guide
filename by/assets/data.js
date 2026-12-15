@@ -262,17 +262,20 @@ window.SP_DATA = {
       name: { zh: "绊生", en: "Bansheng" },
       title: { zh: "联合矿物公司 · 清道夫", en: "UMI · Sweeper" },
       rarity: 5,
-      role: { zh: "未定", en: "TBA" },
-      element: "未定",
-      elementEn: "TBA",
-      source: { zh: "后续版本「旧愿与新雪」新角色", en: "New character in 'Of Bygone Dreams and First Snow'" },
-      weapon: { zh: "未公开", en: "Unannounced" },
+      role: { zh: "支援（官方定位）", en: "Support (official)" },
+      element: "重力",
+      elementEn: "Gravitas",
+      source: { zh: "1.1「旧愿与新雪」限定角色", en: "1.1 'Of Bygone Dreams and First Snow' limited" },
+      weapon: { zh: "吸尘器（重力武器）", en: "Vacuum cleaner (gravity weapon)" },
       desc: {
-        zh: "至银日庆典版本「旧愿与新雪」里实装的新角色，身份是联合矿物公司的清道夫。具体战斗机制官方还没公布。",
-        en: "A new character arriving with the Silver Day version 'Of Bygone Dreams and First Snow', introduced as a UMI Sweeper. No combat details have been published."
+        zh: "联合矿物公司探索部顾问，负责处理砾区的「特殊污染事件」；因特殊经历身体停留在十二岁，实际是位资历很深的女性。官方前瞻确认她将于 1.1 至银日版本作为新限定角色实装，定位护卫、使用重力武器吸尘器。具体战斗机制尚未公布，媒体推测偏向聚怪与控制增益，本站不做定论。",
+        en: "A UMI Exploration Department consultant handling 'special contamination incidents' in the Gravel district; her body is forever that of a twelve-year-old, though she is a seasoned veteran. The official preview confirmed her as a new limited unit in the 1.1 Silver Day version, a Guardian using a gravity vacuum weapon. Combat mechanics are unpublished; media speculate about grouping and control support, which this site does not treat as confirmed."
       },
-      kit: { zh: ["机制未公开"], en: ["Mechanics unannounced"] },
-      dataStatus: "unconfirmed"
+      kit: {
+        zh: ["官方确认：1.1 版本新限定、护卫定位、重力武器吸尘器", "媒体推测：聚怪与控制增益（未经官方证实，仅供参考）", "具体技能机制：待官方公布"],
+        en: ["Official: new 1.1 limited, Guardian role, gravity vacuum weapon", "Media speculation: grouping and control support (unconfirmed, for reference only)", "Specific skills: awaiting official reveal"]
+      },
+      dataStatus: "beta"
     },
     {
       id: "er",
@@ -339,17 +342,20 @@ window.SP_DATA = {
       name: { zh: "边沁", en: "Bentham" },
       title: { zh: "秘书 · 联合矿物公司", en: "Secretary · UMI" },
       rarity: 5,
-      role: { zh: "未定", en: "TBA" },
+      role: { zh: "输出（谐振 / 凝结 C）", en: "DPS (resonance / condensation)" },
       element: "未定",
       elementEn: "TBA",
-      source: { zh: "已收录角色档案", en: "Archived character profile" },
+      source: { zh: "4 星 · 首期概率提升", en: "4-star · rate-up in phase 1" },
       weapon: { zh: "未公开", en: "Unannounced" },
       desc: {
-        zh: "联合矿物公司的秘书，剧情里的重要人物。战斗机制在已公开的前瞻中还没有详细说明。",
-        en: "A UMI secretary and a significant story figure. Public previews have not detailed how she fights."
+        zh: "联合矿物公司的秘书，剧情里的重要人物，实际掌控公司并对权力有强烈执念。战斗上是少见的「谐振 / 凝结」型主 C：拥有资金与流动资产双资源槽，普攻与技能积攒资源并叠加谐振层数，切队友引爆打出高额伤害，适合速切队。养成上不靠技能等级，重点堆振幅系数至 100%。以下机制来自公测后第三方媒体攻略整理，官方前瞻未逐项说明，请以游戏内实际显示为准。",
+        en: "A UMI secretary and a major story figure who secretly controls the company and craves power. In combat she is a rare resonance / condensation main DPS: two resource gauges, Funds and Liquid Assets, are built up through basic attacks and skills to stack resonance, then a teammate swaps in to detonate it — well suited to quick-swap teams. She does not rely on skill levels; the priority is stacking the amplitude coefficient to 100%. These mechanics come from third-party guides after launch, not itemised in official previews — trust the in-game values."
       },
-      kit: { zh: ["机制未公开"], en: ["Mechanics unannounced"] },
-      dataStatus: "unconfirmed"
+      kit: {
+        zh: ["双资源槽：资金用于解锁技能，流动资产强化普攻", "谐振叠层：攒满后切队友引爆，速切输出", "养成重点：堆振幅系数至 100%，而非技能等级", "来源：3DM / 九游 / 第一手游等公测后第三方攻略整理"],
+        en: ["Two gauges: Funds unlock skills, Liquid Assets empower basics", "Resonance stacks: swap in a teammate to detonate for burst damage", "Build focus: amplitude coefficient to 100%, not skill levels", "Source: third-party guides after launch (3DM, 9Game, DIYiYou)"]
+      },
+      dataStatus: "beta"
     }
   ],
 
@@ -908,8 +914,8 @@ window.SP_DATA = {
     {
       q: { zh: "配置要求高吗？中端手机能玩吗？", en: "Are the specs demanding? Will a mid-range phone run it?" },
       a: {
-        zh: "游戏基于虚幻引擎 5。官方引入 Nanite 解决建筑密度与细节的矛盾，并用 Megalites（多帧采样替代逐帧计算）降低多光源性能开销，夜景灯光更丰富且整体性能提升，官方表示中端机玩家也能放心进入游戏。完整配置要求需待公测客户端公布。",
-        en: "Built on Unreal Engine 5. Nanite balances building density with detail, while Megalites replaces per-frame lighting with multi-frame sampling to cut cost and enrich night scenes. Official messaging says mid-range devices can play comfortably. Full specs await the launch client."
+        zh: "游戏基于虚幻引擎 5，官方在公测 FAQ 公布了完整配置。PC 推荐：i7-12700 / Ryzen 7 5800X，RTX 3060 / RX 6600 XT，显存 8GB、内存 16GB、Win 11 21H2，预留 115GB；最低：i7-8700 / Ryzen 5 3600，GTX 1060 6GB / RX 580 8GB，显存 6GB、内存 12GB、Win 10 22H2。手机端 iOS 推荐 iPhone 15 Pro / A17、内存 8GB，最低 iOS 16 / iPhone 13 Pro；安卓推荐骁龙 8 Gen 3 / 天玑 9300，最低骁龙 8 Gen 1 / 天玑 9000，均需 8GB 内存。官方称中端机也能放心玩。",
+        en: "Built on Unreal Engine 5, with full specs published in the launch FAQ. PC recommended: i7-12700 / Ryzen 7 5800X, RTX 3060 / RX 6600 XT, 8GB VRAM, 16GB RAM, Windows 11 21H2, 115GB storage. Minimum: i7-8700 / Ryzen 5 3600, GTX 1060 6GB / RX 580 8GB, 6GB VRAM, 12GB RAM, Windows 10 22H2. Mobile — iOS recommended iPhone 15 Pro / A17 with 8GB RAM, minimum iOS 16 / iPhone 13 Pro; Android recommended Snapdragon 8 Gen 3 / Dimensity 9300, minimum Snapdragon 8 Gen 1 / Dimensity 9000, both with 8GB RAM. Officials say mid-range devices run it comfortably."
       }
     },
     {

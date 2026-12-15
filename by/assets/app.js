@@ -42,6 +42,7 @@
   var UI = {
     nav: {
       home: { zh: "首页", en: "Home" },
+      guide: { zh: "新手开荒", en: "Starter Guide" },
       chars: { zh: "角色图鉴", en: "Characters" },
       combat: { zh: "战斗系统", en: "Combat" },
       gacha: { zh: "抽卡与福利", en: "Gacha & Rewards" },
@@ -124,6 +125,7 @@
     var page = document.body.getAttribute("data-page");
     var items = [
       { key: "home", href: "index.html" },
+      { key: "guide", href: "guide.html" },
       { key: "chars", href: "characters.html" },
       { key: "combat", href: "combat.html" },
       { key: "gacha", href: "gacha.html" },
@@ -663,6 +665,104 @@
     });
   }
 
+  /* ---------- 抽卡规划计算器 ---------- */
+  var CALC = {
+    title: { zh: "投入资源", en: "Your resources" },
+    crystal: { zh: "反应釜晶体", en: "Reactor Crystals" },
+    crystalHint: { zh: "每 160 枚 = 1 抽", en: "160 per pull" },
+    examine: { zh: "审视弹", en: "Examine Shots" },
+    puzzle: { zh: "解谜弹", en: "Puzzle Shots" },
+    deduction: { zh: "演绎弹", en: "Deduction Shots" },
+    shotHint: { zh: "破幕道具，每枚 = 1 抽", en: "Pull items, 1 pull each" },
+    pool: { zh: "目标卡池", en: "Target banner" },
+    resultTitle: { zh: "可破幕次数", en: "Total pulls" },
+    pulls: { zh: "抽", en: "pulls" },
+    fromCrystal: { zh: "其中晶体兑换", en: "From crystals" },
+    fromItems: { zh: "破幕道具", en: "Pull items" },
+    pityLine: { zh: "距保底", en: "To pity" },
+    pityYes: { zh: "已够保底，至少可得 1 个五星", en: "Enough for a guaranteed 5-star" },
+    pityNeed: { zh: "还差 {n} 抽", en: "{n} more pulls" },
+    pityNone: { zh: "先选一个卡池", en: "Pick a banner first" },
+    note: {
+      zh: "按官方保底规则与 160 晶体 = 1 抽估算，不含签到、活动赠送与命座/重复获取；实际以游戏内显示为准。",
+      en: "Estimated from official pity rules and 160 crystals = 1 pull. Excludes login/event gifts and duplicates; trust the in-game display."
+    }
+  };
+
+  function renderCalc() {
+    var host = document.getElementById("pull-calc");
+    if (!host) return;
+    var pools = D.gacha.pools.filter(function (p) { return p.pity; });
+    var opts = pools.map(function (p) {
+      return '<option value="' + p.pity + '">' + t(p.name) + " · " + p.pity + "</option>";
+    }).join("");
+    host.innerHTML =
+      '<div class="card card--pad-lg">' +
+        '<div class="calc-form">' +
+          calcInput("crystal", CALC.crystal, CALC.crystalHint, 0) +
+          calcInput("examine", CALC.examine, CALC.shotHint, 0) +
+          calcInput("puzzle", CALC.puzzle, CALC.shotHint, 0) +
+          calcInput("deduction", CALC.deduction, CALC.shotHint, 0) +
+          '<div class="calc-row"><label for="calc-pool">' + t(CALC.pool) + "</label>" +
+            '<select id="calc-pool" class="search-input" style="min-width:0;padding:8px 10px">' + opts + "</select></div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="calc-result">' +
+        '<div class="calc-big"><span class="calc-num" id="calc-total">0</span>' +
+          '<span class="calc-unit">' + t(CALC.pulls) + "</span></div>" +
+        '<div class="calc-lines" id="calc-lines"></div>' +
+        '<div class="callout callout--ok" id="calc-pity"></div>' +
+        '<p class="calc-note">' + t(CALC.note) + "</p>" +
+      "</div>";
+    var ids = ["crystal", "examine", "puzzle", "deduction", "pool"];
+    ids.forEach(function (k) {
+      var el = document.getElementById("calc-" + k);
+      if (el) el.addEventListener("input", updateCalc);
+    });
+    updateCalc();
+  }
+
+  function calcInput(key, label, hint, val) {
+    return '<div class="calc-row"><label for="calc-' + key + '">' + t(label) +
+      "<small>" + t(hint) + "</small></label>" +
+      '<input type="number" min="0" inputmode="numeric" id="calc-' + key + '" value="' + val + '"></div>';
+  }
+
+  function numVal(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var n = parseInt(el.value, 10);
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+
+  function updateCalc() {
+    var crystal = numVal("calc-crystal");
+    var items = numVal("calc-examine") + numVal("calc-puzzle") + numVal("calc-deduction");
+    var fromCrystal = Math.floor(crystal / 160);
+    var total = fromCrystal + items;
+    var totalEl = document.getElementById("calc-total");
+    if (totalEl) totalEl.textContent = String(total);
+    var lines = document.getElementById("calc-lines");
+    if (lines) {
+      lines.innerHTML =
+        t(CALC.fromCrystal) + ": <b>" + fromCrystal + "</b> &nbsp;·&nbsp; " +
+        t(CALC.fromItems) + ": <b>" + items + "</b>";
+    }
+    var pityEl = document.getElementById("calc-pity");
+    var sel = document.getElementById("calc-pool");
+    if (pityEl && sel) {
+      var pity = parseInt(sel.value, 10);
+      if (total >= pity) {
+        pityEl.innerHTML = "<strong>" + t(CALC.pityYes) + "</strong>";
+      } else {
+        pityEl.innerHTML = t(CALC.pityLine) + ": <strong>" +
+          t(CALC.pityNeed).replace("{n}", String(pity - total)) + "</strong>";
+      }
+    } else if (pityEl) {
+      pityEl.innerHTML = t(CALC.pityNone);
+    }
+  }
+
   /* ---------- 汇总渲染 ---------- */
   function renderAll() {
     renderNav();
@@ -690,6 +790,7 @@
     renderRoadmap();
     renderCollabs();
     renderFaq();
+    renderCalc();
     renderAdSlots();
   }
 
