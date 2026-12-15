@@ -43,6 +43,7 @@
     nav: {
       home: { zh: "首页", en: "Home" },
       guide: { zh: "新手开荒", en: "Starter Guide" },
+      weapons: { zh: "武器图鉴", en: "Weapons" },
       chars: { zh: "角色图鉴", en: "Characters" },
       combat: { zh: "战斗系统", en: "Combat" },
       gacha: { zh: "抽卡与福利", en: "Gacha & Rewards" },
@@ -126,6 +127,7 @@
     var items = [
       { key: "home", href: "index.html" },
       { key: "guide", href: "guide.html" },
+      { key: "weapons", href: "weapons.html" },
       { key: "chars", href: "characters.html" },
       { key: "combat", href: "combat.html" },
       { key: "gacha", href: "gacha.html" },
@@ -764,6 +766,98 @@
   }
 
   /* ---------- 汇总渲染 ---------- */
+  /* ---------- 武器 / 动机卡图鉴 ---------- */
+  function renderWeapons() {
+    var W = D.weapons;
+    if (!W) return;
+    var esc = function (s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    };
+    var setText = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText("weapon-intro", t(W.intro));
+    setText("weapon-identity-note", t(W.identityNote));
+    setText("weapon-signature-note", t(W.signatureNote));
+    setText("weapon-fivestar-note", t(W.fiveStarNote));
+    setText("weapon-arms-note", t(W.armsNote));
+    setText("weapon-sources", t(W.sources));
+
+    var mhost = document.getElementById("weapon-mechanics");
+    if (mhost) {
+      mhost.innerHTML = W.mechanics.map(function (m) {
+        return '<div class="card card--pad-lg">' +
+          '<span class="eyebrow">' + esc(t(m.k)) + "</span>" +
+          '<p class="mt-8" style="color:var(--silver-200);line-height:1.75">' + esc(t(m.v)) + "</p>" +
+          "</div>";
+      }).join("");
+    }
+
+    var ihost = document.getElementById("weapon-identities");
+    if (ihost) {
+      ihost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+        "<th>" + pick("身份（官方中文）", "Identity (official CN)") + "</th>" +
+        "<th>" + pick("第三方英文用词", "Third-party EN term") + "</th>" +
+        "<th>" + pick("本站已标注该身份的角色", "Characters tagged here") + "</th>" +
+        "</tr></thead><tbody>" +
+        W.identities.map(function (x) {
+          return "<tr><td><b>" + esc(x.zh) + "</b></td><td>" + esc(x.en) +
+            "</td><td>" + esc(t(x.chars)) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+
+    var shost = document.getElementById("weapon-signature");
+    if (shost) {
+      shost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+        "<th>" + pick("卡名", "Motive") + "</th>" +
+        "<th>" + pick("星级", "Rarity") + "</th>" +
+        "<th>" + pick("关联角色", "Character") + "</th>" +
+        "<th>" + pick("获取方式", "How to get") + "</th>" +
+        "<th>" + pick("身份", "Identity") + "</th>" +
+        "</tr></thead><tbody>" +
+        W.signatureMotives.map(function (c) {
+          return "<tr><td><b>" + esc(t(c.name)) + "</b></td>" +
+            '<td><span class="badge badge--gold">' + c.star + "★</span></td>" +
+            "<td>" + esc(t(c.char)) + "</td><td>" + esc(t(c.how)) +
+            "</td><td>" + esc(t(c.identity)) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+
+    var fhost = document.getElementById("weapon-fivestar");
+    if (fhost) {
+      fhost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+        "<th>" + pick("英文卡名", "English name") + "</th>" +
+        "<th>" + pick("身份", "Identity") + "</th>" +
+        "<th>ATK (Lv.80)</th>" +
+        "<th>" + pick("备注", "Note") + "</th>" +
+        "</tr></thead><tbody>" +
+        W.fiveStarMotives.map(function (c) {
+          return "<tr><td>" + esc(c.en) + "</td>" +
+            '<td><span class="tag">' + esc(c.identity) + "</span></td>" +
+            "<td>" + c.atk + "</td><td>" + esc(t(c.note)) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+
+    var ahost = document.getElementById("weapon-arms");
+    if (ahost) {
+      ahost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+        "<th>" + pick("角色", "Character") + "</th>" +
+        "<th>" + pick("专属武装", "Signature armament") + "</th>" +
+        "<th>" + pick("属性", "Element") + "</th>" +
+        "<th>" + pick("星级", "Rarity") + "</th>" +
+        "</tr></thead><tbody>" +
+        D.characters.map(function (c) {
+          var elTxt = isZh() ? c.element : (c.elementEn || c.element);
+          return "<tr><td><b>" + esc(t(c.name)) + "</b></td>" +
+            "<td>" + esc(t(c.weapon)) + "</td><td>" + esc(elTxt) +
+            "</td><td>" + c.rarity + "★</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+  }
+
   function renderAll() {
     renderNav();
     applyStaticText();
@@ -791,6 +885,7 @@
     renderCollabs();
     renderFaq();
     renderCalc();
+    renderWeapons();
     renderAdSlots();
   }
 

@@ -544,3 +544,17 @@ td .hl { color: var(--accent); font-weight: 600; }
   .calc-wrap { grid-template-columns: 1fr; }
   .calc-row { grid-template-columns: 1fr 96px; }
 }
+
+/* ---------- 武器图鉴表格 ---------- */
+.wtable-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.wtable { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+.wtable th, .wtable td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.wtable th { color: var(--silver-300); font-weight: 600; font-size: 12px; letter-spacing: .03em; white-space: nowrap; background: var(--bg-1); }
+.wtable td { color: var(--silver-200); line-height: 1.65; }
+.wtable tr:last-child td { border-bottom: none; }
+.wtable td b { color: var(--silver-100); font-weight: 600; }
+.wtable .tag { display: inline-block; font-size: 11.5px; }
+@media (max-width: 760px) {
+  .wtable th, .wtable td { padding: 9px 10px; }
+  table.wtable { min-width: 540px; }
+}

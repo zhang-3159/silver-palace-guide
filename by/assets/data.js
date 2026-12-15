@@ -932,5 +932,71 @@ window.SP_DATA = {
         en: "Content here falls into three labelled groups. 1) Official sources: the 5 December 2026 launch preview, official info round-ups and announcements — the large majority of the site. 2) Beta-period data: the mechanics and numbers for Er, Afu and Lauren, plus details such as coffee ingredients and riding-skill counts, come from third-party beta notes and are marked 'Beta data'; launch values may well differ. 3) Site-derived: the team-building ideas are reasoned from confirmed mechanics, not official recommendations. Anything unpublished is marked 'Unannounced' rather than guessed. Values may change after launch — trust the in-game display."
       }
     }
-  ]
+  ],
+
+  /* ---------------- 武器 / 动机卡图鉴 ---------------- */
+  weapons: {
+    intro: {
+      zh: "《白银之城》没有传统的独立武器栏。角色的「武器」分两层：一层是每名角色自带的专属武装（灰姑娘的机械南瓜战车、梭闪的可变形机械弓、蓝舌的吸尘器等），在本页下方逐条列出；另一层是真正可抽取、可更换的装备「动机卡」——官方公测前瞻明确其定位类似专属武器，通过「独白」卡池获取，培养后直接提升战力。本页把这两层合并整理为一份武器图鉴。",
+      en: "Silver Palace has no separate weapon slot. A character's 'weapon' has two layers: the signature armament each character carries (Cinderella's mechanical pumpkin chariot, Susan's folding mech bow, Bunsen's vacuum cleaner and so on), listed further down this page; and the equippable, swappable gear called a Motive. The official launch preview describes a Motive as akin to a signature weapon — it comes from the Monologue banner and raises combat power directly when invested in. This page gathers both layers into one weapon index."
+    },
+    mechanics: [
+      { k: { zh: "装备位", en: "Slot" }, v: { zh: "每名角色可装备 1 张动机卡；卡分 3 / 4 / 5 星三档。", en: "Each character equips one Motive; Motives come in 3-, 4- and 5-star rarities." } },
+      { k: { zh: "卡片提供", en: "Stats" }, v: { zh: "基础 HP 与 ATK，外加一个具名的被动效果「动机卡技能」。", en: "Base HP and ATK plus one named passive, the Motive Skill." } },
+      { k: { zh: "命名规律", en: "Naming" }, v: { zh: "卡名统一为「××之谜」，卡面对应游戏里各类谜题；五星卡养到满突破可解锁内层卡面与专属记忆。", en: "Names follow the pattern 'The [word] Mystery' and the art maps to in-game mysteries; a fully broken-through 5-star unlocks an inner card face and a专属 memory." } },
+      { k: { zh: "获取", en: "Acquisition" }, v: { zh: "「独白」卡池：限定与常驻均为 80 抽内必得 5 星，160 反应釜晶体 = 1 抽。另有免费来源：14 日签到、剧情挑战、房产产出的古董币商店兑换。", en: "The Monologue banner guarantees a 5-star within 80 pulls on both limited and standard banners; 160 Reactor Crystals per pull. Motives also come free from the 14-day login event, story challenges, and the Antique Coin shop funded by property income." } },
+      { k: { zh: "养成", en: "Progression" }, v: { zh: "「增幅」消耗材料与金币提升等级、HP 与 ATK（5 星最终上限 80 级）；「共鸣」喂入重复卡提升动机卡技能，最多 5 阶，只增强技能、不改基础属性。", en: "Amplify spends materials and coins to raise level, HP and ATK (5-star cap Lv.80). Resonate feeds duplicates to strengthen the Motive Skill up to Tier 5; it changes only the skill, never the base stats." } },
+      { k: { zh: "身份匹配", en: "Identity" }, v: { zh: "最关键的一条：任何角色都能装备任何动机卡，但「动机卡技能」只在装备者身份与卡片身份相同时才生效（游戏内以红字提示）。身份不符时，这张卡只剩 HP / ATK，等于白板。", en: "The key rule: any character can equip any Motive, but the Motive Skill activates only when the wearer's Identity matches the card's (the game shows this in red). A mismatched Motive keeps its HP and ATK but is otherwise a stat stick." } }
+    ],
+    identityNote: {
+      zh: "动机卡带「身份」标签，共六种。下表中文称号取自官方前瞻与本站角色图鉴；第三方英文攻略站 Silver Palace Build 把这套系统称为 Identity，用词为 Hero / Outlaw / Saviour / Witness / Guardian / Victim，与官方中文并非逐字对应，且个别角色的身份归属两方口径存在差异——请以游戏内显示为准。身份也不等同于「输出 / 支援」这类战斗定位，或 11 种作战风格。",
+      en: "Every Motive carries one of six Identities. The Chinese labels below come from the official preview and this site's character index; the third-party English guide Silver Palace Build calls the same system Identity (Hero / Outlaw / Saviour / Witness / Guardian / Victim), which does not map word-for-word onto the official Chinese terms, and the two sources disagree on a few characters' assignments. Trust the in-game display. Identity is also separate from combat roles like DPS/Support and from the 11 combat styles."
+    },
+    identities: [
+      { zh: "英雄", en: "Hero", chars: { zh: "侦探、雷可司", en: "Detective, Rex" } },
+      { zh: "凶手", en: "Outlaw / Killer", chars: { zh: "灰姑娘", en: "Cinderella" } },
+      { zh: "救星", en: "Saviour / Savior", chars: { zh: "红蔷薇", en: "Red Rose" } },
+      { zh: "证人", en: "Witness", chars: { zh: "馨西亚二世", en: "Cynthia II" } },
+      { zh: "护卫", en: "Guardian", chars: { zh: "库拉蒂、汀思黎、梭闪、菲斯、阿芙、蓝舌", en: "Gratia, Tinsley, Susan, Feys, Afu, Bunsen" } },
+      { zh: "亡者", en: "Victim / Deceased", chars: { zh: "摩戈、考狄莱", en: "Morgane, Cordelia" } }
+    ],
+    signatureMotives: [
+      { name: { zh: "石中流火之谜", en: "The Burning Stone Mystery" }, star: 5, char: { zh: "灰姑娘", en: "Cinderella" }, how: { zh: "1.0 上半限时独白「她心、炉芯」UP", en: "Featured in the 1.0 first-half Limited Monologue" }, identity: { zh: "凶手", en: "Outlaw" } },
+      { name: { zh: "血洗礼之谜", en: "The Bloodbath Mystery" }, star: 5, char: { zh: "红蔷薇", en: "Red Rose" }, how: { zh: "1.0 下半限时独白「蔷薇战争」UP", en: "Featured in the 1.0 second-half Limited Monologue" }, identity: { zh: "救星", en: "Saviour" } },
+      { name: { zh: "午间梦之谜", en: "The Midday Dream Mystery" }, star: 5, char: { zh: "馨西亚二世", en: "Cynthia II" }, how: { zh: "14 日签到「十四日推演」免费赠送", en: "Free from the 14-day login event" }, identity: { zh: "证人", en: "Witness" } },
+      { name: { zh: "求知欲之谜", en: "Thirst for Knowledge" }, star: 4, char: { zh: "—", en: "—" }, how: { zh: "「疑案开幕」预抽卡 10 抽必得（12.13 已结束）", en: "10-pull guarantee in the pre-draw event (ended 13 Dec)" }, identity: { zh: "英雄", en: "Hero" } }
+    ],
+    signatureNote: {
+      zh: "以上四张卡的中文名、星级与获取方式均出自 2026-12-05 官方公测前瞻特别节目（机核 GCORES 汇总），属官方已确认信息。本站角色档案另提及「降神会之谜」为蓝舌的专属动机卡，但官方前瞻未单独确认其卡名与星级，故不列入此表。第三方英文站把「午间梦之谜」记作 The Daydream Mystery、「求知欲之谜」记作 The Curiosity Mystery，属译名差异。",
+      en: "The Chinese names, rarities and acquisition routes of the four cards above come from the 5 December 2026 official launch preview (round-up by GCORES) and are officially confirmed. This site's character archive also mentions 'The Seance Mystery' as Bunsen's signature, but the preview did not confirm its name or rarity, so it is excluded here. The English guide lists 'The Daydream Mystery' and 'The Curiosity Mystery' for two of them — a translation difference."
+    },
+    fiveStarMotives: [
+      { en: "The Doppelganger Mystery", identity: "Hero", atk: 551, note: { zh: "", en: "" } },
+      { en: "The Ordinance Mystery", identity: "Hero", atk: 525, note: { zh: "", en: "" } },
+      { en: "The Peter Pan Mystery", identity: "Hero", atk: 499, note: { zh: "", en: "" } },
+      { en: "The Chivalry Mystery", identity: "Guardian", atk: 525, note: { zh: "", en: "" } },
+      { en: "The Cinderella Mystery", identity: "Guardian", atk: 499, note: { zh: "", en: "" } },
+      { en: "The Burning Stone Mystery", identity: "Outlaw", atk: 525, note: { zh: "灰姑娘专属，官方中文「石中流火之谜」", en: "Cinderella's signature; official CN: 石中流火之谜" } },
+      { en: "The Little Red Riding Hood Mystery", identity: "Outlaw", atk: 499, note: { zh: "", en: "" } },
+      { en: "The Unrecognised Gear Mystery", identity: "Guardian", atk: 525, note: { zh: "", en: "" } },
+      { en: "The Little Mermaid Mystery", identity: "Victim", atk: 499, note: { zh: "", en: "" } },
+      { en: "The Bloodbath Mystery", identity: "Saviour", atk: 525, note: { zh: "红蔷薇专属，官方中文「血洗礼之谜」", en: "Red Rose's signature; official CN: 血洗礼之谜" } },
+      { en: "The Love and Death Mystery", identity: "Victim", atk: 525, note: { zh: "", en: "" } },
+      { en: "The Snow White Mystery", identity: "Saviour", atk: 499, note: { zh: "", en: "" } },
+      { en: "The Daydream Mystery", identity: "Witness", atk: 525, note: { zh: "馨西亚二世专属，官方中文「午间梦之谜」", en: "Cynthia II's signature; official CN: 午间梦之谜" } },
+      { en: "The Sleeping Beauty Mystery", identity: "Witness", atk: 499, note: { zh: "", en: "" } }
+    ],
+    fiveStarNote: {
+      zh: "此表为 1.0 版本 14 张 5 星动机卡的英文卡名、身份与满级（Lv.80）ATK，整理自第三方攻略站 Silver Palace Build 标注为「1.0 游戏文件」的数据，并非官方发布。该站统计 1.0 共 72 张动机卡（14 张 5 星 / 40 张 4 星 / 18 张 3 星）。除上表三张已有官方中文名外，其余卡名官方未公布中文译名，本站不擅自翻译；数值与命名一律以游戏内显示为准。",
+      en: "This table lists the 14 five-star Motives of version 1.0 with their English names, Identities and Lv.80 ATK, compiled from data the third-party guide Silver Palace Build labels '1.0 game files' — not an official publication. That site counts 72 Motives in 1.0 (14 five-star / 40 four-star / 18 three-star). Apart from the three cards with confirmed Chinese names above, no official Chinese names have been published and this site does not invent translations. Trust the in-game display for both names and numbers."
+    },
+    armsNote: {
+      zh: "下表为本作 17 名角色的自带专属武装，取自本站角色图鉴（官方前瞻与官方情报汇总）。这类武装与角色绑定、不可更换，与可抽取的「动机卡」是两回事；「未公开」表示官方尚未披露，本站不做推测填充。",
+      en: "Below are the signature armaments of all 17 characters, taken from this site's character index (official preview and official info round-ups). These are bound to the character and cannot be swapped — a different thing from the pullable Motives. 'Unannounced' means the official sources have not revealed it and this site does not guess."
+    },
+    sources: {
+      zh: "来源分三类：①官方渠道——2026-12-05 公测前瞻特别节目（机核 GCORES 汇总）确认动机卡定位、卡池保底、专属卡中文名与签到赠送；②本站角色图鉴——17 名角色的专属武装与六种身份中文称号；③第三方数据——Silver Palace Build 整理的 1.0 游戏文件卡表（14 张 5 星及 72 张总数），非官方发布，已单独标注。两套来源的身份归属存在个别差异，请以游戏内显示为准。",
+      en: "Sources fall into three groups: 1) official — the 5 Dec 2026 launch preview (GCORES round-up) confirms what Motives are, banner guarantees, signature card names and login rewards; 2) this site's character index — the 17 signature armaments and the six Chinese Identity labels; 3) third-party — the 1.0 game-file card list from Silver Palace Build (14 five-stars, 72 total), not an official release and labelled as such. The two sources differ on a few Identity assignments; trust the in-game display."
+    }
+  }
 };
