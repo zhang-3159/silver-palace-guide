@@ -124,7 +124,9 @@
     .calc-out .big{font-size:34px;font-weight:900;color:var(--gold);line-height:1.2}
     .calc-out .lbl{font-size:12.5px;color:var(--sub);margin-top:4px}
     .calc-out .avg{font-size:13px;color:var(--green);margin-top:8px}
+    .calc-out .split{font-size:12px;color:var(--sub);margin-top:7px;line-height:1.7;overflow-wrap:anywhere}
     .calc-note{font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.7}
+    .calc-sep{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--gold);border-top:1px dashed rgba(233,184,79,.3);padding-top:12px;margin-top:2px}
 
     footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;line-height:1.9}
     footer a{color:var(--gold);text-decoration:none}
@@ -309,10 +311,6 @@
             <input type="range" id="cd" min="0" max="300" step="5" value="140">
           </div>
           <div class="field">
-            <label>反应倍率 <b><span id="vReact">1.0</span>×</b></label>
-            <input type="range" id="react" min="1" max="3" step="0.1" value="1">
-          </div>
-          <div class="field">
             <label>敌人等级 <b><span id="vLevel">90</span></b></label>
             <input type="range" id="level" min="1" max="100" step="1" value="90">
           </div>
@@ -324,13 +322,42 @@
             <label>角色等级 <b><span id="vMyLevel">90</span></b></label>
             <input type="range" id="mylevel" min="1" max="90" step="1" value="90">
           </div>
+
+          <div class="calc-sep">按元素算期望伤害（选择元素与反应，自动套用反应倍率）</div>
+          <div class="field">
+            <label>攻击元素</label>
+            <select id="element">
+              <option value="pyro">火元素</option>
+              <option value="hydro">水元素</option>
+              <option value="cryo">冰元素</option>
+              <option value="electro">雷元素</option>
+              <option value="dendro">草元素</option>
+              <option value="anemo">风元素</option>
+              <option value="geo">岩元素</option>
+              <option value="physical">物理</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>元素反应</label>
+            <select id="reaction"></select>
+          </div>
+          <div class="field">
+            <label>元素伤害加成 <b><span id="vElemBonus">46.6</span>%</b></label>
+            <input type="range" id="elemBonus" min="0" max="200" step="1" value="46.6">
+          </div>
+          <div class="field">
+            <label>元素精通 <b><span id="vEm">100</span></b></label>
+            <input type="range" id="em" min="0" max="1000" step="10" value="100">
+          </div>
         </div>
         <div class="calc-out">
           <div class="big" id="result">—</div>
-          <div class="lbl">单次技能期望伤害（估算）</div>
+          <div class="lbl" id="resultLabel">直伤期望（无反应）</div>
+          <div class="big" id="elemResult" style="font-size:26px;color:var(--brand);margin-top:12px">—</div>
+          <div class="lbl" id="elemResultLabel">按元素反应期望伤害</div>
           <div class="avg" id="critHint">暴击配比提示</div>
         </div>
-        <div class="calc-note">计算式：倍率 × 攻击 × (1+增伤) × [1+暴击率×暴伤] × 反应 × 防御系数 × 抗性系数。防御系数按角色/敌人等级差近似；抗性为负时按减半计算。仅供理解乘区，非游戏内精确值。</div>
+        <div class="calc-note">直伤：倍率 × 攻击 × (1+增伤) × [1+暴击率×暴伤] × 防御 × 抗性。按元素：增幅反应（蒸发/融化）额外乘反应倍率与精通加成；剧变反应（超载/感电/激化/绽放等）按等级与精通的简化公式估算，不吃双暴与攻击。防御按等级差近似，负抗减半。均为简化模型，仅供理解乘区，非游戏内精确值。</div>
       </div>
     </section>
 
@@ -370,41 +397,110 @@
   <script>
   (function(){
     function $(id){return document.getElementById(id)}
-    var ids=['mult','atk','bonus','cr','cd','react','level','res','mylevel'];
-    var labels={mult:'vMult',atk:'vAtk',bonus:'vBonus',cr:'vCr',cd:'vCd',react:'vReact',level:'vLevel',res:'vRes',mylevel:'vMyLevel'};
+    var ids=['mult','atk','bonus','cr','cd','level','res','mylevel','elemBonus','em'];
     function fmt(n){
       if(n>=10000) return (n/10000).toFixed(2)+' 万';
       return Math.round(n).toLocaleString('zh-CN');
     }
+    // 各元素常见反应；amp=增幅反应（吃双暴/增伤/精通），trans=剧变反应（主要吃等级/精通）
+    var REACTIONS={
+      none:{label:'无反应（直伤）',kind:'none',mul:1},
+      vaporize:{label:'蒸发 ×1.5 / ×2',kind:'amp',mul:1.5},
+      melt:{label:'融化 ×2 / ×1.5',kind:'amp',mul:2},
+      overload:{label:'超载（剧变）',kind:'trans',base:2167},
+      electrocharged:{label:'感电（剧变）',kind:'trans',base:1445},
+      superconduct:{label:'超导（剧变）',kind:'trans',base:578},
+      swirl:{label:'扩散（剧变）',kind:'trans',base:1445},
+      quicken:{label:'原激化（剧变）',kind:'trans',base:1445},
+      hyperbloom:{label:'超绽放（剧变）',kind:'trans',base:2167},
+      spread:{label:'蔓激化（剧变）',kind:'trans',base:1445},
+      crystalline:{label:'结晶（生成护盾，无伤害）',kind:'none',mul:0}
+    };
+    var ELEMENT_REACTS={
+      pyro:['none','vaporize','melt','overload'],
+      hydro:['none','vaporize','electrocharged','swirl','hyperbloom'],
+      cryo:['none','melt','superconduct','swirl'],
+      electro:['none','overload','electrocharged','superconduct','swirl','quicken','hyperbloom'],
+      dendro:['none','quicken','hyperbloom','spread'],
+      anemo:['none','swirl'],
+      geo:['none','crystalline'],
+      physical:['none']
+    };
+    var ELEM_NAME={pyro:'火',hydro:'水',cryo:'冰',electro:'雷',dendro:'草',anemo:'风',geo:'岩',physical:'物理'};
+
+    function fillReactions(){
+      var el=$('element').value;
+      var sel=$('reaction');
+      var prev=sel.value;
+      sel.innerHTML='';
+      ELEMENT_REACTS[el].forEach(function(k){
+        var o=document.createElement('option');
+        o.value=k; o.textContent=REACTIONS[k].label;
+        sel.appendChild(o);
+      });
+      if(ELEMENT_REACTS[el].indexOf(prev)>=0) sel.value=prev;
+    }
+
     function calc(){
       var mult=+$('mult').value/100;
       var atk=+$('atk').value;
       var bonus=+$('bonus').value/100;
       var cr=+$('cr').value/100;
       var cd=+$('cd').value/100;
-      var react=+$('react').value;
       var lv=+$('level').value;
       var mylv=+$('mylevel').value;
       var res=+$('res').value/100;
-      // 更新标签
+      var elemBonus=+$('elemBonus').value/100;
+      var em=+$('em').value;
+      var el=$('element').value;
+      var rk=$('reaction').value;
+      var reaction=REACTIONS[rk]||REACTIONS.none;
+
+      // 更新滑块数值标签
       $('vMult').textContent=$('mult').value;
-      $('vAtk').textContent=+$('atk').value;
+      $('vAtk').textContent=$('atk').value;
       $('vBonus').textContent=$('bonus').value;
       $('vCr').textContent=$('cr').value;
       $('vCd').textContent=$('cd').value;
-      $('vReact').textContent=react.toFixed(1);
       $('vLevel').textContent=lv;
       $('vRes').textContent=$('res').value;
       $('vMyLevel').textContent=mylv;
-      // 防御系数：近似 (角色等级+100)/(敌人等级+100)，等级差修正
-      var def=(mylv+100)/(lv+100);
-      if(def>1)def=1;
-      // 抗性系数
-      var resMul;
-      if(res<0){resMul=1-res/2;}else{resMul=1-res;}
+      $('vElemBonus').textContent=(+$('elemBonus').value).toFixed(1);
+      $('vEm').textContent=em;
+
+      // 公共：防御系数 + 抗性系数
+      var def=(mylv+100)/(lv+100); if(def>1)def=1;
+      var resMul=res<0?(1-res/2):(1-res);
       var crit=1+cr*cd;
-      var dmg=mult*atk*(1+bonus)*crit*react*def*resMul;
-      $('result').textContent=fmt(dmg);
+      // 精通加成：增幅反应 EM/(EM+1409)×2.78；剧变反应 EM/(EM+2000)×16（社区通用近似）
+      var emAmp=1+2.78*em/(em+1409);
+      var emTrans=1+16*em/(em+2000);
+      // 等级系数（剧变基础伤害随角色等级变化，90级≈1）
+      var levelFactor=Math.pow((mylv+100)/190,2);
+
+      // 直伤期望（无反应视角）
+      var raw=mult*atk*(1+bonus+elemBonus)*crit*def*resMul;
+      $('result').textContent=fmt(raw);
+      $('resultLabel').textContent='直伤期望（'+ELEM_NAME[el]+'元素伤害 +'+(+$('elemBonus').value).toFixed(1)+'%，无反应）';
+
+      // 按元素反应期望
+      var elemDmg=raw;
+      var elLabel='';
+      if(reaction.kind==='amp'){
+        elemDmg=raw*reaction.mul*emAmp;
+        elLabel=ELEM_NAME[el]+' · '+reaction.label+'（双暴/增伤/精通共同放大）';
+      }else if(reaction.kind==='trans'){
+        elemDmg=reaction.base*emTrans*levelFactor*resMul;
+        elLabel=ELEM_NAME[el]+' · '+reaction.label+'（等级/精通为主，不吃双暴与攻击）';
+      }else if(reaction.kind==='none'&&rk==='crystalline'){
+        elemDmg=0;
+        elLabel='结晶：不产生伤害，按护盾量计算（此处显示 0）';
+      }else{
+        elLabel=ELEM_NAME[el]+' · 无反应直伤';
+      }
+      $('elemResult').textContent=fmt(elemDmg);
+      $('elemResultLabel').textContent=elLabel;
+
       // 双暴提示
       var targetCr=Math.min(cr,1);
       var ratio=targetCr>0?(cd/targetCr):0;
@@ -413,9 +509,14 @@
       else if(ratio<1.6){hint='暴伤偏低，双暴建议接近 1:2';}
       else if(ratio>2.6){hint='暴击率偏低，双暴建议接近 1:2';}
       else{hint='双暴配比良好（接近 1:2）';}
+      if(reaction.kind==='trans'){hint+=' · 当前为剧变反应，双暴不影响该伤害';}
       $('critHint').textContent=hint;
     }
+
+    $('element').addEventListener('change',function(){fillReactions();calc()});
+    $('reaction').addEventListener('change',calc);
     ids.forEach(function(id){$(id).addEventListener('input',calc)});
+    fillReactions();
     calc();
   })();
   </script>
