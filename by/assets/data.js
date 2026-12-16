@@ -9,7 +9,7 @@
 
 window.SP_DATA = {
   meta: {
-    updated: "2026-12-15",
+    updated: "2026-12-16",
     launchDate: "2026-12-14T10:00:00+08:00",
     predownload: "2026-12-11",
     versionEnd: "2027-01-24"
@@ -579,6 +579,21 @@ window.SP_DATA = {
         { zh: "SILVERPALACE1217 → 多家媒体汇总，奖励以游戏内提示为准", en: "SILVERPALACE1217 → aggregated by media outlets; rewards shown in game" }
       ],
       note: { zh: "12 月 14 日开服后生效，12 月 21 日 23:59 截止（UTC+8）", en: "Active from launch on 14 Dec, expires 21 Dec 23:59 UTC+8" }
+    },
+    {
+      name: { zh: "「致侦探的见面礼」登录福利（12.15 起）", en: "A Detective's Welcome login gift (from 15 Dec)" },
+      items: [
+        { zh: "累计登录 3 天：审视弹 ×20", en: "3-day cumulative login: Examine Shot ×20" },
+        { zh: "累计登录 3 天：解谜弹 ×10", en: "3-day cumulative login: Puzzle Shot ×10" }
+      ],
+      note: { zh: "官方于 12 月 14 日晚追加的公测福利，12 月 15 日起累计登录 3 天领取；来源为好游快爆官方入驻渠道，具体以游戏内活动页为准。", en: "A launch bonus added by the official team on the evening of 14 Dec: log in 3 days from 15 Dec to claim. Sourced from the official channel on 3839 ( HaoYou KuaiBao); trust the in-game event page." }
+    },
+    {
+      name: { zh: "1100 万下载纪念 · 连送 30 抽（12.15–12.17）", en: "11M downloads milestone · 30 pulls over 3 days (15–17 Dec)" },
+      items: [
+        { zh: "12 月 15 日至 17 日连续三天，游戏内邮件发放合计 30 次抽取福利", en: "From 15 to 17 Dec, 30 pulls in total delivered via in-game mail over three days" }
+      ],
+      note: { zh: "全球下载量突破 1100 万后官方发放的庆祝福利（据中关村在线 12 月报道）；具体道具与领奖条件以游戏内邮件为准。", en: "A celebration gift for passing 11 million global downloads (reported by ZOL in December); exact items and claim conditions per the in-game mail." }
     }
   ],
 
@@ -931,6 +946,34 @@ window.SP_DATA = {
         zh: "站内内容分三类，逐条标注。①官方渠道：2026 年 12 月 5 日公测前瞻特别节目、官方情报汇总与官方公告，站内绝大多数内容属于这一类。②测试期数据：尔阁、阿芙、劳伦三名角色的机制与数值，以及咖啡工坊配料、骑术数量等细节来自测试期第三方资料整理，站内标注「测试期数据」，公测很可能已调整。③本站推演：配队思路是按官方已确认机制推导的，不是官方推荐。官方尚未披露的一律标「未公开」，不做推测填充。公测后数值可能调整，请以游戏内实际显示为准。",
         en: "Content here falls into three labelled groups. 1) Official sources: the 5 December 2026 launch preview, official info round-ups and announcements — the large majority of the site. 2) Beta-period data: the mechanics and numbers for Er, Afu and Lauren, plus details such as coffee ingredients and riding-skill counts, come from third-party beta notes and are marked 'Beta data'; launch values may well differ. 3) Site-derived: the team-building ideas are reasoned from confirmed mechanics, not official recommendations. Anything unpublished is marked 'Unannounced' rather than guessed. Values may change after launch — trust the in-game display."
       }
+    },
+    {
+      q: { zh: "身份匹配是什么？新手怎么配卡？", en: "What is Identity matching, and how do starters pair Motives?" },
+      a: {
+        zh: "动机卡带六种身份之一（英雄／凶手／救星／证人／护卫／亡者）。任何角色都能装任何卡，但只有角色身份与卡片身份一致时，卡片技能才生效；不符就只剩 HP／ATK 白板。新手做法：先看角色身份→找同身份的卡→优先用专属卡→组队时每人各配各的。详见武器图鉴的身份匹配四步与贯穿实例。",
+        en: "Every Motive carries one of six Identities (Hero / Outlaw / Saviour / Witness / Guardian / Victim). Any character can equip any card, but the Motive Skill activates only when the character's Identity matches the card's; a mismatch leaves a plain HP/ATK stat stick. Starter flow: check the character's Identity → find a matching card → prefer signature Motives → equip each party member separately. See the four-step guide and walkthrough on the Weapons page."
+      }
+    },
+    {
+      q: { zh: "身份不符的卡还能用吗？该养吗？", en: "Can I use a mismatched Motive? Should I invest in it?" },
+      a: {
+        zh: "能装备，也照常提供 HP 和 ATK，过渡期当白板用没问题；但技能不生效，不值得喂共鸣材料。优先把资源投给身份对口、会长期使用的卡：先看身份对不对，再看 ATK，最后才决定共鸣。",
+        en: "Yes — it can be equipped and still grants HP and ATK, so it is fine as a temporary stat stick. But its skill stays inactive, so don't feed it Resonate materials. Invest in matching cards you'll keep long-term: check Identity first, then ATK, then decide on Resonance."
+      }
+    },
+    {
+      q: { zh: "动机卡怎么养？增幅和共鸣有什么区别？", en: "How do I build a Motive? Amplify vs Resonate?" },
+      a: {
+        zh: "「增幅」消耗材料与金币提升等级、HP 与 ATK（五星上限 80 级）；「共鸣」喂入重复卡提升动机卡技能，最多 5 阶，只强化技能、不改基础属性。前期先把主力卡增幅到能用等级，重复卡再拿去做共鸣。",
+        en: "Amplify spends materials and coins to raise level, HP and ATK (five-stars cap at Lv.80). Resonate consumes duplicates to strengthen the Motive Skill up to Tier 5 — it changes only the skill, never base stats. Early on, Amplify your main card to a usable level, then use duplicates for Resonance."
+      }
+    },
+    {
+      q: { zh: "开服后追加了哪些福利？30 抽怎么领？", en: "What launch bonuses were added after release? How do I claim the 30 pulls?" },
+      a: {
+        zh: "两条开服后新增：①官方 12 月 14 日晚追加「致侦探的见面礼」，12 月 15 日起累计登录 3 天可领审视弹 ×20、解谜弹 ×10；②全球下载破 1100 万，12 月 15 日至 17 日连续三天通过游戏内邮件发放合计 30 次抽取福利。具体道具与条件以游戏内活动页与邮件为准。",
+        en: "Two bonuses were added after launch: 1) the official 'A Detective's Welcome' on the evening of 14 Dec — log in 3 days from 15 Dec for 20 Examine Shots and 10 Puzzle Shots; 2) passing 11 million global downloads triggers 30 pulls in total, delivered by in-game mail daily from 15 to 17 Dec. Exact items and conditions per the in-game event page and mail."
+      }
     }
   ],
 
@@ -1070,6 +1113,105 @@ window.SP_DATA = {
     sources: {
       zh: "来源分三类：①官方渠道——2026-12-05 公测前瞻特别节目（机核 GCORES 汇总）确认动机卡定位、卡池保底、专属卡中文名与签到赠送；②本站角色图鉴——17 名角色的专属武装与六种身份中文称号；③第三方数据——Silver Palace Build 整理的 1.0 游戏文件卡表（14 张 5 星及 72 张总数），非官方发布，已单独标注。两套来源的身份归属存在个别差异，请以游戏内显示为准。",
       en: "Sources fall into three groups: 1) official — the 5 Dec 2026 launch preview (GCORES round-up) confirms what Motives are, banner guarantees, signature card names and login rewards; 2) this site's character index — the 17 signature armaments and the six Chinese Identity labels; 3) third-party — the 1.0 game-file card list from Silver Palace Build (14 five-stars, 72 total), not an official release and labelled as such. The two sources differ on a few Identity assignments; trust the in-game display."
+    }
+  },
+
+  /* ---------------- 新手名词解释 ---------------- */
+  glossary: {
+    intro: {
+      zh: "《白银之城》有一套自己的术语，新手常被「破幕」「独白」「反应釜」绕晕。这里把站内会用到的黑话按系统分组，一次讲清。术语含义来自官方公测前瞻与游戏内通用叫法，个别细节以游戏内显示为准。",
+      en: "Silver Palace uses its own vocabulary, and newcomers often get tangled up in terms like Break the Curtain, Monologue and Reactor. This page groups the jargon in plain language by system. Meanings follow the official launch preview and in-game naming; trust the in-game display for specifics."
+    },
+    groups: [
+      {
+        title: { zh: "抽卡", en: "Gacha" },
+        items: [
+          { term: { zh: "破幕", en: "Break the Curtain" }, def: { zh: "本作对「抽卡」的称呼。抽一次叫一次破幕，分获取角色的「剧目」和获取动机卡的「独白」两大类。", en: "The game's word for pulling. Each pull is one Break the Curtain, split into Performances (characters) and Monologues (Motives)." } },
+          { term: { zh: "剧目", en: "Performance" }, def: { zh: "角色卡池。含新手「首演剧目」（至多 50 抽必得五星）、常驻「基础剧目」（80 抽内必得五星）、限定「限时剧目」（100 抽内必得当期五星）。", en: "Character banners: the Debut Performance (5-star within 50 pulls, beginners only), Basic Performance (within 80) and Limited Performance (featured 5-star within 100)." } },
+          { term: { zh: "独白", en: "Monologue" }, def: { zh: "动机卡（武器）卡池。常驻「固定独白」与限定「限时独白」均在 80 抽内必得五星动机卡。", en: "Motive (weapon) banners. Both the Fixed Monologue (standard) and Limited Monologue guarantee a 5-star Motive within 80 pulls." } },
+          { term: { zh: "不歪池", en: "No off-banner" }, def: { zh: "官方保底设计：限定角色池 100 抽内必得当期五星，没有传统大小保底、不会歪到常驻；限定独白同理。", en: "The official pity design: the limited character banner guarantees the featured 5-star within 100 pulls, with no 50/50 loss to the standard pool; the same applies to limited Monologues." } },
+          { term: { zh: "审视弹 / 解谜弹 / 演绎弹", en: "Examine / Puzzle / Deduction Shot" }, def: { zh: "三种「破幕道具」，用于抽卡；160 反应釜晶体可兑换 1 枚破幕道具。活动与签到常直接送这些道具。", en: "The three pull currencies used for Break the Curtain; 160 Reactor Crystals convert to one pull item. Events and logins often hand them out directly." } }
+        ]
+      },
+      {
+        title: { zh: "角色与战斗", en: "Characters & Combat" },
+        items: [
+          { term: { zh: "反应釜（属性）", en: "Reactor (Element)" }, def: { zh: "战斗属性系统，共七种：电激、燃烧、凝结、重力、辐射、纯化、腐化。不同属性碰撞可触发反应，如电激＋燃烧触发激燃。", en: "The combat element system, seven in total: Electro, Combustion, Condense, Gravitas, Radiation, Purify and Corrupt. Colliding elements trigger reactions — e.g. Electro plus Combustion causes Ignition." } },
+          { term: { zh: "作战风格", en: "Combat Style" }, def: { zh: "角色在战斗中的分工标签，共 11 种，归为输出、压制、支援、治疗四类，如战技输出、谐振治疗。和「身份」是两套系统。", en: "A character's combat-duty tag, 11 types grouped into Damage, Suppress, Support and Heal — e.g. Skill Damage, Resonance Heal. Separate from Identity." } },
+          { term: { zh: "身份", en: "Identity" }, def: { zh: "动机卡的配对标签，共六种：英雄、凶手、救星、证人、护卫、亡者。角色身份与卡片身份一致，卡片技能才生效。详见武器图鉴。", en: "A Motive's pairing tag, six kinds: Hero, Outlaw, Saviour, Witness, Guardian and Victim. A Motive's skill works only when its Identity matches the wearer's. See the Weapons page." } },
+          { term: { zh: "谐振 / 振幅", en: "Resonance / Amplitude" }, def: { zh: "两类战斗机制，是部分角色的核心输出方式；如边沁的振幅体系需把振幅系数堆到 100%，靠机制而非技能等级。", en: "Two combat mechanics central to some characters' damage; e.g. Bentham's Amplitude build stacks the amplitude coefficient to 100%, relying on mechanics rather than skill levels." } },
+          { term: { zh: "简化模式", en: "Simplified Mode" }, def: { zh: "公测新增的操作辅助：移动端可单手完成连招与化解，PC 端也能开启，辅助项可自由开关；想要完整动作体验可用「经典模式」。", en: "A launch accessibility feature: one-handed combos and parries on mobile, also on PC, with freely toggled assists; use Classic Mode for the full action experience." } }
+        ]
+      },
+      {
+        title: { zh: "养成与资源", en: "Progression & Resources" },
+        items: [
+          { term: { zh: "动机卡", en: "Motive" }, def: { zh: "本作官方口径里的「武器系统」——可抽取、可更换的卡片，提供 HP／ATK 与一个具名技能。不是独立武器栏，角色另有不可更换的专属武装。", en: "The game's term for its weapon system — a pullable, swappable card granting HP/ATK and a named skill. There is no separate weapon slot; characters also have fixed signature armaments." } },
+          { term: { zh: "增幅", en: "Amplify" }, def: { zh: "动机卡养成之一，消耗材料与金币提升等级、HP 与 ATK（五星上限 80 级）。", en: "One way to build a Motive: spend materials and coins to raise level, HP and ATK (five-stars cap at Lv.80)." } },
+          { term: { zh: "共鸣", en: "Resonate" }, def: { zh: "动机卡养成之二，喂入重复卡提升动机卡技能，最多 5 阶；只强化技能、不改基础属性。身份不符的卡不值得投入共鸣。", en: "The other Motive upgrade: feed duplicates to strengthen the Motive Skill up to Tier 5. It changes only the skill, never base stats. Don't Resonate mismatched cards." } },
+          { term: { zh: "反应釜晶体", en: "Reactor Crystal" }, def: { zh: "抽卡货币，每 160 枚可兑换 1 枚破幕道具；兑换码、签到、成长活动、房产产出都是来源。", en: "The gacha currency; 160 convert to one pull item. Sources include redeem codes, logins, growth events and property income." } },
+          { term: { zh: "古董币", en: "Antique Coin" }, def: { zh: "房产与情报中心产出的货币，可在商店直接兑换五星动机卡与反应釜晶体——不抽卡也能拿专武的关键渠道。", en: "Currency produced by property and the intel centre; redeemable in-shop for 5-star Motives and Reactor Crystals — the key route to signature weapons without pulling." } },
+          { term: { zh: "盎司", en: "Ounces" }, def: { zh: "游戏内基础货币，用于养成等日常消耗。", en: "The game's base currency, used for everyday progression costs." } }
+        ]
+      },
+      {
+        title: { zh: "世界与玩法", en: "World & Modes" },
+        items: [
+          { term: { zh: "侦探视角", en: "Detective Vision" }, def: { zh: "调查玩法：可暂停时间、观察现场细节、收集证据，再通过推演还原案件真相。", en: "The investigation mode: pause time, examine scene details, collect evidence, then reconstruct the case through deduction." } },
+          { term: { zh: "集群噩梦", en: "Cluster Nightmare" }, def: { zh: "时空错乱类的据点战斗玩法，大世界探索内容之一。", en: "A time-distortion stronghold combat mode, part of the open-world exploration content." } },
+          { term: { zh: "希尔伯特旅馆", en: "Hilbert Hotel" }, def: { zh: "敌人无限刷新的挑战玩法，进入后战斗规则改变：操作 1 名主角色搭 3 名辅助角色迎战。", en: "An endless-enemy challenge that changes the combat rules: fight with one main character plus three supports." } },
+          { term: { zh: "液态银马", en: "Silverium Steed" }, def: { zh: "游戏内载具，可在城中驰骋漂移，并能借气流腾空做立体移动。", en: "The in-game mount: ride and drift through the city, and ride air currents for vertical traversal." } }
+        ]
+      }
+    ],
+    note: {
+      zh: "术语含义整理自 2026-12-05 官方公测前瞻特别节目与游戏内通用叫法；数值、保底与具体规则请以游戏内显示为准。",
+      en: "Terms are compiled from the 5 Dec 2026 official launch preview and common in-game naming. Values, pity and exact rules follow the in-game display."
+    }
+  },
+
+  /* ---------------- 养成材料与优先级 ---------------- */
+  growth: {
+    intro: {
+      zh: "养成资源有限，前期最怕铺太散。这一页把角色与动机卡的养成层次、资源来源和投入优先级整理成一张可执行清单。游戏对各角色的具体材料消耗官方未完整公开，本站不臆造数量——下表为按已确认机制给出的投入顺序建议，具体消耗以游戏内为准。",
+      en: "Progression resources are limited, and the biggest early mistake is spreading them too thin. This page turns character and Motive progression into an actionable checklist of layers, resource sources and priorities. The official full material costs per character are not published, so this site does not invent quantities — the tables below are investment-order advice based on confirmed mechanics; check in-game costs."
+    },
+    setupNote: {
+      zh: "重要前提：动机卡必须先满足身份匹配，技能才生效；身份不符的卡只当白板，不值得投入养成资源。配卡前先回武器图鉴看身份规则。",
+      en: "Key prerequisite: a Motive's skill works only after Identity matching. A mismatched card is just a stat stick and isn't worth progression resources. Check the Identity rules on the Weapons page first."
+    },
+    stepsTitle: { zh: "养成四层：先做什么、后做什么", en: "Four layers: what to do first" },
+    steps: [
+      { title: { zh: "① 定主 C，集中投入", en: "① Pick a main carry, invest hard" }, body: { zh: "资源先集中给 1 名主 C + 1 名辅助，成型后再扩第二队。主 C 优先用新手池或签到白给的五星（侦探、雷可司、汀思黎、馨西亚二世等），强度分档见角色图鉴。", en: "Concentrate resources on one main carry plus one support, then build a second team once they are online. Use a five-star from the beginner banner or login rewards (Detective, Rex, Tinsley, Cynthia II, etc.) — see the character index for tiers." } },
+      { title: { zh: "② 拉等级与武器", en: "② Raise level and Motive" }, body: { zh: "先把主 C 等级和动机卡「增幅」到能用档位（五星动机卡上限 80 级）；动机卡增幅加 HP／ATK，是稳定收益。", en: "First bring the carry's level and Motive Amplify to a usable tier (five-star Motives cap at Lv.80). Amplifying a Motive raises HP/ATK — a stable return." } },
+      { title: { zh: "③ 有重复卡再做共鸣", en: "③ Resonate only with duplicates" }, body: { zh: "「共鸣」喂重复卡提升动机卡技能，最多 5 阶，只强化技能不改属性。只在身份对口、会长期用的卡上做；没有重复卡就先跳过。", en: "Resonate feeds duplicates to boost the Motive Skill, up to Tier 5, changing only the skill. Do it only on matching, long-term cards; skip it if you lack duplicates." } },
+      { title: { zh: "④ 看机制补专精", en: "④ Fine-tune by mechanic" }, body: { zh: "最后按角色机制补专精：如边沁需要把振幅系数堆到 100%，靠机制而非技能等级；这类角色养前先看清机制，别按常规顺序硬堆等级。", en: "Finally, tune to the character's mechanic: Bentham, for example, needs the Amplitude coefficient stacked to 100%, relying on mechanics rather than skill level. Read the mechanic before investing in such characters." } }
+    ],
+    resourceTitle: { zh: "资源从哪来", en: "Where resources come from" },
+    resources: [
+      { name: { zh: "反应釜晶体", en: "Reactor Crystal" }, src: { zh: "兑换码、签到、成长叙事／履迹、开服邮件、1100 万下载纪念福利", en: "Redeem codes, logins, growth story/traces, launch mail, 11M-download bonus" }, use: { zh: "换破幕道具抽卡（160 = 1 抽）", en: "Exchange for pull items (160 = 1 pull)" } },
+      { name: { zh: "古董币", en: "Antique Coin" }, src: { zh: "房产与情报中心定期产出", en: "Produced periodically by property and the intel centre" }, use: { zh: "商店直接兑换五星动机卡与晶体——不抽卡拿专武的关键", en: "Redeem 5-star Motives and crystals in-shop — the key free route to signature Motives" } },
+      { name: { zh: "养成材料", en: "Upgrade materials" }, src: { zh: "关卡掉落、活动、商店兑换", en: "Stage drops, events and shop redemption" }, use: { zh: "用于动机卡增幅与角色升级，兑换码也送一批", en: "Used for Motive Amplify and character levels; redeem codes also grant some" } },
+      { name: { zh: "重复动机卡", en: "Duplicate Motives" }, src: { zh: "抽卡获得，古董币兑换", en: "Gacha pulls and Antique Coin trades" }, use: { zh: "只用于身份对口的卡做共鸣，别喂错", en: "Use only on matching, long-term Motives" } }
+    ],
+    priorityTitle: { zh: "前期投入优先级（本站建议）", en: "Early investment priorities (site advice)" },
+    priorities: [
+      { zh: "S：主 C 等级 + 对口五星动机卡（含签到白给的一套）", en: "S: main carry level + matching 5-star Motive (including the free login pair)" },
+      { zh: "A：一名泛用辅助（如馨西亚二世，全元素易伤）", en: "A: one versatile support (e.g. Cynthia II, all-element damage amp)" },
+      { zh: "B：生存位（库拉蒂全队护盾，或法斯／菲斯替代）", en: "B: a sustain slot (Gratia's party shield, or Faust/Feys as substitutes)" },
+      { zh: "C：第二队核心，成型后再扩", en: "C: a second team's core, after the first is online" },
+      { zh: "D：测试期角色（尔阁、阿芙、劳伦等，公测可能已调整，先观望）", en: "D: beta-period characters (Er, Afu, Lauren, etc.; values may have changed at launch — wait and see)" }
+    ],
+    pitfallTitle: { zh: "容易浪费资源的坑", en: "Resource traps to avoid" },
+    pitfalls: [
+      { zh: "古董币是长期资源，别前期换光晶体而错过五星动机卡。", en: "Antique Coins are a long-term resource — don't burn them all on crystals and miss a 5-star Motive." },
+      { zh: "新手池只有一次 50 抽保底机会，用完就没了，别随手乱抽。", en: "The beginner banner's 50-pull pity is a one-time deal — don't spend it casually." },
+      { zh: "身份不符的高星卡别砸共鸣材料，技能不生效，纯浪费。", en: "Never spend Resonate materials on a high-rarity mismatched card — its skill won't work." },
+      { zh: "振幅体系角色（如边沁）要专门堆机制系数，别按常规优先级硬堆技能等级。", en: "Amplitude characters like Bentham need mechanic-specific stacking, not a blind skill-level grind." }
+    ],
+    note: {
+      zh: "本站不公布官方未披露的材料数量；具体消耗请以游戏内养成界面为准。投入顺序为按官方已确认机制给出的建议，非官方推荐。",
+      en: "This site does not publish material quantities the developers have not disclosed. Check in-game costs. The investment order is advice reasoned from confirmed mechanics, not an official recommendation."
     }
   }
 };

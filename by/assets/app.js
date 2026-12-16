@@ -48,6 +48,8 @@
       combat: { zh: "战斗系统", en: "Combat" },
       gacha: { zh: "抽卡与福利", en: "Gacha & Rewards" },
       systems: { zh: "玩法体系", en: "Systems" },
+      terms: { zh: "名词解释", en: "Glossary" },
+      growth: { zh: "养成规划", en: "Progression" },
       roadmap: { zh: "版本路线", en: "Roadmap" }
     },
     common: {
@@ -132,6 +134,8 @@
       { key: "combat", href: "combat.html" },
       { key: "gacha", href: "gacha.html" },
       { key: "systems", href: "systems.html" },
+      { key: "terms", href: "terms.html" },
+      { key: "growth", href: "growth.html" },
       { key: "roadmap", href: "roadmap.html" }
     ];
     nav.innerHTML = items.map(function (it) {
@@ -917,6 +921,76 @@
     }
   }
 
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderGlossary() {
+    var G = D.glossary;
+    if (!G) return;
+    setTextSafe("glossary-intro", t(G.intro));
+    var host = document.getElementById("glossary-groups");
+    if (host) {
+      host.innerHTML = G.groups.map(function (grp) {
+        var rows = grp.items.map(function (it) {
+          return '<div class="card card--pad"><div class="gloss-term">' + escHtml(t(it.term)) +
+            "</div><p class=\"small gloss-def\">" + escHtml(t(it.def)) + "</p></div>";
+        }).join("");
+        return '<div class="gloss-group"><h3 class="gloss-group-title">' + escHtml(t(grp.title)) +
+          '</h3><div class="grid grid-2">' + rows + "</div></div>";
+      }).join("");
+    }
+    setTextSafe("glossary-note", t(G.note));
+  }
+
+  function renderGrowth() {
+    var R = D.growth;
+    if (!R) return;
+    setTextSafe("growth-intro", t(R.intro));
+    setTextSafe("growth-setup-note", t(R.setupNote));
+    setTextSafe("growth-steps-title", t(R.stepsTitle));
+    var sh = document.getElementById("growth-steps");
+    if (sh) {
+      sh.innerHTML = '<ol class="num-list">' + R.steps.map(function (s) {
+        return "<li><div><b>" + escHtml(t(s.title)) + "</b>" +
+          '<p class="mt-8" style="color:var(--silver-200);line-height:1.75">' + escHtml(t(s.body)) + "</p></div></li>";
+      }).join("") + "</ol>";
+    }
+    setTextSafe("growth-resource-title", t(R.resourceTitle));
+    var rh = document.getElementById("growth-resources");
+    if (rh) {
+      rh.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+        "<th>" + pick("资源", "Resource") + "</th>" +
+        "<th>" + pick("来源", "Sources") + "</th>" +
+        "<th>" + pick("用途 / 优先级", "Use / priority") + "</th>" +
+        "</tr></thead><tbody>" + R.resources.map(function (x) {
+          return "<tr><td><b>" + escHtml(t(x.name)) + "</b></td><td>" + escHtml(t(x.src)) +
+            "</td><td>" + escHtml(t(x.use)) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+    setTextSafe("growth-priority-title", t(R.priorityTitle));
+    var ph = document.getElementById("growth-priorities");
+    if (ph) {
+      ph.innerHTML = '<ul class="checklist">' + R.priorities.map(function (x) {
+        return "<li>" + escHtml(t(x)) + "</li>";
+      }).join("") + "</ul>";
+    }
+    setTextSafe("growth-pitfall-title", t(R.pitfallTitle));
+    var pih = document.getElementById("growth-pitfalls");
+    if (pih) {
+      pih.innerHTML = '<ul class="checklist">' + R.pitfalls.map(function (x) {
+        return "<li>" + escHtml(t(x)) + "</li>";
+      }).join("") + "</ul>";
+    }
+    setTextSafe("growth-note", t(R.note));
+  }
+
+  function setTextSafe(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
   function renderAll() {
     renderNav();
     applyStaticText();
@@ -945,6 +1019,8 @@
     renderFaq();
     renderCalc();
     renderWeapons();
+    renderGlossary();
+    renderGrowth();
     renderAdSlots();
   }
 

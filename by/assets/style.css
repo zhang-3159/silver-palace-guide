@@ -558,3 +558,10 @@ table.wtable { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wi
   .wtable th, .wtable td { padding: 9px 10px; }
   table.wtable { min-width: 540px; }
 }
+
+/* ---------- 名词解释 ---------- */
+.gloss-group { margin-bottom: 34px; }
+.gloss-group:last-child { margin-bottom: 0; }
+.gloss-group-title { font-family: var(--font-serif); font-size: 19px; color: var(--accent); margin: 0 0 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.gloss-term { font-family: var(--font-serif); font-size: 16px; color: var(--silver-100); font-weight: 600; margin-bottom: 8px; }
+.gloss-def { color: var(--silver-300); line-height: 1.8; margin: 0; }
