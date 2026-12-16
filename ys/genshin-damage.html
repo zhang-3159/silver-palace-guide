@@ -357,7 +357,7 @@
           <div class="lbl" id="elemResultLabel">按元素反应期望伤害</div>
           <div class="avg" id="critHint">暴击配比提示</div>
         </div>
-        <div class="calc-note">直伤：倍率 × 攻击 × (1+增伤) × [1+暴击率×暴伤] × 防御 × 抗性。按元素：增幅反应（蒸发/融化）额外乘反应倍率与精通加成；剧变反应（超载/感电/激化/绽放等）按等级与精通的简化公式估算，不吃双暴与攻击。防御按等级差近似，负抗减半。均为简化模型，仅供理解乘区，非游戏内精确值。</div>
+        <div class="calc-note">直伤：倍率 × 攻击 × (1+增伤) × [1+暴击率×暴伤] × 防御 × 抗性。按元素：<b>增幅反应</b>（蒸发/融化）额外乘反应倍率与精通加成；<b>剧变反应</b>（超载/碎冰/烈绽放/感电/激化/绽放等，含爆炸类）按等级与精通的简化公式估算，不吃双暴与攻击；<b>结晶</b>按护盾量估算（受精通加成，非伤害）。防御按等级差近似，负抗减半。均为简化模型，仅供理解乘区，非游戏内精确值。</div>
       </div>
     </section>
 
@@ -402,29 +402,31 @@
       if(n>=10000) return (n/10000).toFixed(2)+' 万';
       return Math.round(n).toLocaleString('zh-CN');
     }
-    // 各元素常见反应；amp=增幅反应（吃双暴/增伤/精通），trans=剧变反应（主要吃等级/精通）
+    // 各元素常见反应；amp=增幅（吃双暴/增伤/精通），trans=剧变（吃等级/精通），shield=结晶护盾
     var REACTIONS={
       none:{label:'无反应（直伤）',kind:'none',mul:1},
       vaporize:{label:'蒸发 ×1.5 / ×2',kind:'amp',mul:1.5},
       melt:{label:'融化 ×2 / ×1.5',kind:'amp',mul:2},
-      overload:{label:'超载（剧变）',kind:'trans',base:2167},
+      overload:{label:'超载 · 爆炸（剧变）',kind:'trans',base:2167},
+      shatter:{label:'碎冰 · 爆炸（剧变）',kind:'trans',base:2890},
+      burgeon:{label:'烈绽放 · 爆炸（剧变）',kind:'trans',base:2890},
       electrocharged:{label:'感电（剧变）',kind:'trans',base:1445},
       superconduct:{label:'超导（剧变）',kind:'trans',base:578},
       swirl:{label:'扩散（剧变）',kind:'trans',base:1445},
       quicken:{label:'原激化（剧变）',kind:'trans',base:1445},
       hyperbloom:{label:'超绽放（剧变）',kind:'trans',base:2167},
       spread:{label:'蔓激化（剧变）',kind:'trans',base:1445},
-      crystalline:{label:'结晶（生成护盾，无伤害）',kind:'none',mul:0}
+      crystalline:{label:'结晶 · 生成护盾（估算护盾量）',kind:'shield',base:2400}
     };
     var ELEMENT_REACTS={
-      pyro:['none','vaporize','melt','overload'],
-      hydro:['none','vaporize','electrocharged','swirl','hyperbloom'],
-      cryo:['none','melt','superconduct','swirl'],
+      pyro:['none','vaporize','melt','overload','burgeon'],
+      hydro:['none','vaporize','electrocharged','swirl','hyperbloom','burgeon'],
+      cryo:['none','melt','superconduct','swirl','shatter'],
       electro:['none','overload','electrocharged','superconduct','swirl','quicken','hyperbloom'],
-      dendro:['none','quicken','hyperbloom','spread'],
-      anemo:['none','swirl'],
-      geo:['none','crystalline'],
-      physical:['none']
+      dendro:['none','quicken','hyperbloom','spread','burgeon'],
+      anemo:['none','swirl','shatter'],
+      geo:['none','crystalline','shatter'],
+      physical:['none','shatter']
     };
     var ELEM_NAME={pyro:'火',hydro:'水',cryo:'冰',electro:'雷',dendro:'草',anemo:'风',geo:'岩',physical:'物理'};
 
@@ -492,9 +494,9 @@
       }else if(reaction.kind==='trans'){
         elemDmg=reaction.base*emTrans*levelFactor*resMul;
         elLabel=ELEM_NAME[el]+' · '+reaction.label+'（等级/精通为主，不吃双暴与攻击）';
-      }else if(reaction.kind==='none'&&rk==='crystalline'){
-        elemDmg=0;
-        elLabel='结晶：不产生伤害，按护盾量计算（此处显示 0）';
+      }else if(reaction.kind==='shield'){
+        elemDmg=reaction.base*emTrans*levelFactor;
+        elLabel=ELEM_NAME[el]+' · 结晶护盾量（估算，受元素精通加成；非伤害）';
       }else{
         elLabel=ELEM_NAME[el]+' · 无反应直伤';
       }
@@ -509,7 +511,8 @@
       else if(ratio<1.6){hint='暴伤偏低，双暴建议接近 1:2';}
       else if(ratio>2.6){hint='暴击率偏低，双暴建议接近 1:2';}
       else{hint='双暴配比良好（接近 1:2）';}
-      if(reaction.kind==='trans'){hint+=' · 当前为剧变反应，双暴不影响该伤害';}
+      if(reaction.kind==='trans'){hint+=' · 当前为剧变/爆炸反应，双暴不影响该伤害';}
+      if(reaction.kind==='shield'){hint+=' · 当前为结晶护盾，与双暴无关';}
       $('critHint').textContent=hint;
     }
 
