@@ -843,6 +843,22 @@
               "</div>";
           }).join("") + "</div>";
       }
+      var wthost = document.getElementById("weapon-walkthrough");
+      if (wthost && g.walkthrough) {
+        wthost.innerHTML = '<ol class="num-list">' + g.walkthrough.map(function (s) {
+          return "<li><div><b>" + esc(t(s.title)) + "</b>" +
+            '<p class="mt-8" style="color:var(--silver-200);line-height:1.75">' + esc(t(s.body)) + "</p>" +
+            '<p class="small muted mt-8">' + esc(t(s.tip)) + "</p></div></li>";
+        }).join("") + "</ol>";
+      }
+      setText("weapon-walkthrough-title", t(g.walkthroughTitle));
+      setText("weapon-walkthrough-intro", t(g.walkthroughIntro));
+      var wsum = document.getElementById("weapon-walkthrough-summary");
+      if (wsum) {
+        wsum.innerHTML = "<strong>" + esc(pick("一句话记住：", "In one line: ")) + "</strong>" +
+          esc(pick("身份对 → 技能亮 → 才值得投入；身份错 → 白板 → 过渡用用就好，别养。",
+                   "Identity matches → skill lights up → worth investing; Identity mismatches → stat stick → fine as a stopgap, but don't invest."));
+      }
       setText("weapon-identity-note2", t(g.note));
       var st = document.getElementById("weapon-steps-title");
       if (st) st.textContent = t(g.stepsTitle);

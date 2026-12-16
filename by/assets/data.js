@@ -1002,7 +1002,36 @@ window.SP_DATA = {
         { q: { zh: "五星卡一定强过同身份的四星卡？", en: "Is a five-star always better than a matching four-star?" }, a: { zh: "不一定。身份不符的五星只有白板属性、技能不亮；同身份四星能完整触发技能。先看身份，再看 ATK 和共鸣等级。", en: "Not necessarily. A mismatched five-star is a stat stick with a dead skill; a matching four-star triggers its skill fully. Check Identity first, then ATK and Resonate tier." } },
         { q: { zh: "两套来源的身份归属对不上，听谁的？", en: "Two sources disagree on a character's Identity — which wins?" }, a: { zh: "以游戏内角色详情和卡面显示为准。本站中文称号取自官方前瞻，英文用词取自第三方攻略站，个别角色归属存在差异，详见上方说明。", en: "Trust the in-game character details and card face. The Chinese labels here come from the official preview, the English terms from a third-party guide, and they disagree on a few characters." } }
       ],
-      note: { zh: "四步流程与配对建议为本站按官方已确认规则整理的推演，不是官方推荐；卡名、身份与获取方式见本页上方表格，数值以游戏内为准。", en: "The four-step workflow and pairing advice are this site's reasoning from confirmed mechanics, not official recommendations. Card names, Identities and acquisition routes are in the tables above; trust the in-game values." }
+      walkthroughTitle: { zh: "贯穿实例：从零配好第一队", en: "Walkthrough: build your first matched team" },
+      walkthroughIntro: { zh: "用一个真实开局把身份规则走一遍。不认识的角色，按上面的身份表和配对速查表对号入座即可。", en: "Run through one realistic starter scenario. For characters you don't recognise, match them against the Identity table and cheat sheet above." },
+      walkthrough: [
+        {
+          title: { zh: "① 先认清手里已有的牌", en: "① Work out what you already have" },
+          body: { zh: "开局签到「十四日推演」白送五星馨西亚二世和她的专属卡午间梦之谜——角色是证人，卡也是证人，这是你第一套现成的对口组合，进游戏先给她装上，技能直接就能亮。主角侦探则是英雄身份。", en: "The 14-day login event gives you the five-star Cynthia II and her signature Motive The Midday Dream Mystery for free — she is a Witness and the card is a Witness. That is your first ready-made pair: equip it and the skill lights up immediately. The protagonist Detective is a Hero." },
+          tip: { zh: "判断一套卡配没配对，就看装上去后技能是否点亮、有没有红字提示。", en: "To check whether a pair is correct, see whether the skill lights up and whether a red warning appears." }
+        },
+        {
+          title: { zh: "② 给主角找张英雄卡过渡", en: "② Give the protagonist a Hero Motive to start" },
+          body: { zh: "侦探是英雄，先找任意一张英雄身份的卡给他。低星没关系——身份对了技能照样生效，星级只决定 HP/ATK 高低。前期用低星对口卡，远胜一张身份不符的高星白板。", en: "The Detective is a Hero, so give him any Hero Motive. Low rarity is fine: a correct Identity still activates the skill, and rarity only changes HP/ATK. A low-rarity match beats a high-rarity stat stick early on." }
+        },
+        {
+          title: { zh: "③ 抽到新角色，第一件事查身份", en: "③ Pull a new character? Check their Identity first" },
+          body: { zh: "比如你抽到了灰姑娘。别急着配卡，先打开角色图鉴或游戏内角色详情，确认她的身份是凶手。记下「凶手」这两个字——接下来所有配卡判断都围绕它，和她是输出还是护卫无关。", en: "Say you pull Cinderella. Before equipping anything, open the character index or in-game details and confirm her Identity is Outlaw. Remember 'Outlaw' — every following decision hinges on it, regardless of whether she is a damage dealer or guardian." }
+        },
+        {
+          title: { zh: "④ 顺着身份找她的卡", en: "④ Follow that Identity to her Motive" },
+          body: { zh: "凶手身份的卡里，最理想的是她的专属卡石中流火之谜（官方确认、身份必然一致）。在卡池详情或图鉴里核对卡片身份标签，吻合再装。装上去后技能点亮、无红字，就成了。", en: "Among Outlaw Motives, the ideal pick is her signature The Burning Stone Mystery (officially confirmed, guaranteed to match). Check the card's Identity tag in the banner details or index and equip it only if it matches. Skill active, no red warning — done." }
+        },
+        {
+          title: { zh: "⑤ 怎么拿到、拿到后怎么养", en: "⑤ How to get it, and how to invest" },
+          body: { zh: "石中流火之谜在 1.0 上半限时独白 UP，80 抽内必得五星；也可用房产产出的古董币在商店定向换。拿到后先把「增幅」拉到能用等级，再用重复卡做「共鸣」强化技能。身份不符的卡只增幅当白板，别喂共鸣材料。", en: "The Burning Stone Mystery is featured in the 1.0 first-half Limited Monologue, with a five-star guaranteed within 80 pulls; it can also be traded for with Antique Coins from property. Once obtained, Amplify it to a usable level, then use duplicates to Resonate the skill. Mismatched cards get Amplify only as stat sticks — never feed them Resonate materials." }
+        },
+        {
+          title: { zh: "⑥ 组队时，每人各配各的卡", en: "⑥ In a team, every member matches their own card" },
+          body: { zh: "四人队有四个独立位置，每名角色各有身份，都要单独装一张同身份卡：灰姑娘配凶手卡、馨西亚二世配证人卡、侦探配英雄卡……一张卡不会全队共享。这是新手最常见的误会，务必逐人检查技能是否点亮。", en: "A four-person team has four independent slots. Each character has their own Identity and needs their own matching Motive: Cinderella an Outlaw card, Cynthia II a Witness card, the Detective a Hero card. Motives are not shared across the party — a very common starter mistake. Check each member's skill individually." }
+        }
+      ],
+      note: { zh: "四步流程、贯穿实例与配对建议为本站按官方已确认规则整理的推演，不是官方推荐；卡名、身份与获取方式见本页上方表格，数值以游戏内为准。", en: "The four-step workflow, walkthrough and pairing advice are this site's reasoning from confirmed mechanics, not official recommendations. Card names, Identities and acquisition routes are in the tables above; trust the in-game values." }
     },
     signatureMotives: [
       { name: { zh: "石中流火之谜", en: "The Burning Stone Mystery" }, star: 5, char: { zh: "灰姑娘", en: "Cinderella" }, how: { zh: "1.0 上半限时独白「她心、炉芯」UP", en: "Featured in the 1.0 first-half Limited Monologue" }, identity: { zh: "凶手", en: "Outlaw" } },
