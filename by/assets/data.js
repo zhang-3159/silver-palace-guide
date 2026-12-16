@@ -974,6 +974,34 @@ window.SP_DATA = {
         zh: "两条开服后新增：①官方 12 月 14 日晚追加「致侦探的见面礼」，12 月 15 日起累计登录 3 天可领审视弹 ×20、解谜弹 ×10；②全球下载破 1100 万，12 月 15 日至 17 日连续三天通过游戏内邮件发放合计 30 次抽取福利。具体道具与条件以游戏内活动页与邮件为准。",
         en: "Two bonuses were added after launch: 1) the official 'A Detective's Welcome' on the evening of 14 Dec — log in 3 days from 15 Dec for 20 Examine Shots and 10 Puzzle Shots; 2) passing 11 million global downloads triggers 30 pulls in total, delivered by in-game mail daily from 15 to 17 Dec. Exact items and conditions per the in-game event page and mail."
       }
+    },
+    {
+      q: { zh: "每天上线该先做什么？有没有清单？", en: "What should I do first each day? Is there a checklist?" },
+      a: {
+        zh: "有，本站「日常清单」页按每日 / 每周列好了可勾选流程，勾选状态按日 / 按周自动重置。顺序上：先领签到与限时活动奖励、看有没有新兑换码，再清委托、收古董币，最后把体力投进主线或养成材料。清体力别让它溢出，福利别放到过期。",
+        en: "Yes — the Daily Checklist page lists a tickable daily/weekly routine that auto-resets each day/week. Order: claim sign-in and limited-event rewards first, check for new codes, then run commissions and collect Antique Coins, and finally spend stamina on the story or upgrade materials. Don't let stamina cap out or rewards expire."
+      }
+    },
+    {
+      q: { zh: "回归玩家 / 中途入坑，资源该往哪投？", en: "Returning player or jumping in late — where should resources go?" },
+      a: {
+        zh: "先围绕一名主 C 组四人队，把资源集中投给身份对口、会长期使用的主力，别平摊。古董币是长期资源，优先换五星动机卡再考虑晶体；新手池那次 50 抽保底是一次性的，别乱用。具体优先级见「养成规划」，每日该补什么见「日常清单」。",
+        en: "Build a four-person team around one main DPS and concentrate resources on matching, long-term carries rather than spreading thin. Antique Coins are long-term: redeem a 5-star Motive before crystals. The beginner banner's 50-pull pity is one-time only — don't waste it. See Growth Planning for priorities and the Daily Checklist for what to catch up on."
+      }
+    },
+    {
+      q: { zh: "抽卡该抽限定池还是常驻池？保底怎么算？", en: "Should I pull limited or standard banners? How does pity work?" },
+      a: {
+        zh: "推荐优先「首演剧目」新手池——有一次 50 抽保底，用完就没了。之后资源优先给限时剧目（1.0 上半灰姑娘 / 下半红蔷薇），常驻池随缘。各池保底与所需道具可用「抽卡规划计算器」按你手里的晶体和破幕道具估算。强度档只是社区观点，别为榜单数字盲抽。",
+        en: "Prioritise the 'Opening Performance' beginner banner — it has a one-time 50-pull pity. After that, save for the limited banners (1.0 Phase 1 Cinderella / Phase 2 Red Rose); treat the standard banner as optional. Use the Gacha Planner to estimate pulls from your crystals and Break-the-Curtain items. Tier lists are community opinion — don't pull blindly for a ranking number."
+      }
+    },
+    {
+      q: { zh: "这站的信息准吗？为什么有些写「未公开 / 测试期数据」？", en: "Is this site accurate? Why do some entries say 'Unannounced / Beta data'?" },
+      a: {
+        zh: "站内信息按三类逐条标注：①官方渠道——公测前瞻、官方情报与公告，占绝大多数；②测试期第三方资料——尔阁、阿芙、劳伦的机制数值，咖啡配料、骑术数量等，已标「测试期数据」，公测可能已调整；③本站按官方机制推导的配队思路——非官方推荐。官方没披露的一律标「未公开」，不猜测填充。公测后数值请以游戏内显示为准。",
+        en: "Information is labelled by source: 1) official channels — the launch preview, official info and announcements, the large majority; 2) third-party beta notes — Erge, Afu and Lauren's numbers, coffee ingredients, riding-skill counts, all marked 'Beta data' and possibly changed at launch; 3) this site's team ideas reasoned from confirmed mechanics — not official recommendations. Anything unpublished is marked 'Unannounced' rather than guessed. After launch, trust the in-game display."
+      }
     }
   ],
 
@@ -1212,6 +1240,62 @@ window.SP_DATA = {
     note: {
       zh: "本站不公布官方未披露的材料数量；具体消耗请以游戏内养成界面为准。投入顺序为按官方已确认机制给出的建议，非官方推荐。",
       en: "This site does not publish material quantities the developers have not disclosed. Check in-game costs. The investment order is advice reasoned from confirmed mechanics, not an official recommendation."
+    }
+  },
+
+  /* ---------------- 日常 / 周常清单 ---------------- */
+  daily: {
+    intro: {
+      zh: "把每天、每周该做的事列成可勾选的清单，照着走一遍就不会漏。勾选状态会保存在本机浏览器里，每日项按天、每周项按周自动重置。",
+      en: "A checkable to-do list of what to do each day and each week — run through it and nothing gets missed. Checkmarks are saved in your browser; daily items reset each day and weekly items each week."
+    },
+    resetNote: {
+      zh: "每日项在北京时间 04:00 前后按游戏日重置，每周项按周一重置（具体以游戏内为准）。清单只是提醒，实际刷新时间请看游戏内。",
+      en: "Daily items reset around 04:00 Beijing time with the game day, weekly items on Monday (check in-game for exact times). This list is a reminder only — trust the in-game reset clock."
+    },
+    groups: [
+      {
+        id: "daily",
+        eyebrow: "Daily",
+        title: { zh: "每日必做", en: "Every day" },
+        note: { zh: "十分钟清一遍，资源不溢出、福利不漏领。", en: "Ten minutes a day keeps resources from overflowing and freebies from expiring." },
+        items: [
+          { id: "login", text: { zh: "登录签到，领当日奖励", en: "Log in and claim the daily sign-in" }, tip: { zh: "开服追加的「致侦探的见面礼」需累计登录 3 天领审视弹 ×20、解谜弹 ×10；30 抽下载福利也在 12.15–12.17 期间按登录发放。", en: "The launch 'Detective's Welcome Gift' needs 3 cumulative logins for 20 Insight Shots and 10 Deduction Shots; the 30-pull download gift also lands via login during 15–17 Dec." } },
+          { id: "stamina", text: { zh: "清空体力，别让它溢出浪费", en: "Spend your stamina — don't let it cap out" }, tip: { zh: "优先推进主线与角色/动机卡养成材料本，体力规划详见养成规划页。", en: "Prioritise the main story and character/Motive upgrade materials; see the Growth page for stamina planning." } },
+          { id: "commissions", text: { zh: "清市民差事 / 轶闻任务", en: "Run citizen errands and anecdote quests" }, tip: { zh: "日常资源主要从委托里来，偶尔还有剧情彩蛋和特殊素材。", en: "Routine resources come mainly from commissions, with occasional story surprises and special materials." } },
+          { id: "coin", text: { zh: "收房产与情报中心产出的古董币", en: "Collect Antique Coins from property and the intel centre" }, tip: { zh: "古董币能在商店换五星动机卡和反应釜晶体，是不抽卡拿专武的关键。", en: "Antique Coins buy 5-star Motives and Reactor Crystals — the key route to a signature Motive without pulling." } },
+          { id: "codes", text: { zh: "看一眼兑换码页有没有新码", en: "Check the codes page for new redeem codes" }, tip: { zh: "兑换码会过期（官方码 12.21 截止），进游戏【设置】→【账户】→【兑换码】输入。", en: "Codes expire (the official one ends 21 Dec); redeem under Settings → Account → Redeem Code." } },
+          { id: "events", text: { zh: "看限时活动与邮件，别漏领截止奖励", en: "Check limited events and mail for expiring rewards" }, tip: { zh: "活动奖励与邮件都有有效期，邮件通常保留 30 天。", en: "Event rewards and mail both expire; mail is usually kept for 30 days." } }
+        ]
+      },
+      {
+        id: "weekly",
+        eyebrow: "Weekly",
+        title: { zh: "每周该刷", en: "Each week" },
+        note: { zh: "高难与周期内容，练度够了再安排，不必每天硬刷。", en: "Hard and periodic content — tackle it once your roster is strong enough, no need to grind daily." },
+        items: [
+          { id: "hilbert", text: { zh: "打一圈希尔伯特旅馆", en: "Run the Hilbert Hotel" }, tip: { zh: "规则是 1 名主控 + 3 名辅助，平时练的辅助角色在这里能顶上，值得提前留一手练度。", en: "Rules force one lead plus three supports — characters who usually sit on the bench get a turn, so keep a few supports levelled." } },
+          { id: "nightmare", text: { zh: "挑战集群噩梦", en: "Take on Cluster Nightmare" }, tip: { zh: "藏得较深的高难内容，和希尔伯特旅馆一起构成公测的硬核挑战部分。", en: "A well-hidden high-difficulty mode that, with the Hilbert Hotel, forms the launch build's hardcore slice." } },
+          { id: "reserve", text: { zh: "盘一次练度与资源结余", en: "Review your roster and resource balance" }, tip: { zh: "看看这周养错的角色/卡有没有，古董币和晶体该往哪投，别铺太散。", en: "Check for mis-invested characters/cards and decide where coins and crystals go next — don't spread too thin." } }
+        ]
+      }
+    ],
+    budget: {
+      title: { zh: "体力与古董币怎么分", en: "Where to spend stamina and coins" },
+      stamina: {
+        title: { zh: "体力", en: "Stamina" },
+        zh: "先主线推进度、解锁玩法，再补主 C 的养成材料；身份不符的动机卡只当白板过渡，别为它专门刷材料。",
+        en: "Push the main story first to unlock systems, then farm materials for your main DPS. A mismatched Motive is only a stat stick — don't farm materials just for it."
+      },
+      coin: {
+        title: { zh: "古董币", en: "Antique Coins" },
+        zh: "长期资源，优先换五星动机卡，再考虑换反应釜晶体；前期换光晶体而错过专武是常见浪费。",
+        en: "A long-term resource: redeem 5-star Motives first, then Reactor Crystals. Burning all your coins on crystals early and missing a signature Motive is a common waste."
+      }
+    },
+    note: {
+      zh: "清单项目按官方已确认的玩法与开服公告整理；具体数值、刷新时间与奖励内容以游戏内实际显示为准。勾选状态仅存本机浏览器，换设备不会同步。",
+      en: "Items are organised from officially confirmed systems and launch announcements. Exact numbers, reset times and rewards follow the in-game display. Checkmarks are stored only in this browser and do not sync across devices."
     }
   }
 };

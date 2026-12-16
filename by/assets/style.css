@@ -565,3 +565,31 @@ table.wtable { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wi
 .gloss-group-title { font-family: var(--font-serif); font-size: 19px; color: var(--accent); margin: 0 0 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
 .gloss-term { font-family: var(--font-serif); font-size: 16px; color: var(--silver-100); font-weight: 600; margin-bottom: 8px; }
 .gloss-def { color: var(--silver-300); line-height: 1.8; margin: 0; }
+
+/* ---------- 日常 / 周常清单 ---------- */
+.daily-group { margin-bottom: 22px; }
+.daily-group-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.daily-progress { flex: none; font-family: var(--font-serif); font-size: 15px; color: var(--accent); background: rgba(201,169,106,.1); border: 1px solid rgba(201,169,106,.3); border-radius: 999px; padding: 5px 14px; font-weight: 600; white-space: nowrap; }
+.dcheck-list { display: grid; gap: 2px; }
+.dcheck-item { padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+.dcheck-item:hover { background: rgba(255,255,255,.025); }
+.dcheck-item.done { background: rgba(122,204,140,.06); border-color: rgba(122,204,140,.18); }
+.dcheck-label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.dcheck-label input[type=checkbox] { appearance: none; flex: none; width: 19px; height: 19px; margin-top: 2px; border: 1.5px solid var(--silver-500); border-radius: 5px; background: transparent; cursor: pointer; position: relative; transition: background .15s, border-color .15s; }
+.dcheck-label input[type=checkbox]:checked { background: #7acc8c; border-color: #7acc8c; }
+.dcheck-label input[type=checkbox]:checked::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #0d1016; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dcheck-text { font-size: 15px; color: var(--silver-100); line-height: 1.5; }
+.dcheck-item.done .dcheck-text { text-decoration: line-through; color: var(--silver-500); }
+.dcheck-tip { margin: 4px 0 0 31px; font-size: 13px; line-height: 1.7; color: var(--silver-300); }
+
+/* ---------- 角色对比工具 ---------- */
+.cmp-controls { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.cmp-select { display: flex; flex-direction: column; gap: 7px; flex: 1 1 220px; }
+.cmp-select select { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2, #151922); color: var(--silver-100); font-family: inherit; font-size: 15px; cursor: pointer; }
+.cmp-select select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cmp-vs { flex: none; font-family: var(--font-serif); font-size: 20px; color: var(--accent); font-weight: 700; padding-bottom: 10px; }
+.cmp-col h3 { margin: 0 0 4px; }
+.cmp-dl { display: grid; grid-template-columns: 92px 1fr; gap: 10px 14px; margin: 18px 0 0; font-size: 14px; line-height: 1.6; }
+.cmp-dl dt { color: var(--silver-500); }
+.cmp-dl dd { margin: 0; color: var(--silver-100); }
+.cmp-col h4 { font-family: var(--font-serif); font-size: 15px; color: var(--accent); margin: 0 0 10px; }

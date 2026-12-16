@@ -50,6 +50,7 @@
       systems: { zh: "玩法体系", en: "Systems" },
       terms: { zh: "名词解释", en: "Glossary" },
       growth: { zh: "养成规划", en: "Progression" },
+      daily: { zh: "日常清单", en: "Daily Checklist" },
       roadmap: { zh: "版本路线", en: "Roadmap" }
     },
     common: {
@@ -81,6 +82,21 @@
       },
       aiBadge: { zh: "AI 生成示意图", en: "AI-generated image" },
       srcLabel: { zh: "来源：", en: "Source: " }
+    },
+    compare: {
+      title: { zh: "角色对比", en: "Character Comparison" },
+      desc: { zh: "选两名角色并排比一比：身份、反应釜属性、稀有度、获取方式与强度档一目了然。强度档为社区观点，仅供培养优先级参考。", en: "Pick two characters to compare side by side: Identity, Reactor element, rarity, acquisition route and community tier at a glance. Tiers are community opinions — a rough priority guide only." },
+      labelA: { zh: "角色 A", en: "Character A" },
+      labelB: { zh: "角色 B", en: "Character B" },
+      rarity: { zh: "稀有度", en: "Rarity" },
+      identity: { zh: "身份 / 定位", en: "Identity / Role" },
+      element: { zh: "反应釜属性", en: "Reactor element" },
+      weapon: { zh: "武装", en: "Weapon" },
+      source: { zh: "获取方式", en: "How to obtain" },
+      tier: { zh: "社区强度档", en: "Community tier" },
+      kit: { zh: "机制要点", en: "Kit highlights" },
+      notTiered: { zh: "榜上未收录", en: "Not listed" },
+      sameChar: { zh: "请选择两名不同的角色", en: "Please pick two different characters" }
     }
   };
 
@@ -136,6 +152,7 @@
       { key: "systems", href: "systems.html" },
       { key: "terms", href: "terms.html" },
       { key: "growth", href: "growth.html" },
+      { key: "daily", href: "daily.html" },
       { key: "roadmap", href: "roadmap.html" }
     ];
     nav.innerHTML = items.map(function (it) {
@@ -391,6 +408,88 @@
         renderCharList();
       });
     }
+  }
+
+  /* ---------- 角色对比 ---------- */
+  var cmpState = { a: "cinderella", b: "detective" };
+
+  function tierOfChar(name) {
+    var TL = D.tierList;
+    if (!TL || !TL.tiers) return null;
+    for (var i = 0; i < TL.tiers.length; i++) {
+      var tier = TL.tiers[i];
+      var hit = (tier.chars || []).filter(function (x) { return t(x.name) === name; })[0];
+      if (hit) return { tier: tier.tier, reason: t(hit.reason) };
+    }
+    return null;
+  }
+
+  function compareCol(c) {
+    if (!c) return "";
+    var elClass = "el-" + (c.element === "未定" ? "未定" : c.element);
+    var elLabel = c.element === "未定" ? t(UI.common.unconfirmed) : pick(c.element, c.elementEn);
+    var badge = c.dataStatus === "beta"
+      ? '<span class="badge badge--warn">' + t(UI.common.beta) + "</span>"
+      : c.dataStatus === "unconfirmed"
+        ? '<span class="badge badge--warn">' + t(UI.common.unconfirmed) + "</span>"
+        : '<span class="badge badge--ok">' + t(UI.common.confirmed) + "</span>";
+    var tier = tierOfChar(t(c.name));
+    var tierCls = tier ? ({ T0: "badge--gold", T1: "badge--ok", T2: "", T3: "badge--warn" }[tier.tier] || "") : "";
+    var tierHtml = tier
+      ? '<span class="badge ' + tierCls + '">' + escHtml(tier.tier) + "</span> " + escHtml(tier.reason)
+      : '<span class="muted">' + escHtml(t(UI.compare.notTiered)) + "</span>";
+    var kit = t(c.kit).map(function (k) { return "<li>" + escHtml(k) + "</li>"; }).join("");
+    return '<div class="card card--pad-lg cmp-col">' +
+      '<div class="char-top">' +
+      '<div class="char-avatar ' + elClass + '" style="width:56px;height:56px;font-size:24px">' + elIcon(c.element, 26) + "</div>" +
+      "<div><h3>" + escHtml(t(c.name)) + "</h3>" +
+      '<div class="char-sub">' + escHtml(t(c.title)) + "</div>" +
+      '<div class="stars">' + stars(c.rarity) + "</div></div></div>" +
+      '<div class="pill-row mt-14">' + badge + "</div>" +
+      '<dl class="cmp-dl">' +
+      "<dt>" + escHtml(t(UI.compare.identity)) + "</dt><dd>" + escHtml(t(c.role)) + "</dd>" +
+      "<dt>" + escHtml(t(UI.compare.element)) + "</dt><dd>" + elIcon(c.element, 14) + " " + escHtml(elLabel) + "</dd>" +
+      "<dt>" + escHtml(t(UI.compare.weapon)) + "</dt><dd>" + escHtml(t(c.weapon)) + "</dd>" +
+      "<dt>" + escHtml(t(UI.compare.source)) + "</dt><dd>" + escHtml(t(c.source)) + "</dd>" +
+      "<dt>" + escHtml(t(UI.compare.tier)) + "</dt><dd>" + tierHtml + "</dd>" +
+      "</dl>" +
+      '<div class="mt-14"><h4>' + escHtml(t(UI.compare.kit)) + '</h4><ul class="checklist">' + kit + "</ul></div>" +
+      "</div>";
+  }
+
+  function renderCharCompare() {
+    var selA = document.getElementById("cmp-a");
+    var selB = document.getElementById("cmp-b");
+    var result = document.getElementById("cmp-result");
+    if (!selA || !selB || !result) return;
+
+    setTextSafe("cmp-title", t(UI.compare.title));
+    setTextSafe("cmp-desc", t(UI.compare.desc));
+    setTextSafe("cmp-label-a", t(UI.compare.labelA));
+    setTextSafe("cmp-label-b", t(UI.compare.labelB));
+
+    var opts = D.characters.map(function (c) {
+      return '<option value="' + c.id + '">' + escHtml(t(c.name)) + (c.rarity === 5 ? " ★" : "") + "</option>";
+    }).join("");
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    selA.value = cmpState.a;
+    selB.value = cmpState.b;
+
+    if (!selA.getAttribute("data-bound")) {
+      selA.setAttribute("data-bound", "1");
+      selB.setAttribute("data-bound", "1");
+      selA.addEventListener("change", function () { cmpState.a = selA.value; renderCharCompare(); });
+      selB.addEventListener("change", function () { cmpState.b = selB.value; renderCharCompare(); });
+    }
+
+    var ca = D.characters.filter(function (x) { return x.id === cmpState.a; })[0];
+    var cb = D.characters.filter(function (x) { return x.id === cmpState.b; })[0];
+    if (!ca || !cb || ca.id === cb.id) {
+      result.innerHTML = '<div class="callout">' + escHtml(t(UI.compare.sameChar)) + "</div>";
+      return;
+    }
+    result.innerHTML = '<div class="grid grid-2">' + compareCol(ca) + compareCol(cb) + "</div>";
   }
 
   function bindFilters() {
@@ -944,6 +1043,102 @@
     setTextSafe("glossary-note", t(G.note));
   }
 
+  /* ---------- 日常 / 周常可勾选清单 ---------- */
+  function renderDaily() {
+    var DD = D.daily;
+    if (!DD) return;
+    setTextSafe("daily-intro", t(DD.intro));
+    setTextSafe("daily-reset-note", t(DD.resetNote));
+
+    function loadState(key) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) { return null; }
+    }
+    function saveState(key, val) {
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (err) {}
+    }
+    function dayStamp() {
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+    function weekStamp() {
+      var d = new Date();
+      var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      var wd = mon.getDay() || 7;
+      mon.setDate(mon.getDate() - wd + 1);
+      return mon.getFullYear() + "-" + (mon.getMonth() + 1) + "-" + mon.getDate();
+    }
+
+    var host = document.getElementById("daily-groups");
+    if (host) {
+      var state = {};
+      DD.groups.forEach(function (grp) {
+        var key = "sp_daily_" + grp.id;
+        var stamp = grp.id === "daily" ? dayStamp() : weekStamp();
+        var saved = loadState(key);
+        if (!saved || saved.stamp !== stamp) saved = { stamp: stamp, checked: {} };
+        state[grp.id] = saved;
+      });
+
+      host.innerHTML = DD.groups.map(function (grp) {
+        var saved = state[grp.id];
+        var rows = grp.items.map(function (it) {
+          var on = !!saved.checked[it.id];
+          return '<div class="dcheck-item' + (on ? " done" : "") + '">' +
+            '<label class="dcheck-label">' +
+            '<input type="checkbox" data-group="' + grp.id + '" data-cid="' + it.id + '"' + (on ? " checked" : "") + ">" +
+            '<span class="dcheck-text">' + escHtml(t(it.text)) + "</span></label>" +
+            '<p class="dcheck-tip">' + escHtml(t(it.tip)) + "</p></div>";
+        }).join("");
+        var done = grp.items.filter(function (it) { return saved.checked[it.id]; }).length;
+        return '<div class="card card--pad-lg daily-group">' +
+          '<div class="daily-group-head"><div><span class="eyebrow">' + escHtml(grp.eyebrow) +
+          '</span><h3 class="mt-8">' + escHtml(t(grp.title)) + "</h3>" +
+          '<p class="small muted mt-8">' + escHtml(t(grp.note)) + "</p></div>" +
+          '<span class="daily-progress" data-progress="' + grp.id + '">' + done + " / " + grp.items.length + "</span></div>" +
+          '<div class="dcheck-list mt-14">' + rows + "</div></div>";
+      }).join("");
+
+      if (!host.getAttribute("data-bound")) {
+        host.setAttribute("data-bound", "1");
+        host.addEventListener("change", function (e) {
+          var box = e.target;
+          if (!box.hasAttribute || !box.hasAttribute("data-cid")) return;
+          var gid = box.getAttribute("data-group");
+          var cid = box.getAttribute("data-cid");
+          var key = "sp_daily_" + gid;
+          var st = loadState(key);
+          if (!st) st = { stamp: (gid === "daily" ? dayStamp() : weekStamp()), checked: {} };
+          if (box.checked) st.checked[cid] = true; else delete st.checked[cid];
+          saveState(key, st);
+          var item = box.closest(".dcheck-item");
+          if (item) item.classList.toggle("done", box.checked);
+          var prog = host.querySelector('[data-progress="' + gid + '"]');
+          if (prog) {
+            var grp = DD.groups.filter(function (g2) { return g2.id === gid; })[0];
+            var n = grp ? grp.items.filter(function (it) { return st.checked[it.id]; }).length : 0;
+            prog.textContent = n + " / " + (grp ? grp.items.length : 0);
+          }
+        });
+      }
+    }
+
+    var B = DD.budget;
+    if (B) {
+      setTextSafe("daily-budget-title", t(B.title));
+      var bh = document.getElementById("daily-budget");
+      if (bh) {
+        bh.innerHTML = [B.stamina, B.coin].map(function (b) {
+          return '<div class="card card--pad"><h4>' + escHtml(t(b.title)) +
+            '</h4><p class="small mt-8">' + escHtml(t(b)) + "</p></div>";
+        }).join("");
+      }
+    }
+    setTextSafe("daily-note", t(DD.note));
+  }
+
   function renderGrowth() {
     var R = D.growth;
     if (!R) return;
@@ -1001,6 +1196,7 @@
     renderTierList();
     renderCharFilters();
     renderCharList();
+    renderCharCompare();
     renderCombatStyles();
     renderElements();
     renderCombatLoop();
@@ -1021,6 +1217,7 @@
     renderWeapons();
     renderGlossary();
     renderGrowth();
+    renderDaily();
     renderAdSlots();
   }
 
