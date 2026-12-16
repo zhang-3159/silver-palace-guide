@@ -316,7 +316,7 @@
           </div>
           <div class="field">
             <label>敌人抗性 <b><span id="vRes">10</span>%</b></label>
-            <input type="range" id="res" min="-50" max="70" step="5" value="10">
+            <input type="range" id="resVal" min="-50" max="70" step="5" value="10">
           </div>
           <div class="field">
             <label>角色等级 <b><span id="vMyLevel">90</span></b></label>
@@ -347,7 +347,7 @@
           </div>
           <div class="field">
             <label>元素精通 <b><span id="vEm">100</span></b></label>
-            <input type="range" id="em" min="0" max="1000" step="10" value="100">
+            <input type="range" id="emVal" min="0" max="1000" step="10" value="100">
           </div>
         </div>
         <div class="calc-out">
@@ -397,7 +397,7 @@
   <script>
   (function(){
     function $(id){return document.getElementById(id)}
-    var ids=['mult','atk','bonus','cr','cd','level','res','mylevel','elemBonus','em'];
+    var ids=['mult','atk','bonus','cr','cd','level','resVal','mylevel','elemBonus','emVal'];
     function fmt(n){
       if(n>=10000) return (n/10000).toFixed(2)+' 万';
       return Math.round(n).toLocaleString('zh-CN');
@@ -449,9 +449,9 @@
       var cd=+$('cd').value/100;
       var lv=+$('level').value;
       var mylv=+$('mylevel').value;
-      var res=+$('res').value/100;
+      var res=+$('resVal').value/100;
       var elemBonus=+$('elemBonus').value/100;
-      var em=+$('em').value;
+      var em=+$('emVal').value;
       var el=$('element').value;
       var rk=$('reaction').value;
       var reaction=REACTIONS[rk]||REACTIONS.none;
@@ -463,7 +463,7 @@
       $('vCr').textContent=$('cr').value;
       $('vCd').textContent=$('cd').value;
       $('vLevel').textContent=lv;
-      $('vRes').textContent=$('res').value;
+      $('vRes').textContent=$('resVal').value;
       $('vMyLevel').textContent=mylv;
       $('vElemBonus').textContent=(+$('elemBonus').value).toFixed(1);
       $('vEm').textContent=em;
