@@ -809,6 +809,49 @@
         }).join("") + "</tbody></table></div>";
     }
 
+    var g = W.identityGuide;
+    if (g) {
+      setText("weapon-examples-intro", t(g.examplesIntro));
+      var stephost = document.getElementById("weapon-identity-steps");
+      if (stephost) {
+        stephost.innerHTML = '<ol class="num-list">' + g.steps.map(function (s) {
+          return "<li><div><b>" + esc(t(s.title)) + "</b>" +
+            '<p class="mt-8" style="color:var(--silver-200);line-height:1.75">' + esc(t(s.body)) + "</p>" +
+            '<p class="small muted mt-8">' + esc(t(s.tip)) + "</p></div></li>";
+        }).join("") + "</ol>";
+      }
+      var exhost = document.getElementById("weapon-identity-examples");
+      if (exhost) {
+        exhost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +
+          "<th>" + pick("角色", "Character") + "</th>" +
+          "<th>" + pick("身份", "Identity") + "</th>" +
+          "<th>" + pick("对策卡（同身份）", "Matching Motive") + "</th>" +
+          "<th>" + pick("怎么拿", "How to get") + "</th>" +
+          "</tr></thead><tbody>" +
+          g.examples.map(function (x) {
+            return "<tr><td><b>" + esc(t(x.char)) + "</b></td><td>" + esc(t(x.identity)) +
+              "</td><td>" + esc(t(x.motive)) + "</td><td>" + esc(t(x.how)) + "</td></tr>";
+          }).join("") + "</tbody></table></div>";
+      }
+      var myhost = document.getElementById("weapon-identity-myths");
+      if (myhost) {
+        myhost.innerHTML = '<div class="grid grid-2">' +
+          g.myths.map(function (m) {
+            return '<div class="card card--pad">' +
+              '<h4 style="color:var(--warn);font-size:15px;margin:0 0 8px">' + esc(t(m.q)) + "</h4>" +
+              '<p class="small" style="color:var(--silver-300);line-height:1.7;margin:0">' + esc(t(m.a)) + "</p>" +
+              "</div>";
+          }).join("") + "</div>";
+      }
+      setText("weapon-identity-note2", t(g.note));
+      var st = document.getElementById("weapon-steps-title");
+      if (st) st.textContent = t(g.stepsTitle);
+      var et = document.getElementById("weapon-examples-title");
+      if (et) et.textContent = t(g.examplesTitle);
+      var mt = document.getElementById("weapon-myths-title");
+      if (mt) mt.textContent = t(g.mythsTitle);
+    }
+
     var shost = document.getElementById("weapon-signature");
     if (shost) {
       shost.innerHTML = '<div class="wtable-wrap"><table class="wtable"><thead><tr>' +

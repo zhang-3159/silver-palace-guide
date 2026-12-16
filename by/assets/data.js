@@ -960,6 +960,50 @@ window.SP_DATA = {
       { zh: "护卫", en: "Guardian", chars: { zh: "库拉蒂、汀思黎、梭闪、菲斯、阿芙、蓝舌", en: "Gratia, Tinsley, Susan, Feys, Afu, Bunsen" } },
       { zh: "亡者", en: "Victim / Deceased", chars: { zh: "摩戈、考狄莱", en: "Morgane, Cordelia" } }
     ],
+    identityGuide: {
+      stepsTitle: { zh: "新手四步：把身份配明白", en: "Four steps: get Identity right" },
+      steps: [
+        {
+          title: { zh: "第 1 步：先认身份，别先看属性", en: "Step 1: Read the Identity, not the Element" },
+          body: { zh: "打开角色图鉴，每个角色都归在六种身份之一：英雄、凶手、救星、证人、护卫、亡者。这个标签才是决定动机卡技能能否生效的开关——它和电激、燃烧这类属性，以及输出／辅助这类战斗定位是三套不同的系统，别混着看。", en: "Open the character index: every character carries one of six Identities — Hero, Outlaw, Saviour, Witness, Guardian, Victim. That tag is the switch deciding whether a Motive Skill works. It is separate from Elements (Electro, Combustion, …) and from combat roles (DPS, Support, …)." },
+          tip: { zh: "不确定抽到的角色是什么身份？在角色图鉴点开卡片，「机制要点」上方就有身份标签。", en: "Not sure of a character's Identity? Open their card in the character index — the tag sits above the kit highlights." }
+        },
+        {
+          title: { zh: "第 2 步：配卡只对身份，不对星级", en: "Step 2: Match the Identity, not the rarity" },
+          body: { zh: "选动机卡先看卡面身份：和角色一致，技能才会点亮；不一致，卡片照常提供 HP／ATK，但技能不生效，游戏会用红字提示。所以同身份的四星卡往往比身份不符的五星卡实用。前期缺卡时同身份低星卡可以先顶上，别给异身份卡砸共鸣材料。", en: "Check the Motive's Identity first: a match lights up the Motive Skill; a mismatch still gives HP and ATK but the skill stays inactive, with a red in-game warning. A matching four-star is often more useful than a mismatched five-star. Use lower-rarity matches early, and do not spend Resonate materials on mismatched cards." },
+          tip: { zh: "判断口诀：先看身份对不对，再看 ATK 高不高，最后才看共鸣材料投不投。", en: "Rule of thumb: check Identity first, then ATK, and only then decide whether to invest Resonate materials." }
+        },
+        {
+          title: { zh: "第 3 步：优先用角色自带的专属卡", en: "Step 3: Prioritise the character's signature Motive" },
+          body: { zh: "官方已确认的专属卡天然同身份：灰姑娘×石中流火之谜（凶手）、红蔷薇×血洗礼之谜（救星）、馨西亚二世×午间梦之谜（证人，14 日签到白送）。拿到对应角色就顺着这个配，不用再查表。", en: "Confirmed signature Motives always match their owner: Cinderella × The Burning Stone Mystery (Outlaw), Red Rose × The Bloodbath Mystery (Saviour), Cynthia II × The Midday Dream Mystery (Witness, free from the 14-day login). Once you have the character, follow these pairs — no lookup needed." },
+          tip: { zh: "馨西亚二世和她的专武都是签到白送，是新手最早能凑齐的一套完整配对。", en: "Cynthia II and her signature Motive are both free from login rewards — the first complete pair most starters can assemble." }
+        },
+        {
+          title: { zh: "第 4 步：没有专属卡，就按身份去换／抽", en: "Step 4: No signature? Trade or pull by Identity" },
+          body: { zh: "古董币能在商店换五星动机卡，定向挑自己主力角色身份的那张；抽「独白」卡池前也先看本期 UP 卡的身份是否对得上，别为了 ATK 数字盲抽。常驻与限定独白都是 80 抽内必得五星，规划好晶体再下手。", en: "Antique Coins buy five-star Motives in the shop — pick one matching your main carry. Before pulling a Monologue banner, check whether the featured card's Identity fits your roster; don't chase ATK numbers blind. Both standard and limited Monologue banners guarantee a five-star within 80 pulls, so plan crystals first." },
+          tip: { zh: "晶体不够？先用本站的抽卡规划计算器算能破幕几次，再决定要不要为一张卡攒资源。", en: "Short on crystals? Use this site's gacha planner to see how many pulls you can afford before saving for one card." }
+        }
+      ],
+      examplesTitle: { zh: "配对速查：常见角色配什么卡", en: "Quick match: who pairs with what" },
+      examplesIntro: { zh: "下表只列身份一定对得上的组合。五星英文卡名官方未公布中文译名，本站不擅自翻译；具体卡面请以游戏内显示为准。", en: "Only guaranteed Identity matches are listed. No official Chinese names exist for the five-star cards below, so this site does not translate them; trust the in-game card face." },
+      examples: [
+        { char: { zh: "侦探（主角）", en: "Detective (protagonist)" }, identity: { zh: "英雄", en: "Hero" }, motive: { zh: "英雄身份卡，如 The Doppelganger Mystery 等五星，或四星「求知欲之谜」", en: "Hero Motives, e.g. the five-star The Doppelganger Mystery, or the four-star Thirst for Knowledge" }, how: { zh: "主角免费，先用任意英雄卡过渡", en: "Free protagonist — any Hero Motive works as a starter" } },
+        { char: { zh: "灰姑娘", en: "Cinderella" }, identity: { zh: "凶手", en: "Outlaw" }, motive: { zh: "石中流火之谜（官方中文）", en: "The Burning Stone Mystery (official CN)" }, how: { zh: "1.0 上半限时独白「她心、炉芯」UP", en: "Featured in the 1.0 first-half Limited Monologue" } },
+        { char: { zh: "红蔷薇", en: "Red Rose" }, identity: { zh: "救星", en: "Saviour" }, motive: { zh: "血洗礼之谜（官方中文）", en: "The Bloodbath Mystery (official CN)" }, how: { zh: "1.0 下半限时独白「蔷薇战争」UP", en: "Featured in the 1.0 second-half Limited Monologue" } },
+        { char: { zh: "馨西亚二世", en: "Cynthia II" }, identity: { zh: "证人", en: "Witness" }, motive: { zh: "午间梦之谜（官方中文）", en: "The Midday Dream Mystery (official CN)" }, how: { zh: "14 日签到「十四日推演」免费赠送", en: "Free from the 14-day login event" } },
+        { char: { zh: "雷可司", en: "Rex" }, identity: { zh: "英雄", en: "Hero" }, motive: { zh: "英雄身份五星卡（The Ordinance Mystery 等）", en: "Five-star Hero Motives (The Ordinance Mystery, etc.)" }, how: { zh: "常驻独白／古董币商店定向换", en: "Standard Monologue or targeted Antique Coin trade" } },
+        { char: { zh: "护卫组：库拉蒂、汀思黎、梭闪、菲斯、阿芙、蓝舌", en: "Guardians: Gratia, Tinsley, Susan, Feys, Afu, Bunsen" }, identity: { zh: "护卫", en: "Guardian" }, motive: { zh: "护卫身份五星卡，如 The Chivalry Mystery", en: "Five-star Guardian Motives, e.g. The Chivalry Mystery" }, how: { zh: "1.0 五星卡表内有多张，按角色挑", en: "Several appear in the 1.0 five-star list — pick by character" } },
+        { char: { zh: "亡者组：摩戈、考狄莱", en: "Victims: Morgane, Cordelia" }, identity: { zh: "亡者", en: "Victim" }, motive: { zh: "亡者身份五星卡，如 The Little Mermaid Mystery", en: "Five-star Victim Motives, e.g. The Little Mermaid Mystery" }, how: { zh: "同上，按角色挑", en: "Same as above — pick by character" } }
+      ],
+      mythsTitle: { zh: "四个最容易踩的坑", en: "Four common mistakes" },
+      myths: [
+        { q: { zh: "身份就是属性吗？", en: "Is Identity the same as Element?" }, a: { zh: "不是。属性是反应釜七属性（电激／燃烧／凝结／重力／辐射／纯化／腐化），身份是卡片与角色的配对标签，两套系统互不影响。", en: "No. Elements are the seven Reactor attributes (Electro / Combustion / Condense / Gravitas / Radiation / Purify / Corrupt); Identity is the card-to-character pairing tag. They are independent." } },
+        { q: { zh: "身份就是输出／辅助定位吗？", en: "Is Identity the same as a combat role?" }, a: { zh: "不是。输出、支援、压制、治疗是 11 种作战风格，属于战斗分工；身份取的是「凶手、证人」这类叙事角色，不能互换。", en: "No. Damage, Support, Suppress and Heal are the 11 combat styles — combat duties. Identity is a narrative role like 'Outlaw' or 'Witness'. They are not interchangeable." } },
+        { q: { zh: "五星卡一定强过同身份的四星卡？", en: "Is a five-star always better than a matching four-star?" }, a: { zh: "不一定。身份不符的五星只有白板属性、技能不亮；同身份四星能完整触发技能。先看身份，再看 ATK 和共鸣等级。", en: "Not necessarily. A mismatched five-star is a stat stick with a dead skill; a matching four-star triggers its skill fully. Check Identity first, then ATK and Resonate tier." } },
+        { q: { zh: "两套来源的身份归属对不上，听谁的？", en: "Two sources disagree on a character's Identity — which wins?" }, a: { zh: "以游戏内角色详情和卡面显示为准。本站中文称号取自官方前瞻，英文用词取自第三方攻略站，个别角色归属存在差异，详见上方说明。", en: "Trust the in-game character details and card face. The Chinese labels here come from the official preview, the English terms from a third-party guide, and they disagree on a few characters." } }
+      ],
+      note: { zh: "四步流程与配对建议为本站按官方已确认规则整理的推演，不是官方推荐；卡名、身份与获取方式见本页上方表格，数值以游戏内为准。", en: "The four-step workflow and pairing advice are this site's reasoning from confirmed mechanics, not official recommendations. Card names, Identities and acquisition routes are in the tables above; trust the in-game values." }
+    },
     signatureMotives: [
       { name: { zh: "石中流火之谜", en: "The Burning Stone Mystery" }, star: 5, char: { zh: "灰姑娘", en: "Cinderella" }, how: { zh: "1.0 上半限时独白「她心、炉芯」UP", en: "Featured in the 1.0 first-half Limited Monologue" }, identity: { zh: "凶手", en: "Outlaw" } },
       { name: { zh: "血洗礼之谜", en: "The Bloodbath Mystery" }, star: 5, char: { zh: "红蔷薇", en: "Red Rose" }, how: { zh: "1.0 下半限时独白「蔷薇战争」UP", en: "Featured in the 1.0 second-half Limited Monologue" }, identity: { zh: "救星", en: "Saviour" } },
