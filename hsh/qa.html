@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天命人问答 · 资料溯源</title>
+<meta name="description" content="《黑神话：悟空》智能问答与资料溯源：大模型结合攻略库作答，逐条展示引用的原始资料，可一键回到攻略原文。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/qa.css">
+</head>
+<body class="qa-page">
+<div class="bg-ink"></div>
+
+<header class="qa-topbar">
+  <a class="qa-brand" href="index.html" title="返回攻略手册">
+    <span class="brand-seal">悟</span>
+    <span class="qa-brand-txt"><b>天命人问答</b><small>资料溯源 · 每一句都有出处</small></span>
+  </a>
+  <div class="qa-status" id="qaStatus"><i></i>大模型问答 · 连接中…</div>
+  <div class="qa-top-actions">
+    <div class="qa-mode" role="group" aria-label="问答模式">
+      <button class="qa-mode-btn active" data-mode="cloud">✦ 大模型问答</button>
+      <button class="qa-mode-btn" data-mode="local">本地检索</button>
+    </div>
+    <button class="ghost-btn" id="qaReset" title="清空当前对话">↺ 新对话</button>
+    <a class="ghost-btn" href="index.html">← 返回攻略</a>
+  </div>
+</header>
+
+<div class="qa-layout">
+  <!-- 对话区 -->
+  <section class="qa-chat-col">
+    <div class="qa-chat" id="qaChat">
+      <div class="qa-welcome">
+        <div class="qa-welcome-seal">悟</div>
+        <h2>天命人，有何疑问？</h2>
+        <p>我会先从本攻略库检索原始资料，再据此作答。<b>右侧「资料溯源」</b>会实时显示本次回答引用的全部条目，展开即可核对原文。</p>
+        <div class="qa-quick" id="qaQuick">
+          <div class="qa-label">试试这样问</div>
+          <div class="qa-chips">
+            <button class="ai-chip" data-q="黄风大圣怎么打">黄风大圣怎么打</button>
+            <button class="ai-chip" data-q="定风珠怎么获得">定风珠怎么获得</button>
+            <button class="ai-chip" data-q="梅山怎么开启">梅山怎么开启</button>
+            <button class="ai-chip" data-q="真结局条件">真结局条件</button>
+            <button class="ai-chip" data-q="绣花针怎么拿">绣花针怎么拿</button>
+            <button class="ai-chip" data-q="开荒配装推荐">开荒配装推荐</button>
+            <button class="ai-chip" data-q="幽魂精魄没吸到怎么办">幽魂精魄没吸到怎么办</button>
+            <button class="ai-chip" data-q="百眼魔君金光阵怎么破">百眼魔君金光阵怎么破</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="qa-form" id="qaForm">
+      <input id="qaInput" autocomplete="off" placeholder="输入问题，回车发送…  例如：虎先锋怎么打 / 天龙棍怎么拿">
+      <button type="submit" id="qaSend">发送</button>
+    </form>
+    <div class="qa-footnote">大模型回答可能出错，关键数值请以右侧溯源资料与攻略正文为准。本地检索模式离线可用、零消耗。</div>
+  </section>
+
+  <!-- 资料溯源区 -->
+  <aside class="qa-source-col" id="qaSourceCol">
+    <div class="qa-source-head">
+      <div>
+        <b>◈ 资料溯源</b>
+        <small id="qaSrcCount">等待提问…</small>
+      </div>
+      <span class="qa-src-tag" id="qaSrcTag">GROUNDING</span>
+    </div>
+    <div class="qa-source-body" id="qaSourceBody">
+      <div class="qa-src-empty">
+        <div class="qa-src-empty-icon">◈</div>
+        <b>暂无溯源资料</b>
+        <p>发送问题后，这里会逐条列出回答所依据的攻略原文。点开可展开全文，并可一键跳转回攻略对应条目。</p>
+      </div>
+    </div>
+    <div class="qa-source-foot">资料来源：BWIKI 与公开攻略整理 · 数值以游戏当前版本为准</div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data-bosses.js"></script>
+<script src="js/data-maps.js"></script>
+<script src="js/data-npcs.js"></script>
+<script src="js/data-resources.js"></script>
+<script src="js/data-guides.js"></script>
+<script src="js/data-collectibles.js"></script>
+<script src="js/data-images.js"></script>
+<script src="js/ai-search.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/workbuddy-cloud-sdk.js"></script>
+<script src="js/ai-cloud.js"></script>
+<script src="js/qa-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑神话：悟空 · 全流程攻略手册</title>
+<meta name="description" content="黑神话悟空全流程攻略：人物、Boss、地图、资源、支线、结局、配装一站式手册">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-ink"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+  <div class="brand">
+    <span class="brand-seal">悟</span>
+    <div>
+      <h1>黑神话：悟空</h1>
+      <p>天命人 · 全流程攻略手册</p>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="globalSearch" type="search" placeholder="搜索 Boss / 精魄 / 珍玩 / 土地庙 / 法术…" autocomplete="off">
+    <div id="searchResults" class="search-results" hidden></div>
+  </div>
+  <div class="topbar-right">
+    <button class="ghost-btn" id="progressBtn" title="查看收集进度">进度 <span id="progressPct">0%</span></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-group">
+      <div class="nav-title">启程</div>
+      <a class="nav-link" href="qa.html" style="color:var(--gold-2)">✦ AI 问答 · 资料溯源</a>
+      <a class="nav-link" href="#home" data-sec="home">首页总览</a>
+      <a class="nav-link" href="#basics" data-sec="basics">新手入门</a>
+      <a class="nav-link" href="#builds" data-sec="builds">流派配装</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">攻略主体</div>
+      <a class="nav-link" href="#npcs" data-sec="npcs">人物图鉴</a>
+      <a class="nav-link" href="#bosses" data-sec="bosses">Boss 攻略</a>
+      <a class="nav-link" href="#maps" data-sec="maps">地图与土地庙</a>
+      <a class="nav-link" href="#quests" data-sec="quests">支线与隐藏</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">资源大全</div>
+      <a class="nav-link" href="#resources" data-sec="resources">资源图鉴</a>
+      <a class="nav-link" href="#collectibles" data-sec="collectibles">全收集清单</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">终章</div>
+      <a class="nav-link" href="#endings" data-sec="endings">结局与周目</a>
+      <a class="nav-link" href="#achievements" data-sec="achievements">八十一难成就</a>
+      <a class="nav-link" href="#updates" data-sec="updates">版本与更新</a>
+    </div>
+    <div class="sidebar-foot">
+      <div class="progress-mini">
+        <div class="bar"><i id="progressBar"></i></div>
+        <div class="progress-text">收集进度 <b id="progressText">0 / 0</b></div>
+      </div>
+      <div class="foot-btns">
+        <button class="ghost-btn sm" id="exportBtn">导出进度</button>
+        <button class="ghost-btn sm" id="importBtn">导入</button>
+        <button class="ghost-btn sm danger" id="resetBtn">清空</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <p class="disclaimer">资料整理自游戏内数据与公开攻略资料，数值以游戏当前版本为准。</p>
+    </div>
+  </nav>
+
+  <main class="content" id="content">
+    <section id="home" class="section"></section>
+    <section id="basics" class="section" hidden></section>
+    <section id="builds" class="section" hidden></section>
+    <section id="npcs" class="section" hidden></section>
+    <section id="bosses" class="section" hidden></section>
+    <section id="maps" class="section" hidden></section>
+    <section id="quests" class="section" hidden></section>
+    <section id="resources" class="section" hidden></section>
+    <section id="collectibles" class="section" hidden></section>
+    <section id="endings" class="section" hidden></section>
+    <section id="achievements" class="section" hidden></section>
+    <section id="updates" class="section" hidden></section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="1" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script src="js/data-bosses.js"></script>
+<script src="js/data-maps.js"></script>
+<script src="js/data-npcs.js"></script>
+<script src="js/data-resources.js"></script>
+<script src="js/data-guides.js"></script>
+<script src="js/data-collectibles.js"></script>
+<script src="js/data-images.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ai-search.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/workbuddy-cloud-sdk.js"></script>
+<script src="js/ai-cloud.js"></script>
+</body>
+</html>
