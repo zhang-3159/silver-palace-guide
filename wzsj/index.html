@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王者荣耀世界 · 攻略全书（S2 剑心不灭）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0a0f1e; --bg2:#0f1730; --card:#151f3d; --card2:#1b2748; --line:#2a3863;
+  --gold:#e6c16c; --gold2:#f7e3a8; --cyan:#62d2e4; --red:#ff6f61; --green:#63d693;
+  --purple:#b18cff; --text:#e9edf8; --muted:#98a5c6; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(98,210,228,.10), transparent 60%),
+    radial-gradient(1000px 600px at 90% 0%, rgba(230,193,108,.12), transparent 55%),
+    var(--bg);
+  color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== 顶部导航（sticky，不用 fixed） ===== */
+header.top{
+  position:sticky; top:0; z-index:60;
+  background:rgba(10,15,30,.88); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand .logo{
+  width:38px;height:38px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,#e6c16c,#b8862f);color:#1a1305;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:19px;
+  box-shadow:0 4px 14px rgba(230,193,108,.35);
+}
+.brand h1{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.5px;line-height:1.2}
+.brand h1 span{color:var(--gold)}
+.brand p{font-size:11.5px;color:var(--muted);line-height:1.2}
+nav.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:none;background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:7px 12px;border-radius:9px;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;
+  transition:.18s;
+}
+nav.tabs button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+nav.tabs button.on{color:#1a1305;background:linear-gradient(135deg,#f1d48c,#d9a945);font-weight:700}
+.search{position:relative;min-width:210px}
+.search input{
+  width:100%;background:#0d1428;border:1px solid var(--line);color:var(--text);
+  padding:8px 12px;border-radius:9px;font-size:13.5px;font-family:inherit;outline:none;
+}
+.search input:focus{border-color:var(--gold)}
+.search .res{
+  position:absolute;right:0;left:0;top:calc(100% + 6px);background:#121a33;border:1px solid var(--line);
+  border-radius:10px;max-height:340px;overflow:auto;box-shadow:var(--shadow);display:none;z-index:80;
+}
+.search .res.show{display:block}
+.search .res div{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-size:13.5px}
+.search .res div:hover{background:rgba(230,193,108,.12)}
+.search .res small{display:block;color:var(--muted);font-size:12px}
+.search .res .tag{color:var(--gold);font-size:11.5px;margin-right:6px}
+
+/* ===== 主体 ===== */
+main{max-width:1200px;margin:0 auto;padding:22px 18px 80px}
+.view{display:none;animation:fade .28s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(135deg,rgba(27,39,72,.95),rgba(15,23,48,.92));
+  padding:30px 28px;box-shadow:var(--shadow);margin-bottom:22px;
+}
+.hero::after{
+  content:"世";position:absolute;right:-10px;bottom:-40px;font-family:var(--serif);font-weight:900;
+  font-size:220px;color:rgba(230,193,108,.07);line-height:1;pointer-events:none;
+}
+.hero .badge{display:inline-block;background:rgba(230,193,108,.16);border:1px solid rgba(230,193,108,.45);
+  color:var(--gold2);padding:4px 11px;border-radius:99px;font-size:12.5px;margin-bottom:12px}
+.hero h2{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.35;margin-bottom:10px}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);max-width:760px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{
+  background:linear-gradient(135deg,#f1d48c,#d9a945);color:#1a1305;border:none;font-weight:700;
+  padding:10px 18px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;
+}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+h3.sec{
+  font-family:var(--serif);font-size:21px;font-weight:700;margin:30px 0 12px;
+  display:flex;align-items:center;gap:10px;
+}
+h3.sec::before{content:"";width:4px;height:20px;border-radius:3px;background:linear-gradient(180deg,#f1d48c,#d9a945)}
+h3.sec small{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400}
+h4{font-size:16px;font-weight:700;margin:16px 0 8px;color:var(--gold2)}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+  transition:.18s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:rgba(230,193,108,.55);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card h5{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card p{color:var(--muted);font-size:14px}
+.card .k{color:var(--text)}
+.card.click{cursor:pointer}
+.thumb{
+  width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 22%;display:block;
+  border-radius:10px;margin-bottom:12px;background:#0d1428;border:1px solid rgba(255,255,255,.06);
+}
+.thumb.map{aspect-ratio:16/9;object-position:center 40%}
+.thumb.boss{aspect-ratio:16/9;object-position:center 30%;max-height:340px}
+.thumb.guide{aspect-ratio:16/9;object-position:center 30%;max-height:280px;margin:8px 0 12px}
+.modal .heroimg{
+  width:100%;max-height:360px;object-fit:cover;object-position:center 20%;border-radius:12px;
+  margin-bottom:14px;display:block;background:#0d1428;
+}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.pill.r-atk{color:#ffb37a;border-color:rgba(255,179,122,.45);background:rgba(255,179,122,.10)}
+.pill.r-def{color:#7cc4ff;border-color:rgba(124,196,255,.45);background:rgba(124,196,255,.10)}
+.pill.r-sup{color:#8ef0b4;border-color:rgba(142,240,180,.45);background:rgba(142,240,180,.10)}
+.pill.gold{color:var(--gold2);border-color:rgba(230,193,108,.5);background:rgba(230,193,108,.12)}
+.pill.free{color:#8ef0b4;border-color:rgba(142,240,180,.4)}
+.pill.pay{color:#ffb37a;border-color:rgba(255,179,122,.4)}
+
+.kv{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;font-size:14px;margin-top:8px}
+.kv dt{color:var(--muted)}
+.kv dd{color:var(--text)}
+
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+table th,table td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+table th{background:rgba(255,255,255,.05);color:var(--gold2);font-weight:600;white-space:nowrap}
+table tr:last-child td{border-bottom:none}
+table td span{color:var(--text)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+
+ul.bul{padding-left:20px;color:var(--muted)}
+ul.bul li{margin:5px 0}
+ul.bul li b{color:var(--text)}
+ol.steps{padding-left:22px;color:var(--muted)}
+ol.steps li{margin:7px 0}
+ol.steps li b{color:var(--text)}
+
+.note{
+  border-left:3px solid var(--gold);background:rgba(230,193,108,.08);
+  padding:12px 15px;border-radius:0 10px 10px 0;color:var(--muted);font-size:14px;margin:12px 0;
+}
+.note b{color:var(--gold2)}
+.note.warn{border-left-color:var(--red);background:rgba(255,111,97,.08)}
+.note.warn b{color:#ffb1a8}
+.note.tip{border-left-color:var(--cyan);background:rgba(98,210,228,.08)}
+.note.tip b{color:#a8ecf7}
+
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.filter button{
+  background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 13px;
+  border-radius:99px;cursor:pointer;font-size:13.5px;font-family:inherit;transition:.15s;
+}
+.filter button:hover{color:var(--text)}
+.filter button.on{background:rgba(230,193,108,.16);border-color:var(--gold);color:var(--gold2);font-weight:600}
+.filter .lbl{color:var(--muted);font-size:13px;align-self:center;margin-right:2px}
+
+.stars{color:var(--gold);letter-spacing:1px;font-size:13px}
+.hero-card .avatar{
+  width:46px;height:46px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:21px;color:#0a0f1e;
+}
+.hero-card .top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.hero-card .meta{font-size:12.5px;color:var(--muted)}
+
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.acc>.hd{
+  padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-weight:600;font-size:15.5px;user-select:none;
+}
+.acc>.hd:hover{background:rgba(255,255,255,.03)}
+.acc>.hd .arrow{margin-left:auto;color:var(--muted);transition:.2s;font-size:13px}
+.acc.open>.hd .arrow{transform:rotate(90deg);color:var(--gold)}
+.acc>.bd{display:none;padding:0 16px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.acc.open>.bd{display:block}
+
+.check{list-style:none;padding:0}
+.check li{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;background:var(--card);cursor:pointer;font-size:14px;
+}
+.check li.done{opacity:.55}
+.check li.done .txt{text-decoration:line-through}
+.check li .box{
+  width:18px;height:18px;border-radius:5px;border:1.5px solid var(--muted);flex:none;margin-top:3px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#0a0f1e;
+}
+.check li.done .box{background:var(--green);border-color:var(--green)}
+.check li .txt{color:var(--text)}
+.check li small{display:block;color:var(--muted);font-size:12.5px}
+.progress{height:8px;border-radius:99px;background:#0d1428;border:1px solid var(--line);overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#63d693,#e6c16c);width:0;transition:.3s}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(4,7,16,.72);backdrop-filter:blur(4px);display:none;z-index:120;padding:24px}
+.mask.show{display:flex;align-items:flex-start;justify-content:center}
+.modal{
+  background:var(--bg2);border:1px solid var(--line);border-radius:16px;max-width:880px;width:100%;
+  max-height:86vh;overflow:auto;padding:22px 24px;box-shadow:var(--shadow);margin-top:20px;
+}
+.modal .close{position:sticky;top:0;float:right;background:var(--card);border:1px solid var(--line);color:var(--text);
+  width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:17px;z-index:2}
+.modal h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.modal .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.modal h6{font-size:14px;color:var(--gold2);margin:16px 0 6px;font-weight:700;letter-spacing:.5px}
+
+.skill{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+.skill b{color:var(--text);font-size:14.5px}
+.skill .key{
+  display:inline-block;min-width:22px;text-align:center;background:#0d1428;border:1px solid var(--line);
+  border-radius:6px;padding:0 6px;font-size:12px;color:var(--gold2);margin-right:6px;font-family:var(--sans);
+}
+.skill p{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+footer{
+  border-top:1px solid var(--line);margin-top:40px;padding:22px 18px;color:var(--muted);font-size:13px;text-align:center;
+}
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(21,31,61,.92);color:var(--gold2);font-size:18px;cursor:pointer;display:none;z-index:90;
+}
+#toTop.show{display:block}
+
+@media (max-width:720px){
+  .hero{padding:22px 18px}
+  .hero h2{font-size:23px}
+  .brand p{display:none}
+  main{padding:16px 12px 70px}
+  .search{min-width:100%;order:9}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand" onclick="go('home')">
+      <div class="logo">世</div>
+      <div>
+        <h1>王者荣耀世界 · <span>攻略全书</span></h1>
+        <p>S2「剑心不灭」现行版本 · 2026 年 12 月整理</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="search">
+      <input id="q" type="text" placeholder="搜索英雄 / Boss / 地图 / 资源…" autocomplete="off">
+      <div class="res" id="qres"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-basics"></section>
+  <section class="view" id="v-heroes"></section>
+  <section class="view" id="v-team"></section>
+  <section class="view" id="v-spirit"></section>
+  <section class="view" id="v-boss"></section>
+  <section class="view" id="v-wild"></section>
+  <section class="view" id="v-map"></section>
+  <section class="view" id="v-resource"></section>
+  <section class="view" id="v-collect"></section>
+  <section class="view" id="v-homestead"></section>
+  <section class="view" id="v-dungeon"></section>
+  <section class="view" id="v-pvp"></section>
+  <section class="view" id="v-pay"></section>
+  <section class="view" id="v-glossary"></section>
+  <section class="view" id="v-faq"></section>
+</main>
+
+<footer>
+  <p>本攻略依据《王者荣耀世界》官网公告、版本更新说明与公开玩家攻略整理，覆盖 S2 赛季「剑心不灭」（2026-12-03 开服）现行机制。</p>
+  <p style="margin-top:6px">游戏数值与活动随版本调整，具体请以游戏内实际显示为准 · 本页仅供学习交流，与腾讯官方无关</p>
+</footer>
+
+<div class="mask" id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ============ 基础数据 ============ */
+const VIEWS = [
+  {id:"home",    name:"首页总览"},
+  {id:"basics",  name:"新手入门"},
+  {id:"heroes",  name:"共鸣英雄"},
+  {id:"team",    name:"共流与配队"},
+  {id:"spirit",  name:"唤灵装备"},
+  {id:"boss",    name:"Boss 攻略"},
+  {id:"wild",    name:"野外强敌"},
+  {id:"map",     name:"地图探索"},
+  {id:"resource",name:"资源养成"},
+  {id:"collect", name:"收集成就"},
+  {id:"homestead",name:"家园生活"},
+  {id:"dungeon", name:"副本玩法"},
+  {id:"pvp",     name:"竞技PVP"},
+  {id:"pay",     name:"付费外观"},
+  {id:"glossary",name:"术语速查"},
+  {id:"faq",     name:"避坑问答"}
+];
+
+const ROLE = {
+  atk:{label:"强攻", cls:"r-atk", desc:"伤害核心，负责在安全环境下把输出打满"},
+  def:{label:"对抗", cls:"r-def", desc:"前排承伤、格挡反制、快速削韧破势"},
+  sup:{label:"辅助", cls:"r-sup", desc:"治疗护盾、增伤控场、延长输出窗口"}
+};
+
+/* ============ 共鸣英雄 ============ */
+const HEROES = [
+{
+  id:"yuanliu", name:"元流之子", title:"原初之流", role:"atk", sub:"近战全能 · 轮/枪/锤三形态",
+  obtain:"创号即有（主角）", obtainTag:"free", diff:1, color:"#7fd4ff",
+  kw:"主角 元流之子 原初之流 三形态 轮 枪 锤 碎裂 零氪",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"最多四段连斩；蓄力为横扫。命流处决后或完美闪避后，下一次普攻变为强化普攻。流脉激活时可向前突进再闪回。"},
+    {k:"一技能", n:"流转轮", d:"命中敌人后再按一次可后撤、造成伤害并恢复生命——轮形态主打续航拉扯。"},
+    {k:"二技能", n:"流冲枪", d:"突刺造成伤害；目标累计受击 10 次后进入“碎裂”状态，元流对其伤害提升（流脉第十层【玉璧破碎】可把碎裂延长到 16 秒、额外伤害提升到 50%）。再按一次可挑飞目标。"},
+    {k:"三技能", n:"流旋锤", d:"锤击造成范围伤害，再按一次追加一击——锤形态主打 AOE 爆发。"},
+    {k:"绝技", n:"原初巡流破", d:"向前大范围斩击。S2 调整后施放时可朝目标转向，命中范围扩大。"}
+  ],
+  combo:"枪突进挂碎裂 → 轮拉扯回血 → 锤 AOE 清场 → 绝技收尾；群怪时先让共流聚怪再进圈打。",
+  tips:[
+    "S2 已缩短一、三技能冷却并提高处决触发频率，循环更顺，是当前最稳的零氪主 C。",
+    "碎裂是元流的核心增伤来源，打 Boss 时先把碎裂挂上再开爆发。",
+    "三形态可随时切换：轮=续航、枪=突进控制、锤=范围爆发。"
+  ],
+  pair:"共流位推荐西施（聚怪增伤+治疗）、龙牙（破甲+暴击）、王昭君（护盾冰冻）。"
+},
+{
+  id:"kai", name:"铠", title:"破灭刃锋", role:"def", sub:"重装战士 · 格挡反击",
+  obtain:"首日活动免费领取 / 新手初始可选", obtainTag:"free", diff:1, color:"#6aa8ff",
+  kw:"铠 破灭刃锋 对抗 格挡 招架 魔铠 虎贲 开荒",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"常态最多四段斩击，魔铠形态下为三段；蓄力可挑飞敌人。完美闪避后下一次普攻强化。"},
+    {k:"一技能", n:"回旋之刃", d:"掷出回旋飞刃造成伤害，飞刃弹回时恢复生命。"},
+    {k:"二技能", n:"极刃风暴", d:"向前突进造成两段伤害，并强化下一次普攻（极刃一击）；命中后获得“利刃激涌”。"},
+    {k:"三技能", n:"锋刃相抵", d:"进入 0.5 秒招架姿态，挡下攻击并返还刀刃；招架成功后可接“锋刃反击”造成两段伤害。S2 起招架判定扩大，且未招架成功时冷却缩短为 0.5 秒。"},
+    {k:"绝技", n:"不灭魔躯", d:"进入魔铠形态，获得霸体并大幅提升伤害与防御。"}
+  ],
+  combo:"看到红光 → 锋刃相抵招架 → 锋刃反击 → 极刃风暴 → 开魔铠站场破韧。",
+  tips:[
+    "凝武【虎贲】：招架成功后叠流技强度，最多 3 层共 24%，持续 20 秒。",
+    "开荒期最稳的前排：能抗、能破红、还能自己打伤害，容错极高。",
+    "S2 团本里对抗位要主动吃机制、给队友开窗口，别只顾自己输出。"
+  ],
+  pair:"共流位推荐西施（聚怪+治疗）、王昭君（护盾+冰冻）、鲁班大师（爆伤加成）。"
+},
+{
+  id:"mulan", name:"花木兰", title:"巡守者之刃", role:"def", sub:"轻重剑双形态 · 高上限",
+  obtain:"晶珀商城 3980", obtainTag:"pay", diff:3, color:"#ff8f7a",
+  kw:"花木兰 轻剑 重剑 双形态 霸体 破红 巡守者之刃",
+  skills:[
+    {k:"轻剑·普攻", n:"普通攻击", d:"最多五段轻剑连斩，每段积累“迅烈之意”；蓄力可挑飞。"},
+    {k:"轻剑·一技能", n:"空裂斩", d:"旋转前冲造成多段破甲伤害，再按可腾空追加轮斩。"},
+    {k:"轻剑·二技能", n:"旋舞之华", d:"掷出轻剑环绕敌人造成持续伤害，再按可回到剑的位置并打出破甲追击。"},
+    {k:"轻剑·三技能", n:"绽放刀锋", d:"立即切换为重剑形态，劈砍周围敌人，并可反制红光攻击。"},
+    {k:"重剑·一技能", n:"苍破斩 · 苍破霸袭", d:"蓄力前冲后接重斩，蓄力期间拥有霸体；蓄满会消耗苍破印记追加一击。"},
+    {k:"重剑·二技能", n:"迅烈之华", d:"消耗迅烈之意打出多段连击并获得苍破印记，全程霸体且减伤提升。"},
+    {k:"重剑·三技能", n:"绽刃锋", d:"切回轻剑形态，伤害周围敌人并恢复迅烈之意。"},
+    {k:"绝技", n:"巡守者之刃", d:"挑飞敌人后重剑连续破甲斩击，可反制红光攻击。"}
+  ],
+  combo:"轻剑五段攒迅烈之意 → 绽放刀锋切重剑 → 苍破斩蓄力 → 迅烈之华 → 绝技收割。",
+  tips:[
+    "9 月 3 日加强：【龙战于野】爆伤每层 10%→12%（最高 48%），持续 8→12 秒；【见龙卸甲】暴击率 15%→18%。",
+    "全程霸体 + 化解格挡，破红能力极强，但双形态切换很吃手法。",
+    "想秀操作、打高难 Boss 的首选对抗位。"
+  ],
+  pair:"共流位推荐孙膑（时缓延长破势窗口）、西施（聚怪+增伤让重剑 AOE 吃满）。"
+},
+{
+  id:"lengchun", name:"冷春", title:"绯瞳刃舞", role:"def", sub:"医师 / 魔刹双形态 · 刺客型对抗",
+  obtain:"晶珀商城 3980", obtainTag:"pay", diff:3, color:"#ff6f91",
+  kw:"冷春 绯瞳刃舞 医师 魔刹 血刃 控血",
+  skills:[
+    {k:"医师·一技能", n:"暗影冲刺", d:"向前突进，进入魔刹形态，并向第一个命中的目标植入血刃。"},
+    {k:"医师·二技能", n:"幻影连击", d:"旋转穿过周围敌人造成伤害。"},
+    {k:"医师·三技能", n:"医者仁心", d:"按已损生命比例恢复生命；医师形态下普攻与幻影连击命中可减少该技能 1 秒冷却。"},
+    {k:"魔刹·普攻", n:"普通攻击", d:"六段前冲连击，第六段或完美闪避后下一次普攻变为魔刹连击；蓄力可后撤挑飞并触发闪避。"},
+    {k:"魔刹·一技能", n:"脱离", d:"退出魔刹形态。"},
+    {k:"魔刹·二技能", n:"血色旋风", d:"以血鞭攻击周围敌人并施加“创伤”；攻击带创伤的目标提升追击率。"},
+    {k:"魔刹·三技能", n:"刺骨血刃", d:"掷出穿刺血刃并拉向目标；若目标体内已有血刃，攻击会为其充能，充满后拔刀造成伤害。"},
+    {k:"绝技", n:"血宴", d:"进入魔刹形态，在周围爆发大片血刺造成伤害。"}
+  ],
+  combo:"魔刹形态打满乱舞 → 血刃充能后拔刀 → 血线危险时切医师形态用医者仁心回血 → 再切回魔刹。",
+  tips:[
+    "9 月 3 日加强：魔刹连击乱舞系数 29%×6→33%×6，终结 22%×12→35%×12，输出质变。",
+    "魔刹形态持续掉血换输出，需要控血线；配王昭君的护盾+治疗正好抵消代价。",
+    "全游戏手法要求最高的对抗之一，新手慎入。"
+  ],
+  pair:"共流位强烈推荐王昭君（护盾治疗抵消掉血），其次孙膑。"
+},
+{
+  id:"yao", name:"东方曜", title:"星辰之子", role:"atk", sub:"高机动近战 · 浮空连击",
+  obtain:"主线免费解锁（第一章后）", obtainTag:"free", diff:2, color:"#8fd3ff",
+  kw:"东方曜 星辰之子 浮空 星辰之力 星削 星河破裂 机动",
+  skills:[
+    {k:"被动", n:"星辰之力", d:"每次释放技能叠一层星辰之力，叠满三层后技能强化（强化技能无视冷却）。浮空状态下提供 20% 暴击率，并按每秒 10% 累积暴伤（最高 40%）。"},
+    {k:"普攻", n:"碎星式", d:"地面与空中两套碎星式，S2 起攻击距离与范围扩大，更容易命中。"},
+    {k:"技能", n:"星削", d:"为敌人附加星削状态，命中后提供增伤。"},
+    {k:"绝技", n:"星河破裂", d:"高爆发终结技，S2 优化了表现与性能。"}
+  ],
+  combo:"三技能叠满星辰之力 → 保持浮空打暴击 → 星削挂增伤 → 绝技星河破裂收尾。",
+  tips:[
+    "浮空被动是核心：20% 暴击率 + 最高 40% 暴伤，务必维持浮空。",
+    "配鲁班大师可把暴伤线喂满；配西施则靠法阵持续伤害刷新连击资源。",
+    "中期发力、地形越复杂越强，适合喜欢位移操作的玩家。"
+  ],
+  pair:"共流位推荐鲁班大师（暴击爆伤闭环）、西施（刷新连击资源+治疗）。"
+},
+{
+  id:"jialuo", name:"伽罗", title:"破魔之箭", role:"atk", sub:"远程爆发射手 · 长短弓双姿态",
+  obtain:"新手初始可选 / 战令 / S2 起免费返还", obtainTag:"free", diff:1, color:"#ffd27a",
+  kw:"伽罗 破魔之箭 远程 射手 长弓 渡灵箭 瞬华连射 纯净之域",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"连续射击造成伤害；完美闪避或施放静默之箭后强化下一次普攻。短弓姿态下强化普攻额外获得一支渡灵箭。蓄力进入精准瞄准，伤害提升。"},
+    {k:"一技能", n:"渡灵之箭", d:"进入长弓姿态，普攻变为渡灵射击：消耗渡灵箭造成伤害，持续射击会提升射速，暴击时追加追魔箭。"},
+    {k:"二技能", n:"静默之箭", d:"射出静默之箭造成伤害并击退、浮空敌人；施放时获得两支渡灵箭，下一次普攻变为瞬华连射。"},
+    {k:"三技能", n:"纯净之域", d:"施放时挑飞领域内浮空敌人；伽罗在领域内暴击率提升，可再次施放收起领域。S2 冷却调整为 25 秒。"},
+    {k:"绝技", n:"千窟神箭", d:"射出千窟神箭造成巨额伤害，S2 起施放后获得 5 支渡灵箭。"}
+  ],
+  combo:"静默之箭挂浮空+渡灵箭 → 普攻第四段接瞬华连射 → 纯净之域内站桩暴击 → 绝技补渡灵箭继续倾泻。",
+  tips:[
+    "凝武【澄明弓】：长弓状态下无视防御比例调整为 25%。",
+    "9 月 3 日新增“普攻第四段后可接瞬华连射”并提升其 16% 伤害，长线循环明显变强。",
+    "远程输出环境好、破势后爆发极高，是最稳的射手主 C；配鲁班大师组成暴击爆伤闭环。"
+  ],
+  pair:"共流位推荐鲁班大师（爆伤）、王昭君（护盾+冰冻创造站桩环境）、孙膑（时停抢输出）。"
+},
+{
+  id:"mengya", name:"蒙犽", title:"烈炮小子", role:"atk", sub:"远程群伤 · 僚机炮台",
+  obtain:"主线免费解锁", obtainTag:"free", diff:2, color:"#ffb86b",
+  kw:"蒙犽 烈炮小子 群伤 僚机 榴弹 清怪 射手",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"双弹药机制，配合僚机常驻炮台持续压制；S2 优化了自动蓄力普攻与绝技可移动的问题。"},
+    {k:"技能", n:"火力压制 / 榴弹", d:"榴弹造成范围伤害，僚机标记目标后集火；换弹、标记与榴弹时机都吃操作。"},
+    {k:"绝技", n:"烈炮爆发", d:"重炮扫射、弹幕爆炸，远程压制感极强。"}
+  ],
+  combo:"僚机标记 → 榴弹 AOE 清杂 → 火力压制持续倾泻 → 绝技弹幕收尾。",
+  tips:[
+    "清怪效率全游戏第一梯队，刷副本、清小怪首选。",
+    "身板脆、无自保，需要共流位补护盾或治疗（王昭君最搭）。",
+    "上限依赖精细操作，高难本表现不如孙尚香、伽罗稳定。"
+  ],
+  pair:"共流位推荐王昭君（护盾+冰冻）、西施（聚怪让榴弹吃满）。"
+},
+{
+  id:"shangxiang", name:"孙尚香", title:"千金重弩", role:"atk", sub:"灼流射手 · 持续炮击",
+  obtain:"S1 赛季共鸣", obtainTag:"pay", diff:2, color:"#ff9d5c",
+  kw:"孙尚香 千金重弩 射手 红莲 炮击 穿透 灼流",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"射击造成伤害；完美闪避后下一次普攻强化、获得突袭并恢复体力。蓄力可对目标持续射击。"},
+    {k:"一技能", n:"活力突袭", d:"跃起攻击造成伤害；使用后，强化射击命中可恢复体力。"},
+    {k:"二技能", n:"红莲爆弹", d:"掷出爆弹造成伤害并施加红莲状态；若未命中或目标被击败，返还大部分冷却。红莲期间该技能变为“战场爆弹”，留下伤害领域，重弩在领域内引爆会触发冲击波。"},
+    {k:"三技能", n:"究极弩炮", d:"射出弩炮造成高额伤害；红莲期间压力槽充满或重弩耗尽时可施放“千金之怒”：弩炮加追踪弹，追踪弹数量随压力槽增加。"},
+    {k:"绝技", n:"千金破阵弩", d:"轰炸目标区域造成高额伤害并回满活力。"}
+  ],
+  combo:"红莲爆弹挂状态 → 活力突袭调整站位 → 究极弩炮进炮击模式持续倾泻 → 绝技收割。",
+  tips:[
+    "红莲自带减防（可穿透约 400 防御），再叠鲁班大师的爆伤属于独立乘区。",
+    "翻滚带无敌帧，自保能力在射手里算好的。",
+    "多段持续伤害最吃爆伤加成，配鲁班大师是经典 T0 组合。"
+  ],
+  pair:"共流位推荐鲁班大师（多段伤害最强挂件）、龙牙（暴击率+破甲）。"
+},
+{
+  id:"libai", name:"李白", title:"青莲剑仙", role:"atk", sub:"强攻刺客 · 剑气与诗意双资源",
+  obtain:"S2 赛季战令 / 赛季获取", obtainTag:"pay", diff:2, color:"#9fe8ff",
+  kw:"李白 青莲剑仙 刺客 将进酒 神来之笔 青莲剑歌 剑气 诗意 残影 对影成三人 五岳倒为轻",
+  skills:[
+    {k:"一技能", n:"将进酒（三段）", d:"共三段突进，每段释放后都能衔接特殊普攻积攒剑气。"},
+    {k:"二技能", n:"神来之笔", d:"为敌人附加“落笔”状态，通过后续攻击积累诗意值。"},
+    {k:"绝技", n:"青莲剑歌", d:"消耗剑气打出高额范围伤害。"},
+    {k:"触发技", n:"触发技", d:"由诗意值触发，释放后又能补充剑气——与一、二技能形成互相衔接的输出循环。"}
+  ],
+  combo:"一技能三段突进并穿插特殊普攻攒剑气 → 二技能挂落笔叠诗意 → 触发技补剑气 → 绝技青莲剑歌爆发。",
+  tips:[
+    "流相为「疾」，起剑干净、收招从容：用短促预备和瞬时爆发替代长蓄势，把醉剑的迟缓感放在收招。",
+    "两套流脉可选：【对影成三人】卡“醉月剑”一、二式节点触发残影追击（上限高、吃卡点）；【五岳倒为轻】在残影存续期间多次释放青莲剑歌叠加攻击力（吃资源管理）。",
+    "玩法逻辑与《王者荣耀》一脉相承（1A1A 攒剑气再放大），老玩家上手极快。"
+  ],
+  pair:"共流位推荐西施（聚怪+增伤+治疗）、龙牙（暴击率+破甲）。"
+},
+{
+  id:"feihan", name:"妃寒", title:"唤雪兔灵", role:"atk", sub:"凝流法师 · 近乎全自动",
+  obtain:"赛季 / 商城获取（以游戏内为准）", obtainTag:"pay", diff:1, color:"#a8e6ff",
+  kw:"妃寒 唤雪兔灵 法师 凝流 自动闪避 无限子弹 破刃",
+  skills:[
+    {k:"被动", n:"凝流术式", d:"技能几乎全自动施法，被动提供极高移速，并每 45 秒自动触发一次闪避。"},
+    {k:"绝技", n:"极寒倾泻", d:"绝技后 8 秒内无限子弹，可无脑倾泻；破刃（削韧）速度极快。"},
+    {k:"其他", n:"二技能 / 绝技", d:"S2 对二技能与绝技的表现与数值做了优化。"}
+  ],
+  combo:"先手挂冰 → 绝技进无限子弹窗口 → 站桩倾泻；配合共流冰冻/护盾可近乎无脑输出。",
+  tips:[
+    "技能型法师身板偏脆，需要共流位提供护盾或控制。",
+    "与王昭君一冰一凝、属性契合，是攻守闭环最完整的强攻+支援组合之一。",
+    "破刃极快，打 Boss 时可配合队友快速进破势。"
+  ],
+  pair:"共流位推荐王昭君（冰冻控场+护盾）、龙牙（暴击率+破甲）。"
+},
+{
+  id:"xishi", name:"西施", title:"幻纱之灵", role:"sup", sub:"聚怪增伤 + 治疗 · 零氪万金油",
+  obtain:"主线免费解锁（第一章）", obtainTag:"free", diff:1, color:"#8ef0b4",
+  kw:"西施 幻纱之灵 辅助 聚怪 法阵 增伤 治疗 零氪",
+  skills:[
+    {k:"一技能", n:"纱缚之印（法阵）", d:"施放后需通过普攻为法阵充能，充能满溢后可再次启动法阵牵引法球；法阵存在期间普攻充能会生成法球。"},
+    {k:"被动", n:"法阵增益", d:"法阵内队友获得攻击加成；流脉第四层增益范围不再局限于法阵内。"},
+    {k:"治疗", n:"法阵 / 绝技治疗", d:"治疗效果默认仅对自身生效，选择【奇技·守望】时同时对友方生效；绝技新增治疗效果。"},
+    {k:"流脉", n:"袅袅回波 / 生生不息", d:"流脉第八层新增：分别提升法阵充能速度、充能时生成的法球数量。"}
+  ],
+  combo:"先放聚怪增伤圈 → 切主 C 进阵输出 → 普攻为法阵充能 → 充能满再启动牵引法球。",
+  tips:[
+    "零氪首选辅助：聚怪 + 增伤 + 治疗三合一，适配几乎所有近战主 C。",
+    "S2 起辅助必须站到前台，西施的团队治疗能力被显著强化。",
+    "流脉第十、十二层的生效条件不再要求西施处于后台，组队价值更高。"
+  ],
+  pair:"主共鸣配元流之子、铠、花木兰、东方曜、李白等近战/爆发主 C 都很稳。"
+},
+{
+  id:"zhaojun", name:"王昭君", title:"冰雪之华", role:"sup", sub:"冰系控场 + 全队护盾",
+  obtain:"晶珀商城 3980 / 4 月 17 日活动曾赠送", obtainTag:"pay", diff:1, color:"#9fd8ff",
+  kw:"王昭君 冰雪之华 辅助 冰冻 护盾 治疗 控场 T0",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"凝聚并射出冰晶造成伤害；蓄力消耗额外冰晶提高伤害。完美闪避后下一次普攻附带冰伤。被动：消耗冰晶时可恢复生命。"},
+    {k:"一技能", n:"凋零冰晶", d:"对目标区域造成伤害；蓄力消耗冰晶可同时提升伤害与范围。"},
+    {k:"二技能", n:"黯珀寒霜", d:"伤害并冻结目标区域敌人；蓄力消耗冰晶可延长冻结与染霜时间。"},
+    {k:"三技能", n:"冰霜护体", d:"生成持续 15 秒的冰霜护盾（冷却 10 秒），重复施加可重置持续时间，护盾值上限为持有者最大生命的 50%；选择【奇技·守望】时同时为附近友方施加护盾。"},
+    {k:"绝技", n:"凛冬已至", d:"释放持续寒霜风暴伤害范围内敌人；施放后立即获得护盾，处于极寒领域内可周期性获得护盾，伤害改为按固定间隔结算。"}
+  ],
+  combo:"标准连招：1 技能减速 → 2 技能冻结 → 3 技能护盾 → 绝技爆发；冻结后让主 C 站桩输出。",
+  tips:[
+    "护盾量在多数副本里是溢出的，属于“兜底型”辅助，适配所有阵容。",
+    "狂暴猩红神兽有个技巧：护盾若未被打破，切回该角色时会额外触发一个龙卷风。",
+    "与冷春是机制完美互补（冷春掉血换输出，昭君护盾+治疗抵消代价）。"
+  ],
+  pair:"主共鸣配妃寒、冷春、蒙犽、伽罗等需要站桩环境的角色。"
+},
+{
+  id:"sunbin", name:"孙膑", title:"逆流之时", role:"sup", sub:"时缓延长破势 · 时空炸弹",
+  obtain:"晶珀商城 3980", obtainTag:"pay", diff:2, color:"#c7a6ff",
+  kw:"孙膑 逆流之时 辅助 时停 时缓 炸弹 破势 延长",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"普攻第四段、蓄力普攻或完美闪避反击命中时，使三技能冷却减少 2 秒（每次冷却期间各可触发 1 次）。"},
+    {k:"一技能", n:"时空炸弹", d:"为敌人附着爆弹，引爆前敌人受到的伤害越多、爆炸伤害越高；命中附着爆弹的敌人可恢复自身生命（每枚最多触发 2 次、每 2 秒 1 次）。"},
+    {k:"二技能", n:"时之波动", d:"立即恢复生命并进入 7 秒波动状态，状态结束时按期间所受伤害的一定比例恢复生命；选【奇技·守望】时对友方生效。"},
+    {k:"三技能", n:"时空连珠", d:"时空之力每次命中敌人，使绝技冷却减少 0.2 秒。"},
+    {k:"绝技", n:"时缓", d:"使敌人进入缓速状态 2 秒（守望 5 秒），可大幅延长 Boss 破势（破防）时间。"}
+  ],
+  combo:"先挂时空炸弹 → 队友打满伤害 → 绝技时缓延长破势窗口 → 全队爆发。",
+  tips:[
+    "时缓是独一份的机制：把破防时间拉长，等于把主 C 的爆发窗口成倍放大。",
+    "S2 优化了闪避与反击的衔接手感，修复空中/跳跃无法闪避的问题。",
+    "后期高难副本必备的功能型辅助。"
+  ],
+  pair:"主共鸣配花木兰（破红强+爆发）、伽罗（时停抢输出）等。"
+},
+{
+  id:"luban", name:"鲁班大师", title:"神匠", role:"sup", sub:"爆伤加成 + 聚怪 + 护盾",
+  obtain:"晶珀商城 3980", obtainTag:"pay", diff:2, color:"#ffd86b",
+  kw:"鲁班大师 神匠 辅助 爆伤 聚怪 护盾 鲁班五号 八号",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"指挥机械翼连续攻击；蓄力可令机械翼向前方射击。完美闪避或蓄能震击后，下一次普攻变为激光震击。被动可叠盾并提升物攻。"},
+    {k:"一技能", n:"蓄能震击", d:"在目标前部署鲁班五号造成伤害，并把普攻强化为激光震击。"},
+    {k:"二技能", n:"助推跳跃", d:"蓄力后跃至指定位置造成伤害，并进入机械翼阵：强化普攻变为机械翼连击；再次施放可令机械翼飞向鲁班五号造成伤害（飓风突袭可聚怪）。"},
+    {k:"三技能", n:"电能链接", d:"在场上释放六道电弧；施放蓄能震击会让鲁班五号进入蓄能状态，期间鲁班大师暴击伤害提升。"},
+    {k:"绝技", n:"机械指令", d:"八号能量未满时，召唤鲁班五号进行空中压制并获得护盾；能量满时改为“八号降临”，召唤并驾驶鲁班八号获得护盾。"}
+  ],
+  combo:"蓄能震击放五号 → 助推跳跃聚怪 → 电能链接挂爆伤 → 绝技召唤八号站场。",
+  tips:[
+    "高额爆伤/双爆加成，是所有多段伤害英雄的最强挂件。",
+    "S2 调整：流脉第二层由护盾改为回血，且取消触发次数限制；绝技护盾不再与自身生命挂钩。",
+    "有盾有拐有伤害，适配几乎所有输出位。"
+  ],
+  pair:"主共鸣配孙尚香、伽罗、东方曜等多段/暴击型主 C 最强。"
+},
+{
+  id:"longya", name:"龙牙", title:"淬焰锻匠", role:"sup", sub:"战士辅助 · 破甲 + 暴击 + 副 C",
+  obtain:"S1 赛季共鸣", obtainTag:"pay", diff:2, color:"#ff9f6b",
+  kw:"龙牙 淬焰锻匠 战士辅助 破甲 暴击 熔铸 灼流 副C",
+  skills:[
+    {k:"普攻", n:"普通攻击", d:"每次普攻可使一技能冷却减少 1 秒。"},
+    {k:"一技能", n:"熔炉爆燃", d:"三技能施放后，一技能可通过触发熔炉爆炸充能；充能满溢后可施放强化一技能（效果等同原共流技）。"},
+    {k:"三技能", n:"熔铸", d:"破甲约 16% 且覆盖 40 秒，暴击率提升至 20%；新增治疗可回复自身生命，选【奇技·守望】后同步作用于队友。"},
+    {k:"绝技", n:"淬焰绝技", d:"新增治疗效果；破甲与熔铸默认仅对自身生效，选【奇技·守望】后可扩展为对友方生效。"}
+  ],
+  combo:"三技能挂破甲+熔铸 → 一技能充能 → 强化一技能打熔炉爆炸 → 普攻减冷却循环。",
+  tips:[
+    "半 C 半辅：既是增伤挂件，也是能补伤害的第二输出点。",
+    "给主 C 提供 20% 暴击率 + 40 秒长覆盖破甲，妃寒、孙尚香这类吃暴击的主 C 最搭。",
+    "流脉第六层【炉温骤升】的灼流增强已改为全流增强。"
+  ],
+  pair:"主共鸣配妃寒、孙尚香、李白等吃暴击/破甲的主 C。"
+}
+];
+
+/* ============ 配队 ============ */
+const TEAMS = {
+  rules:[
+    {t:"S2 现行框架：主共鸣 + 共流", d:"S2 起取消“双共鸣随时切换”，改为单共鸣站场 + 共流援护。战前自选一名共鸣作为共流，战斗中充能后释放共流技（护盾、治疗、增伤、削韧等），放完继续操作主角色，不再来回切人。"},
+    {t:"共流解锁与养成", d:"元流等级 20 级开启共流；手环等级 50 级解锁共流进阶。解锁需消耗共流解锁道具（王者之路或朝闻道商店获取），之后可持续进阶培养，共流技等级随元流等级同步成长，共流天赋盘可激活属性点、技能点与天赋点。"},
+    {t:"定位分工更清晰", d:"强攻打伤害、对抗扛线破招、辅助稳住血线与增益。辅助必须站到前台（S2 已强化西施、昭君、龙牙、孙膑、鲁班的治疗与保护能力）。"},
+    {t:"30 级前定好两个角色", d:"30 级后流脉进阶要用周本限量产出的稀有材料（芳春素流、霹雳惊流），两名角色的材料需求冲突会卡进度；开荒期资源集中给主 C + 一个共流位。"},
+    {t:"注意旧攻略时效", d:"S1 及更早的“双共鸣配队榜”“切人循环”“能量竞争”内容在 S2 已不适用；本页配队均按 S2 单共鸣 + 共流口径整理。"}
+  ],
+  list:[
+    {tier:"T0", main:"伽罗", sub:"鲁班大师", tag:"暴击爆伤闭环", d:"伽罗自带暴击天赋 + 鲁班高额爆伤，形成完整“暴击—爆伤”乘区；长弓无视防御 25% 进一步放大。远程安全输出，适配多场景。"},
+    {tier:"T0", main:"孙尚香", sub:"鲁班大师", tag:"多段伤害最强挂件", d:"孙尚香炮击模式是多段持续伤害，每段都吃满鲁班爆伤；红莲减防再叠一层乘区，输出曲线平滑且高。"},
+    {tier:"T0", main:"妃寒", sub:"王昭君", tag:"一冰一凝 · 攻守闭环", d:"昭君冰冻控场 + 护盾为妃寒创造近乎完美的站桩环境，妃寒绝技 8 秒无限子弹可无脑倾泻，护盾兜住法师身板脆的短板。"},
+    {tier:"T0", main:"元流之子", sub:"西施", tag:"零氪神队 · 全免费", d:"西施先放聚怪增伤圈，元流进阵近战输出全程吃满加成；碎裂增伤（30%～50%）与法阵增伤叠乘，两人都带回血，续航生存拉满。"},
+    {tier:"T0", main:"铠", sub:"西施", tag:"最稳前排 + 最强增伤", d:"西施把怪聚到一处，铠的格挡反击与流技 AOE 收益最大化，还能给铠回血保站场；对抗位最稳前排 + 增伤辅助，攻守协同完美。"},
+    {tier:"T0", main:"花木兰", sub:"孙膑", tag:"破防延长 + 爆发收割", d:"花木兰破红破防能力强，孙膑的时缓把破防时间拉长，等于把爆发窗口成倍放大，配合默契的队伍价值极高。"},
+    {tier:"T0", main:"冷春", sub:"王昭君", tag:"机制完美互补", d:"冷春魔刹形态持续掉血换输出，昭君护盾 + 治疗正好抵消掉血代价；冰冻控场配合冷春破红，输出与保命闭环。"},
+    {tier:"T0", main:"李白", sub:"西施 / 龙牙", tag:"S2 新贵", d:"李白吃剑气与诗意双资源循环，西施提供聚怪增伤与治疗、龙牙提供 20% 暴击率与 40 秒破甲，都能让青莲剑歌的爆发吃满。"},
+    {tier:"T1", main:"东方曜", sub:"鲁班大师 / 西施", tag:"上限高、吃手法", d:"曜浮空被动自带 20% 暴击率 + 最高 40% 暴伤，鲁班把暴伤线喂到顶；西施则靠法阵持续伤害刷新连击资源。强度兑现看操作稳定性。"},
+    {tier:"T1", main:"蒙犽", sub:"王昭君", tag:"清杂效率极高", d:"昭君护盾和冰冻正好补蒙犽“脆 + 无自保”的短板，冻住后榴弹 AOE 清场极爽；但输出上限不如 T0 组合。"},
+    {tier:"T1", main:"铠", sub:"伽罗", tag:"新手开荒天花板", d:"铠快速清空 Boss 韧性条 → 切伽罗远程爆发的“破势—爆发”节奏清晰、操作简单、容错极高，适合首次挑战未知副本。"},
+    {tier:"T1", main:"花木兰", sub:"西施", tag:"双剑爆发吃满加成", d:"西施法阵增伤让轻重剑爆发全吃加成，治疗保她霸体站场，聚怪让重剑大范围伤害拉满；花木兰加强后上限极高。"}
+  ],
+  pitfall:[
+    "别同时养三个以上角色：资源分散等于开荒崩盘，体力与材料都只够喂饱一主一辅。",
+    "别用 S1 的“双强攻抢能量”思路套 S2：现在能量不再靠切人循环，但共流技的充能时机仍要卡在 Boss 机制窗口。",
+    "别在战力不足时硬刚野外精英与高难 Boss：既浪费体力又浪费时间。",
+    "晶珀别乱抽外观、别换非必要道具：留着买周本次数、体力与刚需材料。",
+    "流脉稀有材料别混用：选定两名角色后专一培养，来回换会浪费周本限量产出。"
+  ]
+};
+
+/* ============ Boss ============ */
+const BOSS_MECH = [
+  {t:"韧性白条 / 破势", d:"Boss 血条下方的白色韧性条被击破后触发“破势”：Boss 倒地僵直、防御暴跌，是全队爆发窗口。攻击弱点、破坏部位可大量削韧。"},
+  {t:"红光招式", d:"Boss 红光蓄力时，通过完美闪避或控制技能反制，可快速削减韧性并造成眩晕。S2 起可在设置里把红光设为“自动闪避反击”，也可以手动击破换取更高收益。"},
+  {t:"完美闪避 + 强化普攻", d:"在敌人攻击命中的瞬间闪避即触发完美闪避，随后按普攻可打出强化普攻（部分角色还会回体力、减冷却）。"},
+  {t:"命流处决", d:"流技命中目标可为“命流处决”充能，能量充满后按 Z 施放处决，击败敌人会触发动画。"},
+  {t:"部位与弱点", d:"多数 Boss 有明确弱点（如熔岩巨兽胸口、毕方巨爪），打弱点削韧效率远高于打身体。"},
+  {t:"站位与地形", d:"场地里的巨岩、立柱可能是保命掩体，也可能被 Boss 技能摧毁；注意保护掩体。"}
+];
+
+const BOSSES = [
+{
+  id:"dixin", name:"帝辛", where:"序章 · 灭世之战", tag:"教学 Boss", diff:1,
+  summary:"序章的进阶战斗教学 Boss，动作不快，主要用来熟悉闪避、连招与绝技（T 键）。",
+  phases:[
+    {p:"全程", m:"普通挥击 + 慢速重击，期间触发绝技使用教学", c:"按提示操作即可，用来练完美闪避与绝技。"}
+  ],
+  tips:["此战为剧情杀：即使打空 Boss 血条也会强制触发剧情；自己血条被打空也会补满，可以放心练手。"]
+},
+{
+  id:"yuange", name:"元歌傀儡", where:"稷下第一章 · 古丘城试炼", tag:"主线 Boss", diff:2,
+  summary:"第一章的试炼 Boss，两个阶段各有一条完整血条，是第一个需要“打断 + 清小怪 + 走机制”的综合考验。",
+  phases:[
+    {p:"第一阶段", m:"傀儡线连招 + 红光下劈；会召唤一圈小傀儡并退到场中央", c:"用带昏厥效果的技能反制红光 → 昏厥后继续攻击，累计伤害可造成二次昏厥并额外造成一次伤害；小怪出现时切西施用 E→Q 聚怪清掉；Boss 红光蓄力时用 T 绝技打断。"},
+    {p:"第二阶段·开场", m:"制造幻影傀儡同时攻击（各有独立攻击计时）；幻影浮空后会快速朝角色下劈", c:"完美闪避幻影攻击后接强化普攻，可直接飞到空中对本体造成伤害。"},
+    {p:"第二阶段·中期", m:"本体被傀儡线提到空中连续俯冲；会变身西施施放法球牵引与莲花爆炸", c:"第二次俯冲可能是红光，别连按闪避，慢半拍再闪；变身西施时离开牵引半径或完美闪避法球。"},
+    {p:"第二阶段·后期", m:"紫色弹幕、紫色地毯（覆盖大部分场地）", c:"紫光弹幕用侧移而不是翻滚（省体力）；紫色地毯生长慢，看到地面紫色边框就提前走出去，反应时间很长。"},
+    {p:"第二阶段·召唤", m:"再次消失并召唤多只小傀儡", c:"同样用西施聚怪快速清群，之后重复上述招式直到清空第二条血条。"}
+  ],
+  tips:["把 T 绝技留给红光蓄力，别开场就交——绝技冷却较长，交早了二阶段会很难受。","主线会先给两波小傀儡练手，正是练西施 E→Q 的好机会。"]
+},
+{
+  id:"qingyue", name:"青钺铸将 / 巨木篱", where:"稷下主线 · 机关人", tag:"主线强敌", diff:2,
+  summary:"稷下主线的机关人强敌，青钺铸将持双斧。首次挑战失败后可以召唤“助战虚影”帮忙。",
+  phases:[
+    {p:"通用", m:"机关人重型劈砍与范围技，前摇明显", c:"观察前摇，用位移或闪避规避；失败后可邀请助战虚影降低难度。"}
+  ],
+  tips:["制作组已下调这两位的凶残程度，并加入助战虚影，新手不必硬卡。"]
+},
+{
+  id:"xinhong", name:"猩红神兽（红 BUFF）", where:"稷下群山 · 观星群山 / 烟痕谷", tag:"区域核心 Boss", diff:4,
+  summary:"观星群山—烟痕谷的区域霸主，体型巨大、周身烈焰。拥有完整的陨石机制与二阶段（蒙犽加入、仇恨转移），是大世界最经典的机制型 Boss。",
+  phases:[
+    {p:"爪击横扫", m:"迅速抬起左右前爪横扫，衔接很快", c:"连续闪避；横扫不会击碎石柱。"},
+    {p:"火焰吐息", m:"抬起上半身蓄力，周围出现金色光线特效", c:"吐息只朝同一方向、不变向，向左右横向闪避即可。"},
+    {p:"多段砸地", m:"直立全身、双手抬起后连续砸地，每次之间有短暂停顿", c:"把握节奏逐段完美闪避。"},
+    {p:"扇形喷火", m:"横扫或其他招式结束后抬起上半身，砸地并朝前方扇形喷火", c:"此招会破坏场地巨岩，提前闪避，别把掩体搭进去。"},
+    {p:"熔岩地面", m:"砸地时周围出现黄圈，地面留下熔岩痕迹与裂缝", c:"远离着火地面，裂缝会喷火造成二次伤害。"},
+    {p:"陨石机制（关键）", m:"BOSS 直立朝天吼叫后消失，多个追踪陨石落下（红圈，内圈接近外圈时落下）", c:"提前闪避，不要等两圈重合；在巨岩附近移动引导陨石，让巨岩保持在红圈外，同时别离巨岩太远。"},
+    {p:"BOSS 落地（即死）", m:"陨石停止后地面红圈扩大到覆盖全场，BOSS 从天而降，伤害为即死", c:"必须找到巨岩，躲在岩石后方、远离战场中心的一侧。"},
+    {p:"冲撞阶段", m:"连续冲撞，其中会出现红光冲撞；同时附近地面有红圈落石", c:"红光冲撞可反制或闪避；冲撞可能在蒙犽与玩家之间转火，注意落石红圈。"},
+    {p:"熔岩线", m:"砸地后前方扇形区域出现三条熔岩线", c:"之后会喷出地面火焰，提前离开该区域。"},
+    {p:"低血量抓取", m:"大世界挑战时，第二次回到场地后会在低血量使用抓取技", c:"看到抬手横扫立刻远离，不要靠近。"}
+  ],
+  tips:[
+    "推荐阵容：铠 + 伽罗 / 铠 + 西施 / 伽罗 + 王昭君；铠的招架甚至能格挡陨石。",
+    "狂暴模式技巧：王昭君护盾若未被打破，切回该角色时会额外触发一个龙卷风；进场可先用伽罗卡出昭君护盾，等护盾快结束再开战。",
+    "队伍配置建议 1 坦 + 1 远程输出 + 1 治疗 + 1 功能位，备好恢复药剂。",
+    "二阶段蒙犽会加入战斗，仇恨会在你和蒙犽之间切换，招式前摇更难判断，先保证生存再输出。"
+  ]
+},
+{
+  id:"bifang", name:"毕方（青铜巨鸟）", where:"团队副本", tag:"团队 Boss", diff:3,
+  summary:"典型的团队配合 Boss，设计目标不是“数值怪物集火”，而是让队友关注彼此的状态并做出团队决策。",
+  phases:[
+    {p:"巨爪压制", m:"小队中一名成员会被巨爪压制在地、动弹不得", c:"其他队友必须及时击破巨爪的防御，才能救出队友。"},
+    {p:"落雷", m:"全场落雷，每名队员脚下都会出现雷区", c:"雷区不能重合（重合会承受高额伤害），但过于分散又会压缩安全空间——需要全队沟通站位。"}
+  ],
+  tips:["打毕方时眼睛不要只盯着 Boss，要随时看队友状态；固定队建议提前约定分散与救援规则。"]
+},
+{
+  id:"shendao", name:"神祷者", where:"高难副本 · 第二阶段 Boss", tag:"高难 Boss", diff:4,
+  summary:"岩系高难 Boss，技能循环固定、阶段转换有迹可循，核心是“预警规避—虚弱爆发—轨迹走位”三步。",
+  phases:[
+    {p:"胸口碎大石", m:"地面出现大范围红圈（持续约 3 秒、覆盖约 8 米半径），命中即高额伤害 + 眩晕", c:"无硬抗可能，全队瞬间分散、远离红圈中心，切勿扎堆。"},
+    {p:"虚弱窗口（黄金输出期）", m:"碎大石结束后 Boss 进入约 3～12 秒强制虚弱：无法放技能、无霸体、双防大幅下降", c:"预留关键大招与增益技能，在虚弱开始瞬间同步爆发，单轮可打掉近半血。"},
+    {p:"石柱横扫", m:"召唤 3 根石柱沿固定弧线周期性摆动，每根造成高额伤害 + 减速，轨迹可预判、不会突变", c:"沿石柱摆动反方向横向移动，避开第一波扫击；等回摆间隙再切入输出，可用角色大招无敌帧抵消伤害。"}
+  ],
+  tips:["推荐 1 坦 + 1 奶 + 2 远程输出（远程优先，走位压力小）。","穿岩抗装，带暴击药 / 攻击药与解控药，提前嗑抗性药提升容错。","坦克在预警阶段负责引导站位，脆皮在虚弱期衔接技能。"]
+},
+{
+  id:"rongyan", name:"熔岩巨兽", where:"奇境 · 燃山回响（波流 4 级解锁）", tag:"周本 Boss", diff:3,
+  summary:"熔岩幻境中的三阶段 Boss，主打击打胸口弱点破韧、规避红光必杀。三档难度、每周重置，支持多人组队。",
+  phases:[
+    {p:"三阶段通用", m:"护盾 + 弱点（胸口）+ 清小怪 + 红光高伤技能", c:"集中打胸口弱点削韧；红光必杀用完美闪避或控制反制；小怪阶段优先清场再回到 Boss。"}
+  ],
+  tips:[
+    "通关掉落装备蓝图与武器突破材料。",
+    "配套套装：【猎梦】浮空/飞行时属性加成；【化蝶】流技命中叠流技强度 2 层（受击清除）；【庇护】每次完美闪避获得 5 秒增益；【魔女】施加负面效果时全技能减冷却（每 20 秒 1 次）。",
+    "搭配破韧输出 + 控场辅助 + 续航角色最稳。"
+  ]
+},
+{
+  id:"bingshuang", name:"冰霜巨兽", where:"鲲梦决 · 堕梦（波流 7 级，需先通关幻梦）", tag:"爬塔 Boss", diff:4,
+  summary:"十层递进梦境中的 Boss，每层有独立环境机制（浮空、迷雾、冰棱），重力与环境干扰强。",
+  phases:[
+    {p:"十层递进", m:"每层特殊环境机制 + 冰霜巨兽 Boss 战", c:"可选择不同的庇护效果应对；注意环境干扰（浮空、迷雾、冰棱）对走位与技能命中的影响。"}
+  ],
+  tips:["掉落高阶武器材料与鲲梦元晶（可兑换外观与稀有材料）。","每三周重置奖励领取次数，别错过。"]
+},
+{
+  id:"shuangying", name:"灾兽双影", where:"S1 赛季限定副本", tag:"赛季副本", diff:3,
+  summary:"红蓝 BUFF 联袂登场的赛季限定副本，双 Boss 同场，考验目标切换与减伤分配。",
+  phases:[{p:"双 Boss", m:"红、蓝两头灾兽同时在场，技能互补", c:"先集火削韧更快的一头，奶位注意双线血线。"}],
+  tips:["赛季限定内容，具体机制以当期玩法说明为准。"]
+},
+{
+  id:"quanyuan", name:"泉渊（心剑绝响）", where:"12 人团本 · 共冕之战「剑心三问」", tag:"团本 Boss", diff:5,
+  summary:"论剑台上的三个浮空小岛，12 名玩家分成 3 支 4 人小队各自接受试炼，突破三重考验后进入心剑空间，迎战四季形态的泉渊。",
+  phases:[
+    {p:"小队协同阶段", m:"3 支小队参加不同试炼，击败目标增加团队剑意值，剑意值满才能进入下一阶段", c:"率先击败目标的小队可为其他小队提供战斗增益，并可选择开启其他小队的目标残影；击败残影提供额外剑意值。"},
+    {p:"最终试炼 · 霜雪剑心", m:"12 人共同对战【心剑绝响 · 冬】", c:"三支小队合力点亮并守护星火；四季轮转：春如怒雷、夏如雾惘、秋如狂风、冬雪茫茫照见剑心不灭。"}
+  ],
+  tips:[
+    "12 月 14 日开启试炼难度，12 月 28 日开启鏖战难度；试炼难度可通过匹配参与。",
+    "小队之间虽分线作战但存在互助机制，注意跨队支援的时机。",
+    "建议用 S2 新增的“战团”系统找固定队：专属驻地、共享仓库、团队活跃奖励。",
+    "12 人本对野排玩家压力较大，务必提前沟通分工（谁破韧、谁保血、谁点亮星火）。"
+  ]
+},
+{
+  id:"cangzhou", name:"沧舟危澜 Boss", where:"暗影试炼新副本（S2）", tag:"试炼副本", diff:4,
+  summary:"S2 新增的暗影试炼副本，带来新 Boss 与新词条，通关不算难但机制要用对。",
+  phases:[{p:"通用", m:"新 Boss + 新词条组合", c:"先看清词条效果再决定打法，机制用对比硬堆数值更重要。"}],
+  tips:["暗影试炼是 S2 的常驻挑战内容，适合作为团本前的练手。"]
+},
+{
+  id:"fentian", name:"焚天蛮炬", where:"姑射山 · 岩浆区隐藏强敌", tag:"世界强敌", diff:3,
+  summary:"姑射山隐藏 Boss，在地图下方岩浆区域触摸陷入地面的铁锤即可召唤。火属性范围伤害为主，被挂上燃烧状态后压力很大；打之前先确认脚下的燃烧地形。",
+  phases:[
+    {p:"头锄地 → 冲击波", m:"以头锄地蓄力后抬头，锄地与抬头发射冲击波各算一段伤害", c:"近战贴身时两段都要躲，不要只躲冲击波。"},
+    {p:"起跳 · 岩浆喷射", m:"起跳后引发岩浆喷射，命中会被挂上燃烧状态", c:"看到起跳立刻拉开，注意脚下不要踩燃烧地形。"},
+    {p:"韧性条", m:"韧性条进入斩杀线后是爆发窗口", c:"直接开大衔接唤灵打爆发。"}
+  ],
+  tips:[
+    "强敌挑战（无伤成就）条件：150 秒内通关、完美闪避 9 次、全程不被挂上燃烧状态——想拿成就就别贪刀。",
+    "推荐配置：共鸣李白 + 共流鲁班大师 + 唤灵白猿翁（姑射山相关任务可获得）。",
+    "S2 更新后首杀奖励【猿鸣 · 灵蕴】由 1 个提升为 2 个，已完成首杀的玩家会在 3 个工作日内邮件补发。",
+    "首次打完回到铁锤处与 NPC 对话，之后会显示 Boss 复活时间。"
+  ]
+},
+{
+  id:"liexi", name:"裂隙怪物", where:"大世界 · 狩邪猎影（S2 替代顶峰挑战）", tag:"大世界刷怪", diff:3,
+  summary:"每周地图刷新裂隙点位，裂隙中随机出现强化怪物；协助其他玩家完成挑战也能获得奖励。S2 实测难度明显高于常规周本，容错率低。",
+  phases:[
+    {p:"裂隙刷新", m:"大世界出现裂隙点位，开启后先清理生成的敌影，随后出现暗梦强敌", c:"强敌分等级，等级越高难度与宝箱收益越高；先看词条再决定要不要打。"},
+    {p:"强敌强度", m:"S2 实测伤害很高：例如春潭湿地冰熊一巴掌能拍掉半血，被冻住后两下即可致死", c:"看清控制技能的前摇，别把闪避交在无威胁的招式上。"},
+    {p:"药物限制", m:"单场战斗最多只能使用 3 次药物回血", c:"把药留到机制阶段，别在开场就吃掉次数。"}
+  ],
+  tips:[
+    "打不过就用周本旁的组队邀请在大世界摇人，其他玩家也乐意助力；协助他人同样有收益。",
+    "实在打不过可以降低波流境界（大世界等级），怪物血量与伤害会随之下降。",
+    "相比原顶峰挑战，狩邪猎影更强调随机性与大世界社交，适合每周顺手清。"
+  ]
+}
+];
+
+/* ============ 地图 ============ */
+const MAPS = [
+  {name:"稷下学院", lv:"起始区域", tag:"主城",
+   d:"以“云蚕”为核心的学院都市，农耕与学术交融，动态昼夜会改变建筑投影。",
+   pts:["百草堂：用铜钱买基础药品（每日限购）","铁匠：随机合成流玉","玩法手册（K）：各类玩法入口","学院内可触发英雄共鸣传说（英雄传记）"]},
+  {name:"梦启春溪原 / 春溪漫滩", lv:"第一章", tag:"新手区",
+   d:"序章之后的第一章地图，包含溯洄营地、春幽水潭、珠玑树、古丘城等关键点位。",
+   pts:["云根：互动后解锁共鸣能力【原初之流】","溯洄营地：芷青处解锁制药，制作蜂草散","春幽水潭、古丘城台阶：渡石（传送点）","古丘城：元歌傀儡 Boss 战","珠玑树许愿石：支线小剧情"]},
+  {name:"天柱墟", lv:"前期", tag:"遗迹",
+   d:"遍布机关遗迹的区域，燃山回响的异响来源，隐藏大量解谜与宝箱。",
+   pts:["天柱墟避难所：1 个闭趣点 + 7 个探秘点","机关遗迹调查类支线，产出流之结晶","多处以“压力踏板 + 远程击打”为核心的机关"]},
+  {name:"观星群山 / 烟痕谷", lv:"中期", tag:"Boss 领地",
+   d:"猩红神兽的领地，区域核心 Boss 坐镇，场地中有可利用的巨岩掩体。",
+   pts:["猩红神兽挑战点（观星群山）","观海台“疑失残阵”：遗石残像解谜","烟痕谷腹地：与蒙犽并肩作战的剧情"]},
+  {name:"云梦泽", lv:"中期", tag:"水域",
+   d:"水系区域，瀑布与洞穴众多，部分隐藏区域需要元素技能才能进入。",
+   pts:["云梦泽瀑布：需冰系技能冻住水面才能进入隐藏洞穴","云下津断桥山洞：高难遗石残像，需先开双门禁","水域潜泳与水下密室（如傀儡封印任务）"]},
+  {name:"通天塔", lv:"中后期", tag:"垂直结构",
+   d:"高耸的塔式结构，空中连廊与滑索构成主要动线。",
+   pts:["空中连廊可借滑索快速移动","多层平台 + 电梯 + 旋转机关的复合解谜"]},
+  {name:"彩云盆地", lv:"S1 新增", tag:"3D 峡谷",
+   d:"3D 版的王者峡谷，可与红蓝 BUFF、兵线、防御塔、水晶再次相遇。",
+   pts:["立体视角的峡谷开黑体验","梦演终赛相关剧情"]},
+  {name:"姑射山（S2 新）", lv:"S2 新区域", tag:"武侠仙山",
+   d:"云海环绕的群峰，四大主题区域全面开放，幻想武侠气质浓厚。",
+   pts:["姑射山门：雾青色山门，旅程起点","风竹海：竹影婆娑、雾气弥漫","高天云崖：冷云缭绕的高崖","荻花间 / 铸剑遗址：破败的铸剑遗迹","论剑台：12 人团本「剑心三问」所在地","墟市：江湖市集，可走一遭","心剑空间：国风写意的最终战场","新增斗牌玩法（黑市牌赛 · 武练斗牌）"]},
+  {name:"居梦谷", lv:"家园", tag:"居所",
+   d:"玩家个人的休憩与生产空间，可种植、建造、养宠、办宴会。",
+   pts:["种植农作物售卖换取百工币","用百工币购买家具图纸建造家园","牧场可饲养多种动物","S2 新增渔场、观鱼池、居所宴会、DIY 建造更新","好友浇水、祈福、偷菜，宠物看家防偷"]},
+  {name:"隐匿村", lv:"支线", tag:"隐藏任务",
+   d:"“消失的英雄”任务起点，地图结构复杂、机关密集，含孙膑限定皮肤等稀有奖励。",
+   pts:["与 NPC 宿尘对话触发任务","需按 ESC 调出时间系统，把游戏内时间设为凌晨，守卫才会离岗","多层踏板 + 燃烧石 + 钥匙 + 旋转机关 + 电梯的组合解谜","部分嵌入地面的宝箱需近战英雄起跳攻击才能开启"]}
+];
+
+const EXPLORE = [
+  {t:"渡石（传送点）", d:"地图上的传送锚点，初始为灰色，需亲自跑过去按 F 激活；激活后变亮，可随时传送。按 M 打开地图，点击渡石可标记路线自动寻路。S2 起可传送到除渡石外其他具有传送能力的点位。"},
+  {t:"遗石残像（激光解谜）", d:"推动 3 根发射激光的石柱，让光束同时命中中央宝箱点位即可开启。奖励以环金为主，附带突破书、天赋书、体力药、传送券等。高难点位（如云下津断桥山洞）需先开双门禁。互锁时用机关旁的重置交互重启。"},
+  {t:"宝箱类型", d:"普通宝箱、隐藏宝箱、经验宝箱、嵌入地面的宝箱（需近战英雄起跳攻击开启）。做溯闻、鲲游等探索任务时，每做完一段立刻扫一圈周围，很多隐藏宝箱就在任务结束点附近。"},
+  {t:"移动方式", d:"长按 Shift 疾跑；跳跃、攀爬、滑翔、钩索、潜水、云舟、滑铲组合使用。S2 新增纵向快速跳跃，并强化了地图上重要目标的视觉效果。"},
+  {t:"蹲伏与潜行", d:"PC 端默认 C 键蹲下（再按 C 或空格站起），Ctrl 为慢行，别混淆。蹲下可缩小受击面积、草丛隐蔽、穿行低矮地形，规避技能与怪物仇恨。"},
+  {t:"时间系统", d:"按 ESC 调出时间系统可调整游戏内时间。部分任务与守卫巡逻路径会随时段变化（如“消失的英雄”需凌晨）。"},
+  {t:"机关解谜常见套路", d:"压力踏板 + 远程触发（可用远程英雄或燃烧石击打对岸机关）、钥匙插入机关槽、双道具同时压住两个踏板、旋转机关调至指定刻度、电梯上下行、装配武器部件到机器人接口（错配会导致门禁无法开启）。"},
+  {t:"任务追踪", d:"按 V 追踪任务目标并查看距离；地图指针消失多半是未开启任务追踪，重新点击追踪即可。任务栏点击目标可自动寻路。"}
+];
+
+/* ============ 资源与养成 ============ */
+const CURRENCY = [
+  {n:"晶珀", t:"可肝核心货币", u:"兑换英雄（3980）、外观、体力、抽卡（150/抽，120 抽保底金品）", s:"主线、日常周常、限时活动、战令、流时纪、鲲梦决等"},
+  {n:"璇晶", t:"充值货币", u:"仅用于外观抽奖与直购（天赏池红品等），不影响数值", s:"充值、月卡"},
+  {n:"环金", t:"养成核心材料", u:"装备强化、淬炼、手环升级等，前中期极度紧缺，只给主力用", s:"材料本、遗石残像宝箱、探索、活动"},
+  {n:"云游金", t:"日常货币", u:"在商店兑换凝露彩瓶（双倍掉落）等关键道具", s:"朝闻道日常任务"},
+  {n:"百工币", t:"家园货币", u:"购买家具图纸、建造家园", s:"居所种植作物售卖"},
+  {n:"云贝", t:"外观货币", u:"兑换外观", s:"探索、绘影章、成就"},
+  {n:"竞技榜券", t:"PVP 货币", u:"竞技商店兑换奖励", s:"武道对决等竞技玩法"},
+  {n:"铜钱", t:"基础货币", u:"在百草堂购买基础药品（每日限购）", s:"任务、打怪、活动"}
+];
+
+const STAMINA = {
+  base:[
+    "基础上限 360 点，自然恢复约每 5 分钟 1 点，离线也会继续恢复。",
+    "每日三餐（午、晚、夜宵）各可领 60 点，合计 180 点。",
+    "溢出部分会存入“溢光露盏”，上限 1000 点，可随时转回使用——长时间离线不会浪费。",
+    "晶珀可购买体力：每日最多 6 次、每次 60 点（合计 360 点），价格逐次递增、零点刷新次数。零氪建议买 1–2 次，普通玩家 3–4 次，冲进度再拉满。",
+    "换算参考：约 40 体力 ≈ 200 元流经验；一次常规材料本约 80 体力。"
+  ],
+  use:[
+    "流脉（天赋）与凝武（武器）材料：优先级最高，贯穿全程。",
+    "铭文材料：25 级后开始囤，41 级后集中凑整套。",
+    "装备：前期靠主线与迷踪免费次数，46 级后以梦行奇谭为主（S2 起改用梦华清露结算，不再直接消耗体力）。",
+    "60 级前迷踪、梦行奇谭等有每日免费次数，先把免费次数用掉再花体力。"
+  ],
+  plan:[
+    {lv:"0–25 级", p:"全部体力喂流脉 + 凝武；装备靠迷踪免费次数，不花体力刷装备。"},
+    {lv:"25–41 级", p:"流脉与凝武仍优先；多余体力开始囤铭文材料。"},
+    {lv:"41–46 级", p:"非流脉体力转向铭文，凑出与主 C 玩法匹配的整套铭文。"},
+    {lv:"46 级以上", p:"梦行奇谭成为主要装备来源；50–55 级稀缺材料优先给主 C，共流位排后。"},
+    {lv:"60 级以后", p:"赛季卓越等级、梦行周奖励与保底追赶机制开放。"}
+  ]
+};
+
+const GROWTH = [
+  {n:"元流等级", d:"主角/队伍等级，做任务、探索、刷副本获取经验。它决定你能解锁什么玩法。", tip:"升级优先级：主线 > 传记 > 鲲游 > 溯闻；野外强敌首通经验多，剩余经验靠体力刷本。"},
+  {n:"波流等级", d:"相当于世界等级，元流等级每提升 10 级可突破一次。突破后可挑战更高难度副本、解锁新玩法，但大世界怪物也会变强。", tip:"元流等级达标后尽快突破，别一直卡着。"},
+  {n:"手环等级", d:"核心绑定主战英雄等级与熟练度，升级与熟练度里程碑可稳定获取经验。", tip:"50 级解锁共流进阶；元流等级满时手环界面会出现【突破】按钮。"},
+  {n:"流脉", d:"英雄的额外技能天赋树，升级解锁分支（如“法球数量 +1”“爆炸伤害提升 15%”），类似命座但可以免费养满。", tip:"优先主 C 再辅助；30 级后稀有材料（芳春素流、霹雳惊流）来自周本限量产出。"},
+  {n:"凝武", d:"每位共鸣的专属武器形态，不需要抽取，用养成材料升级即可，提供大量攻击力。", tip:"升级优先级高于流脉；材料来自稷云阵副本，进阶材料来自锻锋砺炼。优先给主 C。"},
+  {n:"淬炼", d:"定位专精系统：分强攻、对抗、辅助三大方向，每个方向 3 个阶段，逐步解锁属性、特殊效果与组合技。消耗淬炼石升级，可免费重置、随时切换以适配不同副本。", tip:"搭配建议：输出 → 强攻拉满 + 辅助 / 对抗；坦克 → 对抗拉满 + 辅助；辅助 → 辅助拉满 + 对抗。详细规则见「唤灵装备」。"},
+  {n:"铭文", d:"一个铭文多个共鸣通用，不用给每个英雄单独配一套。升级材料来自铭文副本或分解铭文。", tip:"前期一键穿戴 + 快捷升级即可；首日凑齐主 C 的 4 级通用铭文收益最明显。"},
+  {n:"装备", d:"每位共鸣最多 5 件（武器、头盔、护甲、饰品、副手），装备在共鸣之间共享。装等低于对方会降伤、差距过大会刮痧。", tip:"优先穿装等高的，同装等再看套装效果。S2 新增六级词条、定向重铸（改随机词条）与装等继承（高装等可继承给词条更好的低装等装备）。"},
+  {n:"唤灵", d:"22 级解锁。战斗中提供额外技能的独立战力单位，自身无血量，放完技能即消失。", tip:"前期用系统送的梦奇即可（护盾 + 回血 + 控场）；中期常用猩红神兽、蔚蓝神兽、元歌傀儡。升级材料主要来自周本。"},
+  {n:"共流", d:"S2 全新养成与战斗系统：元流 20 级开启，手环 50 级解锁进阶。", tip:"解锁需共流解锁道具（王者之路 / 朝闻道商店），之后可持续进阶，共流技等级随元流等级成长，共流天赋盘可点属性点、技能点、天赋点。"},
+  {n:"幻化", d:"分外观幻化与战斗幻化两类。外观幻化只改变大世界显示；战斗幻化是在编队里预先配置形态，PC 按数字键、移动端点图标切换，有使用次数限制，切换会重置技能冷却。", tip:"抽到皮肤后：菜单 → 外观 → 英雄分类 → 选中角色 → 开启幻化开关并穿戴；英雄需编入出战位才会显示。价格与卡池规则见「付费外观」。"}
+];
+
+const MATERIALS = [
+  {n:"流脉材料（芳春素流 / 霹雳惊流）", s:"30 级后周本限量产出", u:"流脉进阶", w:"选定两名角色后专一使用，材料需求冲突会卡进度"},
+  {n:"凝武材料", s:"稷云阵副本（升级）、锻锋砺炼（进阶）", u:"凝武升级与突破", w:"优先主 C"},
+  {n:"环金", s:"材料本、遗石残像宝箱、探索、活动", u:"装备强化、淬炼、手环升级", w:"前中期极度紧缺，只给主力"},
+  {n:"流之结晶", s:"支线任务、隐藏事件", u:"升级技能与装备", w:"探索时顺手攒"},
+  {n:"荣耀残片", s:"分解稀有 / 史诗 / 传说装备（品质越高产出越多，可能掉落荣耀核心）", u:"装备相关兑换与强化", w:"多余高品质装备别急着卖"},
+  {n:"秘藏之露", s:"商城灵遇专属卡池（150 晶珀/抽，120 抽保底）", u:"特定道具获取", w:"璇晶是充值货币，无法抽该道具，别混淆"},
+  {n:"赋神令", s:"逍遥游（一次性探索奖励）", u:"永久提升体力上限与角色能力", w:"前期优先推进，永久收益"},
+  {n:"凝露彩瓶", s:"朝闻道产出的云游金兑换", u:"刷材料本时额外获得一份掉落", w:"每日商店刷新必买"},
+  {n:"梦华清露", s:"朝闻道商店、晶珀", u:"梦行奇谭奖励结算（S2 起不再直接耗体力）", w:"别和体力混用"},
+  {n:"鲲梦元晶", s:"鲲梦决 · 堕梦", u:"兑换武器外观、时装与稀有材料", w:"每三周重置领取次数"},
+  {n:"星晷碎片", s:"副本内按特定顺序解谜触发宝箱", u:"副本额外奖励", w:"解谜顺序错了要重来"},
+  {n:"燃山石", s:"地图各处散落", u:"机关解谜（放置于踏板/机关）", w:"探索时多捡"}
+];
+
+const DAILY = [
+  {id:"d1", t:"朝闻道（日常任务）", s:"不耗体力，达到 120 活跃度领全部奖励；稳定经验来源，还能拿云游金换凝露彩瓶"},
+  {id:"d2", t:"日行修炼（清体力）", s:"角色 / 武器 / 铭文 / 装备材料本，30 级后可开双倍体力模式换双倍材料"},
+  {id:"d3", t:"用掉每日免费次数", s:"迷踪、梦行奇谭等在 60 级前有免费次数，先用免费的再花体力"},
+  {id:"d4", t:"每日商店买凝露彩瓶", s:"刷本时双倍掉落，等于白赚一半产出"},
+  {id:"d5", t:"顺手采集与捡材料", s:"草药、矿石、食材、小怪掉落，后期炼药 / 做装备 / 升副职业都要用"},
+  {id:"d6", t:"居所种植与收获", s:"百工币的唯一来源，作物可售卖；好友浇水祈福别忘了"},
+  {id:"d7", t:"大世界 Boss / 狩邪猎影", s:"世界 Boss 每周三次，单次稳定给经验与装备材料；裂隙点位每周刷新"}
+];
+const WEEKLY = [
+  {id:"w1", t:"奇境（每周 2 次）", s:"红武（红色武器）突破材料，来源固定，别浪费次数"},
+  {id:"w2", t:"灾兽共斗（每周固定次数）", s:"唤灵升级与技能材料，有竞速排行榜，上榜有额外奖励；必须 4 人满员进入"},
+  {id:"w3", t:"顶峰征途 / 狩邪猎影（每周 3 次）", s:"S2 起顶峰挑战被狩邪猎影取代，产出武器突破关键素材；Boss 有 48 小时恢复，可错峰挑战"},
+  {id:"w4", t:"周行修炼（组队周本）", s:"唤灵升级材料、唤灵突破道具、红武突破材料、高品质装备"},
+  {id:"w5", t:"流时纪", s:"活跃度累积领取赛季奖励，达到指定活跃度可拿限定称号"},
+  {id:"w6", t:"鲲梦决（爬塔）", s:"浅境 1–20 / 深境 21–40 / 渊境 41–50；难度不受波流境界影响，纯粹检验养成与配队"}
+];
+
+const LIFESKILL = [
+  {n:"百草家（制药）", d:"制作战斗药品：基础回血到高阶神药，是开荒、副本、Boss 战的续航保障。", tip:"前期就开始积累药材；主线第一章在溯洄营地由芷青解锁。"},
+  {n:"肴馔家（烹饪）", d:"制作增益饭菜，提供攻击力、防御力等临时 Buff，相当于副本料理。", tip:"打周本或鲲梦决前吃一份，能显著降低难度。"},
+  {n:"垂钓家（钓鱼）", d:"钓鱼获取食材与特殊材料，可用于烹饪或售卖。", tip:"S2 家园新增渔场、观鱼池。"},
+  {n:"工巧家（机关）", d:"制作功能性道具，如烟花、幻身道具（伪装成怪物，用于探索或恶作剧）。", tip:"探索向玩家值得练一练。"},
+  {n:"绘影家（拍照）", d:"通过拍照记录世界，获取绘影章兑换外观，类似图鉴收集。", tip:"风景党与外观党必练。"}
+];
+
+/* ============ 副本玩法 ============ */
+const DUNGEONS = [
+  {n:"朝闻道", type:"日常", lv:"10 级", d:"日常活跃度玩法，完成简单任务即可领稳定福利。达到 120 活跃度领取当日全部奖励，产出大量角色经验与云游金。", tip:"错过意味着等级落后，是每天上线第一件要做的事。"},
+  {n:"日行修炼", type:"材料本", lv:"随等级", d:"角色、武器、铭文养成的基础供给线，消耗体力挑战。产出角色经验、武器升级材料、铭文经验与装备。", tip:"30 级后开启双倍体力模式；凝露彩瓶在“只要材料不要经验”时使用收益最大。"},
+  {n:"周行修炼", type:"周本", lv:"20 级起", d:"多人组队周常副本，控制着唤灵系统的成长资源。产出唤灵升级材料、唤灵突破道具、红武突破材料与高品质装备。", tip:"周本材料是唤灵升级与突破的唯一获取途径，基本无法通过日常玩法获得。"},
+  {n:"奇境", type:"周本", lv:"源流 30 级", d:"多层闯关 + Boss 战 + 环境机制，含燃山回响（波流 4 级）与鲲梦决 · 堕梦（波流 7 级）两大子模式。分普通 / 困难 / 挑战三档。", tip:"每周次数有限，优先打高难度拿满奖励；挑战奇境额外给武器外观与装备，每两周重置领取次数。"},
+  {n:"灾兽共斗", type:"周本", lv:"源流 20 级", d:"4 人组队纯 Boss 战，无小怪，主打破韧 → 虚弱爆发。分普通 / 困难 / 挑战三档。", tip:"必须 4 人满员进入；每周一凌晨 4 点重置，次数不累积。"},
+  {n:"狩邪猎影", type:"大世界", lv:"S2", d:"每周刷新裂隙点位，与裂隙产生的强化怪物战斗获得奖励；协助其他玩家也能拿奖励。", tip:"替代原有顶峰挑战，随机性更强、社交性更好。"},
+  {n:"暗影试炼 · 沧舟危澜", type:"试炼", lv:"S2", d:"S2 新增副本，新 Boss、新词条。", tip:"通关不算难，关键是机制要用对。"},
+  {n:"共冕之战 · 剑心三问", type:"12 人团本", lv:"S2", d:"论剑台三个浮空小岛，12 人分 3 支 4 人小队各自接受三大 Boss 试炼，突破三重考验后进入心剑空间迎战四季形态的泉渊。", tip:"12 月 14 日试炼难度（可匹配）、12 月 28 日鏖战难度；建议用战团系统找固定队。"},
+  {n:"鲲梦决", type:"爬塔", lv:"随养成", d:"类似深境螺旋的验证型内容：浅境 1–20 层、深境 21–40 层、渊境 41–50 层。难度与奖励不受波流境界影响。", tip:"先把装备、铭文、唤灵升完再打，层数突破更稳；首通给大部分奖励。"},
+  {n:"逍遥游", type:"一次性探索", lv:"全程", d:"大世界探索合集：主线剧情（溯闻）、支线任务（众生）、解密挑战（天地）、Boss 首通（说剑）、收藏要素（万物）。", tip:"产出一次性经验、新唤灵、赋神令（永久提升体力上限）、外观与拍照道具，前期优先推进。"},
+  {n:"三英轮战", type:"PVP", lv:"S2", d:"3V3 车轮战：三队组队轮换征战，一对一车轮战决定胜负。", tip:"S2 新增的策略竞技玩法，强调队伍排兵布阵。"},
+  {n:"孤身论决", type:"PVP", lv:"竞技", d:"1v1 公平模式，双方使用系统预设数值的共鸣，纯粹考验操作与角色理解。", tip:"收益为段位提升与赛季称号。"},
+  {n:"墟境角逐", type:"PVP", lv:"竞技", d:"4v4 公平模式，8 人分攻防两队，进攻方推进、防守方阻止。", tip:"使用系统预设数值，强调团队配合与战术。"},
+  {n:"武道对决", type:"PVP", lv:"波流 2 级", d:"1v1 养成模式，可带入自身养成的角色数值与装备，胜负取决于练度、配队与操作。", tip:"产出竞技榜券，可去竞技商店兑换奖励；与孤身论决段位不互通，但可领 1v1 通用段位奖励。"},
+  {n:"巅峰赛", type:"PVP", lv:"S1 起", d:"与全服顶尖玩家交手对抗，争夺专属荣誉。", tip:"硬核 PVP 玩家向。"},
+  {n:"居所", type:"休闲", lv:"家园", d:"种植、建造、养宠、社交互动。S2 新增渔场、观鱼池、居所宴会与 DIY 建造更新。", tip:"种植是百工币主要来源，百工币是建造家园的唯一货币；10 级解锁居所商人。"},
+  {n:"武练斗牌", type:"休闲", lv:"S2", d:"新增的掼蛋玩法，赛季场景为黑市牌赛。", tip:"姑射山新增的休闲内容。"}
+];
+
+const TIMELINE = [
+  {lv:"5 级", t:"解锁地图传送锚点（渡石）", d:"沿途碰到的全部激活，后期跑图省大量时间。"},
+  {lv:"10 级", t:"解锁每日任务「朝闻道」", d:"每天固定给 2600 经验，上线先清。"},
+  {lv:"12–15 级", t:"主线免费解锁西施（辅助）", d:"记得领共鸣资格与基础材料。"},
+  {lv:"18–20 级", t:"解锁东方曜、蒙犽（强攻）", d:"集齐 4 个免费英雄，足够开荒。"},
+  {lv:"20 级", t:"解锁灾兽共斗 + 共流系统", d:"4 人纯 Boss 周本；共流援护位开启。"},
+  {lv:"22 级", t:"解锁唤灵系统", d:"直接领系统送的梦奇（护盾 + 回血）。"},
+  {lv:"25 级", t:"解锁铭文系统", d:"铭文全共鸣通用，优先给主 C 装。"},
+  {lv:"28 级", t:"解锁装备重铸与副职业", d:"采药、挖矿、炼药；平时顺手捡材料。"},
+  {lv:"30 级", t:"解锁周本「奇境」与流脉进阶", d:"稀有流脉材料开始限量产出，尽快定下两名主力。"},
+  {lv:"46 级", t:"梦行奇谭成为主要装备来源", d:"S2 起改用梦华清露结算。"},
+  {lv:"50 级", t:"手环 50 级解锁共流进阶", d:"共流技等级随元流等级同步成长。"},
+  {lv:"60 级", t:"赛季卓越等级与梦行周奖励", d:"保底与追赶机制同步开放。"}
+];
+
+const KEYS = [
+  {k:"W A S D", d:"移动"},
+  {k:"鼠标左键", d:"普通攻击（完美闪避 / 处决后可打强化普攻）"},
+  {k:"Q / E / R", d:"流技（技能），多数技能可再按一次施放追加技"},
+  {k:"T", d:"绝技（终极技能）"},
+  {k:"空格 / Shift（短按）", d:"闪避；在敌人攻击命中的瞬间按下 = 完美闪避"},
+  {k:"Shift（长按）", d:"疾跑"},
+  {k:"Z", d:"命流处决（能量充满后）"},
+  {k:"F", d:"交互 / 激活渡石 / 攀爬 / 牵引跳跃"},
+  {k:"V", d:"追踪任务目标并显示距离"},
+  {k:"M", d:"打开大地图（可标记并导航）"},
+  {k:"K", d:"玩法手册"},
+  {k:"C", d:"蹲下（再按 C 或空格站起）"},
+  {k:"Ctrl", d:"慢行（别和蹲下混淆）"},
+  {k:"ESC", d:"调出时间系统 / 跳过剧情对话"},
+  {k:"共流技", d:"S2 新增的独立援护技按键，可在操作设置中查看与自定义"}
+];
+
+/* ============ FAQ ============ */
+const FAQ = [
+  {q:"S2 之后还能带两个英雄切换吗？", a:"不能。S2（2026-12-03 起）取消了“双共鸣随时切换”，改为“主共鸣 + 共流”：你只操作一名完整英雄，另一名共鸣作为共流位，通过充能释放共流技提供护盾、治疗、增伤、削韧等援护。原来的副共鸣养成会完整继承，但玩法上不再有切人连招。"},
+  {q:"零氪 / 新手开局练谁？", a:"最稳的是元流之子（主角）+ 西施，两者全免费；也可以用铠 + 伽罗（破势—爆发节奏清晰）或铠 + 西施。S2 起伽罗和铠都加入了新手初始可选共鸣。"},
+  {q:"为什么说 30 级前必须定下两个角色？", a:"30 级后流脉进阶要用周本限量产出的稀有材料（芳春素流、霹雳惊流）。如果两名主力的材料需求冲突，进度会被卡住，而且材料无法回头补。"},
+  {q:"体力会浪费吗？离线怎么办？", a:"不会。体力上限 360，溢出部分会存进“溢光露盏”（上限 1000），可随时转回使用；离线期间自然恢复照常进行。"},
+  {q:"装备该怎么看？装等还是词条？", a:"先看装等：装等低于对方会降伤，差距过大会刮痧，所以优先穿装等高的，同装等再看套装效果。S2 新增六级词条、定向重铸与装等继承，词条好的低装等装备也能继承高装等，不必再赌完美掉落。"},
+  {q:"唤灵怎么获得？前期用什么？", a:"22 级解锁唤灵，系统直接送梦奇（护盾 + 回血 + 控场），前期足够用。中期常用猩红神兽、蔚蓝神兽、元歌傀儡等，可通过世界探索与特定任务获得契约资格。升级材料主要来自周本。"},
+  {q:"遗石残像卡住了怎么办？", a:"推 3 根激光石柱让光束同时命中中央宝箱即可。如果石柱互相卡住，用机关旁的“重置交互”重启；高难点位通常要先清理树枝 / 碎石开双门禁，再按“右柱中、中柱右、左柱左”之类的顺序推。"},
+  {q:"地图指针不见了？", a:"多半是没开任务追踪。打开任务列表选中主线或支线，重新点击追踪即可；也可在设置—界面中开启任务光标与导航指引。"},
+  {q:"晶珀该花在哪？", a:"优先留够 2000 以上，用来买周本次数、体力与刚需材料；英雄（3980）与外观按需再换。前期乱花后期必缺。"},
+  {q:"旧攻略还能看吗？", a:"S1 及更早的“双共鸣配队榜”“切人循环”“双强攻抢能量”等内容在 S2 已不适用。数值类内容也要注意版本日期。本页所有配队与机制均按 S2 口径整理。"},
+  {q:"打 Boss 老是死，问题出在哪？", a:"多半是没处理红光与韧性条。红光招式用完美闪避或控制技能反制，能大量削韧并造成眩晕；击破白色韧性条触发破势后 Boss 倒地、防御暴跌，才是真正的输出窗口。另外别忘了场地掩体（如猩红神兽的巨岩）。"},
+  {q:"副本奖励没领全？", a:"奖励分三类：即时到账（经验 / 金币自动入包）、副本内拾取（地面掉落和宝箱需手动捡，重置前可重复进入）、结算 / 首通奖励（在结算页面或玩法手册中领取，长期有效）。溯闻类探索奖励漏拿通常是有宝箱没捡。"}
+];
+
+/* ============ 唤灵图鉴 ============ */
+const SPIRITS = [
+  {n:"梦奇", tag:"新手过渡 · 全能", get:"开局赠送 / 觉醒任务", eff:"提供护盾与持续治疗；提升持续 8 秒的普攻伤害；自身生命变化时最高 +4% 攻击力；召唤时 +12% 攻击与防御。", fit:"冷春等血量会波动、身板偏脆的近战普攻型角色", note:"功能全面但数值平庸，适合前中期过渡，后期建议换猩红神兽。"},
+  {n:"猩红神兽", tag:"通用 · 破势", get:"破敌灭影活动 Boss / 唤灵", eff:"提供大范围伤害并大幅提升破势强度；破势期间额外提供 8% 冷却缩减。", fit:"强攻 / 对抗 / 辅助通用", note:"版本唯一的通用型唤灵，不知道带什么就无脑选它。"},
+  {n:"蔚蓝神兽", tag:"辅助 · 护盾冻结", get:"完成蔚蓝神兽传说任务", eff:"提供护盾并冻结目标，提升治愈强度与冷却缩减。", fit:"王昭君等辅助位", note:"出场时间偏后、材料获取慢，前期用猩红神兽更省心。"},
+  {n:"毕方", tag:"减攻 · 名刀", get:"完成毕方传说任务", eff:"降低敌方攻击力并提供伤害减免；120 秒内可触发一次名刀效果，血量降为 1 后获得 2.5 秒无敌。", fit:"高压副本开荒", note:"高难本里的救命手段，值得留一只。"},
+  {n:"元歌傀儡", tag:"后台增益", get:"鲲游 · 古丘城 · 傀儡之声（古丘城渡石触发）", eff:"提升流技强度与攻击力加成。", fit:"后期多辅助体系", note:"当前属性一般，可等后续玩法开发。"},
+  {n:"月刃伯屠", tag:"伽罗专属", get:"活动 / 任务", eff:"提升 9% 贯流伤害，并提升普攻伤害与暴击伤害。", fit:"伽罗", note:"完美契合伽罗的输出模式。"},
+  {n:"万枢重锤", tag:"东方曜专属", get:"活动 / 任务", eff:"提升 9% 震流伤害（持续 12 秒），转换时 +5% 冷却缩减；每次使用流技 +4% 普攻伤害，最高 12%。", fit:"东方曜", note:"强化普攻流的核心挂件。"},
+  {n:"鲁班六号", tag:"活动唤灵", get:"稷下精选探索任务链 / 活动", eff:"提升 10% 灼流强度；召唤时 +5% 绝技伤害、绝技冷却 -2 秒。", fit:"元流之子", note:"活动送了较多升级材料，比较容易满级。"},
+  {n:"莱菔王", tag:"对抗 · 一刀流", get:"图纸", eff:"短时间提供一刀流增伤，下一次攻击最高 +50% 流技伤害；带嘲讽。", fit:"花木兰", note:"重剑爆发与反击机制都很搭。"},
+  {n:"龙骑铸灵", tag:"通用 · 绝技", get:"活动 / 任务", eff:"出场伤害高、破势强度不错；+20% 绝技强度、+16% 防御、8% 冷却缩减；每次招架成功回复 5% 绝技能量。", fit:"铠", note:"全部加成都能转化为铠的输出，铠玩家强烈推荐。"},
+  {n:"万法铸灵", tag:"绝技流", get:"活动 / 任务", eff:"+15% 绝技伤害、+28% 绝技强度。", fit:"依赖大招的角色（元流之子勉强适配）", note:"目前缺乏完全依赖大招输出的英雄，先观望。"},
+  {n:"芒鬓巨熊", tag:"过渡 · 护盾", get:"御流百艺", eff:"功能与属性接近蔚蓝神兽的下位版本。", fit:"前期过渡", note:"拿到蔚蓝神兽后就可以替换。"},
+  {n:"盘荆重篱", tag:"治疗", get:"图纸", eff:"+17% 治愈强度，提升绝技充能效率。", fit:"西施等辅助位", note:"开服阶段奶妈需求不高，团本难度上来后可能成为必需。"}
+];
+
+/* ============ 装备与词条 ============ */
+const GEAR = {
+  base:[
+    {t:"品质五档", d:"白 → 绿 → 蓝 → 紫 → 金。品质越高基础属性越强，金色装备拥有最好的套装池。"},
+    {t:"五个部位", d:"武器、头盔、护甲、饰品、副手。装备在共鸣之间共享，不用给每个英雄单独刷一套。"},
+    {t:"装等压制", d:"你的总装等与敌方装等的差值会直接修正造成与承受的伤害。装等高则增伤减伤，装等低则相反——一件低装等装备会拖垮整体战力。"},
+    {t:"套装档位", d:"低级套装在 2 / 5 / 8 件时触发效果，高级套装在 5 / 10 / 15 / 20 件时触发。后期的主流思路是凑齐套装档位，而不是散搭高品散件。"},
+    {t:"词条固定不随机", d:"S1 及之前同一件装备的主词条与副词条是固定的，没有随机roll。S2 起新增六级词条、定向重铸与装等继承。"},
+    {t:"定向重铸（S2）", d:"消耗材料修改装备上的词条，把刷歪的装备救回来。"},
+    {t:"装等继承（S2）", d:"把高装等继承给词条更好的低装等装备，好词条不会被版本淘汰。"},
+    {t:"分解与再打造", d:"分解多余的高品质装备可得荣耀残片与荣耀核心，用于重新打造；额外使用流玉还能定向打造指定词条特性。"},
+    {t:"装备许愿", d:"许愿机制会优先掉落你指定的目标装备与词条，减少刷本时的随机性。"},
+    {t:"特性效果 / 特性等级", d:"装备自带特殊效果，同为穿戴该装备的共鸣共享；特性等级代表词条等级，等级越高效果越强，不同特性适配不同类型的共鸣。"},
+    {t:"镶嵌宝石", d:"部分装备带镶嵌孔，宝石主要从团队副本产出，是套装之外的第二条定制线。"},
+    {t:"流玉", d:"铁匠处可随机合成流玉；打造装备时使用流玉可定向某个词条特性。"}
+  ],
+  weapon:[
+    "凝武是每位共鸣的专属武器，不需要抽取，用养成材料升级即可，提供大量攻击力。",
+    "凝武品阶大致为 白 → 蓝 → 紫 → 橙 → 红（不同资料的分档说法略有差异，以游戏内为准），红色为毕业档位。",
+    "武器可以突破，突破是提高等级上限而不是替换武器，消耗体力类资源，所以突破进度取决于你每天投多少体力。",
+    "凝武升级优先级高于流脉；材料来自稷云阵副本，进阶材料来自锻锋砺炼，优先给主 C。"
+  ],
+  target:[
+    "中后期装等大致落在 80–90 区间，达到这个区间就可以开始打困难副本与团本。",
+    "90 以上、全橙 / 红装是终极目标；S2 体验服阶段的装等上限曾设为 320。",
+    "60 级后的赛季卓越等级与梦行周奖励提供保底与追赶机制，不用担心一步落后步步落后。"
+  ]
+};
+
+/* ============ 收集与成就 ============ */
+const COLLECT = [
+  {n:"溯闻（八大章节）", tag:"逍遥游 · 主线外剧情", d:"共八个独立章节，没有任务追踪图标与自动指引，需要通过 NPC 对话细节、场景异常、时段条件（如清晨进入某区域）与交互动作自主触发。章节之间有严格前置依赖，漏掉前序节点后续章节不会激活。", tip:"单个任务完成即给大量经验；集齐八章额外解锁称号、限定外观与稀有材料。多数高价值奖励不在主路径上，而在场景边缘——树根暗格、瀑布后岩洞、书架后的机关，做完任务务必环视一圈。"},
+  {n:"鲲游（区域探索链）", tag:"逍遥游", d:"按区域展开的探索任务链，奖励常是唤灵与武器外观。", tip:"例：古丘城 · 傀儡之声 → 元歌傀儡唤灵；秘禁之乱 → 王昭君紫武。做完一段立刻扫一圈周边找隐藏宝箱。"},
+  {n:"问迹（解谜点）", tag:"逍遥游 · 天地", d:"地图上的独立解谜场景，如赤隼馆之谜、凝云花之踪、巨木篱之谜。", tip:"解谜卡住时找机关旁的重置交互；部分谜题需要特定时段或先清周边。"},
+  {n:"说剑（Boss 首通）", tag:"逍遥游", d:"大世界与副本 Boss 的首次通关奖励合集。", tip:"野外强敌首通经验很高，开荒期顺路清。"},
+  {n:"万物（收藏要素）", tag:"逍遥游", d:"收藏向内容，包括学士鹅答题等趣味互动。", tip:"例：春溪漫滩 · 溯洄营地传送点附近找学士鹅，答对 3 题领奖（固定答案：霜云镇 → 百鸣港 → 珠玑树），答错会被顶飞重置。"},
+  {n:"绘影章（拍照收集）", tag:"绘影家", d:"通过拍照记录世界收集绘影章，可兑换外观，类似图鉴收集。", tip:"风景党与外观党必练；每个区域都有值得拍的打卡点。"},
+  {n:"成就与称号", tag:"通用", d:"成就系统产出晶珀、外观与称号；赛季登录还会送专属称号。", tip:"S2 起逍遥游支持遗漏奖励补领，漏了可以回头领。"},
+  {n:"隐藏任务", tag:"探索", d:"不主动提示的支线，如隐匿村「消失的英雄」（需把游戏内时间调到凌晨）、溯闻「消失的战争英雄」（完成后得元流之子金武 · 云语）。", tip:"多与 NPC 对话、注意时段与天气变化，很多任务只在特定条件下出现。"},
+  {n:"区域探秘点", tag:"探索计数", d:"部分区域有成组的闲趣点与探秘点，例如天柱墟避难所（1 闲趣 + 7 探秘）、天柱墟议事大厅（1 闲趣 + 6 探秘）。", tip:"打开地图逐区域核对探索度，是判断有没有漏东西最直接的办法。"}
+];
+
+/* ============ 付费与外观 ============ */
+const PAY = {
+  model:[
+    "官方口径：所有影响战斗平衡的核心资源均可免费获取，没有角色抽卡机制。付费集中在外观、战令与月卡。",
+    "英雄可以靠游戏内产出的晶珀直购（多数为 3980 晶珀），部分英雄随战令或赛季上线，之后会进入常驻兑换池。",
+    "零氪与氪佬的差距主要在颜值，不在强度——皮肤、卡池与战令奖励都不加战斗属性。"
+  ],
+  skin:[
+    {t:"红品（天赏）", d:"仅限天赏池抽奖，约 160 元 / 抽，15 抽保底集齐整套（约 2400 元）；主角红品约 18000 晶珀。"},
+    {t:"金品", d:"直购 3980 晶珀（约 398 元），或走晶珀灵遇卡池（150 晶珀 / 抽、十连 1500、120 抽保底）。"},
+    {t:"紫品", d:"直购 2680 晶珀（约 268 元），也有不少可通过活动与主线免费拿到。"},
+    {t:"免费外观", d:"七日签到、主线剧情、英雄录（解锁英雄即得原皮与专属紫皮）、开服活动、成就探索都能免费拿皮肤，零氪也能凑齐多套。"},
+    {t:"幻化怎么用", d:"外观幻化：菜单 → 外观 → 英雄分类 → 选中角色 → 开启幻化开关并穿戴，英雄需编入出战位才会显示。战斗幻化：在编队中预先配置，PC 按数字键、移动端点图标切换，有使用次数限制，切换会重置技能冷却。"}
+  ],
+  pool:[
+    {t:"晶珀灵遇", d:"用可肝货币晶珀抽取，150 晶珀 / 抽、十连 1500、120 抽保底金品。"},
+    {t:"璇晶灵遇", d:"用充值货币璇晶抽取，150 璇晶 / 抽、160 抽保底集齐 6 部件，最高成本约 24000 璇晶。"},
+    {t:"秘藏之露", d:"在商城灵遇专属卡池抽取，150 晶珀 / 抽、120 抽保底必得。璇晶是充值货币，无法抽取该道具，别混淆。"},
+    {t:"残契兑换", d:"确定性的外观兑换路线，用积累的代币直接换时装、背饰、发饰、套妆等，兑换期通常较长。"}
+  ],
+  pass:[
+    {t:"汐月之礼（月卡）", d:"30 元。首购立得 600 璇晶、5 张招募券、1000 体力与 1 个共鸣核心；之后每日需手动领取 50 晶珀 + 60 体力 + 1 张招募券，过期不补。30 天累计约 1500 晶珀、1800 体力、30 抽。"},
+    {t:"稷下战令", d:"基础版 68 元、豪华版 168 元。S0 起战令会送体力、晶珀、武器皮肤与一名共鸣（伽罗），战令周期约 40 天，期满后该英雄进入常驻兑换池。"},
+    {t:"体力购买", d:"晶珀每日最多购买 6 次、每次 60 点（合计 360 点），价格逐次递增、零点刷新次数。零氪建议 1–2 次，普通玩家 3–4 次，冲进度再拉满。"},
+    {t:"云游戏", d:"无需下载完整客户端即可游玩，数据与本地客户端互通。专属时长月包：9.9 元 / 10 小时（仅首次）、29 元 / 18 小时、59 元 / 48 小时，自购买起 31 天有效，到期清零。移动端约每 30 分钟消耗 2.25GB 流量。"}
+  ],
+  advice:[
+    "晶珀优先买英雄与刚需材料，外观按需；常备 2000 以上应急（周本次数、体力、限时材料）。",
+    "想微氪的话，先战令（送英雄 + 材料）再月卡（稳定体力 + 晶珀），其余皮肤抽奖理性消费。",
+    "别为了抽皮肤把晶珀花光：晶珀同时是买英雄与体力的硬通货。",
+    "所有付费内容都不加战斗属性，强度焦虑没有必要。"
+  ]
+};
+
+/* ============ 术语速查 ============ */
+const GLOSSARY = [
+  ["共鸣","可操控的英雄战斗模组，分强攻、对抗、辅助三大定位"],
+  ["共流","S2 新系统：另一名共鸣作为援护位，充能后释放共流技（护盾/治疗/增伤/削韧）"],
+  ["流技","共鸣的专属技能组，通常对应 Q / E / R，多数可再按一次放追加技"],
+  ["绝技","共鸣的终极技能，默认 T 键"],
+  ["流脉","共鸣的天赋树，升级解锁分支，可免费养满"],
+  ["凝武","共鸣的专属武器，用材料升级，提供大量攻击力"],
+  ["命流处决","流技命中为处决充能，充满后按 Z 施放；破势期间灌伤越多处决伤害越高"],
+  ["破势","击空 Boss 白色韧性条后 Boss 倒地、防御暴跌，是核心输出窗口"],
+  ["韧性条","Boss 血条下方的白条，打弱点、破坏部位、反制红光都能快速削韧"],
+  ["红光","Boss 强力招式的预警，完美闪避或控制反制可削韧并造成眩晕"],
+  ["完美闪避","在攻击命中的瞬间闪避，随后普攻变为强化普攻"],
+  ["奇技 · 守望","辅助类技能的分支选项，选后效果可对友方生效"],
+  ["流相","共鸣的属性倾向，如贯流、震流、灼流、凝流，影响唤灵与装备搭配"],
+  ["元流等级","主角/队伍等级，决定解锁什么玩法"],
+  ["波流等级","世界等级，元流等级每 10 级可突破一次，怪物随之变强"],
+  ["手环等级","绑定主战英雄等级与熟练度，50 级解锁共流进阶"],
+  ["唤灵","战斗中提供额外技能的独立战力单位，自身无血量，放完技能即消失"],
+  ["幻化","外观幻化=换皮肤显示；战斗幻化=战斗中切换形态，有次数限制"],
+  ["渡石","传送锚点，需亲自跑过去按 F 激活，之后可随时传送"],
+  ["溯闻 / 鲲游 / 问迹","逍遥游下的探索内容：主线外剧情 / 区域探索链 / 独立解谜"],
+  ["逍遥游","大世界一次性奖励合集（溯闻、众生、天地、说剑、万物）"],
+  ["朝闻道","日常活跃任务，不耗体力，120 活跃度拿满"],
+  ["日行修炼 / 周行修炼","材料本（耗体力）/ 多人组队周本（唤灵材料主要来源）"],
+  ["奇境","周本，含燃山回响与鲲梦决 · 堕梦，产出红武突破材料"],
+  ["灾兽共斗","4 人纯 Boss 周本，产出唤灵材料，有竞速榜"],
+  ["狩邪猎影","S2 替代顶峰挑战的大世界玩法，每周刷新裂隙点位"],
+  ["鲲梦决","爬塔验证玩法，浅境 1–20 / 深境 21–40 / 渊境 41–50"],
+  ["王者之路","S2 新增的段位式成长系统，60 级前引导探索、战斗与副本"],
+  ["卓越等级","60 级后的赛季保底与追赶机制，配合梦行周奖励"],
+  ["战团","S2 新增的 PvE 固定队系统，有专属驻地、共享仓库与团队活跃奖励"],
+  ["晶珀 / 璇晶","可肝通用货币 / 充值货币（璇晶不能抽秘藏之露）"],
+  ["环金","养成核心材料，装备强化、淬炼、手环升级都要用，前中期极缺"],
+  ["溢光露盏","体力溢出后的储存道具，上限 1000 点，可随时转回"],
+  ["凝露彩瓶","云游金兑换，刷材料本时额外获得一份掉落"],
+  ["云游金 / 百工币 / 云贝","日常货币 / 家园货币 / 外观货币"],
+  ["赋神令","逍遥游产出，永久提升体力上限与角色能力"],
+  ["社团","10 级开放的社交养成体系，活跃度解锁科技树、商店与周礼包"],
+  ["共鸣契","S2 登录赠送，可免费试用任意未拥有共鸣 7 天"],
+  ["百家赛季专精","S2 随赛季开放的生活职业专精内容"]
+];
+
+/* ============ 画质与配置 ============ */
+const CONFIG = {
+  spec:[
+    {t:"官方最低 / 推荐（PC）", d:"最低：i5-9400F 或 R5 3500X、GTX 1060 6GB 或 RX 580、8GB 内存、80GB 硬盘。推荐：i7-10700 或 R7 3700X、RTX 2060 Super 或 RX 5700 XT、16GB 内存、120GB 以上 SSD。"},
+    {t:"实测经验", d:"8GB 内存基本不够用，16GB 才能稳定 60 帧左右。2K 画质建议 i5-12490F + 24GB 内存 + RTX 2070 Super 8GB；4K 建议 i7-13700F + 32GB 内存 + RTX 4070 Super 12GB。硬盘预留 110GB 以上并装在 SSD。"},
+    {t:"驱动与系统", d:"N 卡驱动不低于 537，A 卡不低于 31.0.23013.3005，Intel 独显不低于 101.5379；建议更新 Windows 与显卡驱动。"},
+    {t:"云游戏 / 移动端", d:"云游戏 PC 端要求 GT1030 或同性能以上 + 8GB 内存；移动端安卓需骁龙 780G / 855+ / 天玑 930 及以上，iOS 需 iPhone 12 及以上。"}
+  ],
+  gfx:[
+    {t:"性能影响大、观感影响小（优先调低）", d:"间接光质量、光源可见距离、环境光遮蔽、体积云质量、体积雾质量、海水质量。掉帧时先动这几项。"},
+    {t:"性能影响小、观感影响大（优先调高）", d:"材质细节、纹理质量、各向异性采样。设备性能有限时优先保证这几项，画面清晰度提升最明显。"},
+    {t:"超分辨率", d:"RTX 显卡选 DLSS，A 卡选 FSR，Intel 可选 XeSS；2K 以下显示器选质量档即可，性能档更省。"},
+    {t:"分辨率与帧率", d:"显示器分辨率超出显卡负荷时，用窗口化 / 无边框并降低分辨率；帧率建议直接拉高，60 帧在动作战斗里会有明显卡顿感。"},
+    {t:"其他建议", d:"锐化设在 10–30；动态模糊建议关闭；视距类选项（物件 / 草 / NPC 视距）对帧率影响明显，中高即可；特效智能优化记得开启。"},
+    {t:"显存提示", d:"调整画质时界面下方会显示当前显存占用，可以据此判断还能开多高。"}
+  ],
+  fix:[
+    "全屏模式有输入延迟或掉帧：右键 NGR.exe → 兼容性 → 勾选「禁用全屏优化」，并在更改高 DPI 设置中选「应用程序」。",
+    "把游戏装到 SSD；笔记本确认使用独显运行；内存低于 16GB 建议加条，官方推荐 16GB×2 双通道。",
+    "系统 → 屏幕 → 显示卡，把游戏设为高性能运行模式，并开启硬件加速计划。",
+    "提示内存不足：打开任务管理器关闭占用内存高的后台程序。",
+    "文件缺失 / 闪退：在登录界面点「修复」，不行再「深度修复」或重装客户端。",
+    "卡任务：在设置 → 基础中点击「重置任务」可重置当前追踪任务的进度。",
+    "移动端：S2 客户端已做包体瘦身与加载提速；若更新后占用空间异常偏大（超过 30GB），卸载后重新下载安装最新 S2 客户端即可，不影响账号与角色数据。"
+  ]
+};
+
+/* ============ 版本沿革 ============ */
+const VERSIONLOG = [
+  {v:"S0 · 2026-04-10", t:"PC 公测开服", d:"稷下学院、春溪原、通天塔、天柱墟、云梦泽等首批区域；双共鸣系统；伽罗、东方曜、西施、蒙犽、孙膑、鲁班大师、冷春、花木兰、铠、王昭君等首批共鸣；元流之子主角。"},
+  {v:"2025-08 测试期", t:"玩法上新", d:"1V1 武道对决、奇境 · 燃山回响（猎梦 / 化蝶 / 庇护 / 魔女四套装备）、挑战奇境、鲲梦决 · 堕梦；主线对话支持 ESC 跳过；青钺铸将与巨木篱增加助战虚影。"},
+  {v:"S1 · 2026-05-29", t:"世界启程", d:"孙尚香、龙牙、妃寒三名新共鸣；第九章剧情与彩云盆地新地图；赛季限定副本；新手装备属性补强与追赶活动。"},
+  {v:"2026-09-03", t:"平衡性调整", d:"花木兰（龙战于野每层 12%、持续 12 秒；见龙卸甲暴击 18%）、冷春（乱舞 33%×6、终结 35%×12）、伽罗（新增普攻第四段接瞬华连射）、王昭君、鲁班大师等一批加强。"},
+  {v:"S2 · 2026-12-03", t:"剑心不灭", d:"李白上线、姑射山新区域、取消双共鸣改为单共鸣 + 共流、首个 12 人团本「剑心三问」、战团系统、狩邪猎影替代顶峰挑战、暗影试炼新副本、三英轮战、装备六级词条 / 定向重铸 / 装等继承、王者之路与卓越等级、家园渔场与宴会、百家赛季专精、手柄自定义键位、移动端包体瘦身与加载提速。"},
+  {v:"2026-12-02", t:"S2 共鸣平衡性调整", d:"西施：法阵可由普攻充能并生成法球，绝技新增治疗，选择【奇技 · 守望】时治疗与增益可对友方生效；龙牙：每次普攻减少一技能 1 秒冷却；东方曜：扩大地面 / 空中碎星式的攻击距离与范围；冷春：医者形态三技能治疗改为随技能等级提升；孙尚香：优化绝技表现与性能。"}
+];
+
+/* ============ 野外强敌 ============ */
+const WILDS = [
+  {n:"燎原巨蜥", where:"稷下远山 · 观星群山（燎原峡谷东侧密林边缘的巨型古树旁）", tag:"野外 Boss", diff:3,
+   summary:"核心机制围绕冲锋、范围火伤与狂暴强化展开。难度不来自数值压制，而来自对招式节奏的判断与闪避时机的把控。推荐元流之子 + 西施。",
+   normal:[
+     "喷火与尾击：朝面向前方的扇形区域喷火，同时用尾巴多次拍击角色所在位置。连续完美闪避即可躲开，重点是预判动作节奏。",
+     "三连冲锋：BOSS 突然后跳即为冲锋前兆，快速向左右两侧闪避；第三次冲锋会出现红光提示，可抓住时机反制。",
+     "舌头横扫与下砸：三连冲锋后张大嘴巴，大概率伸出舌头对前方扇形左右横扫（一个来回算一次，重复 2–3 次），随后舌头下砸地面，全程保持闪避。"
+   ],
+   rage:[
+     "触发：原地抬起上身并发光蓄力即进入狂暴状态，所有招式强化。",
+     "吼叫冲击波：蓄力后向大半个场地释放，未及时闪避会被击飞推远并承受大量伤害。",
+     "强化尾击：发光的尾巴快速拍地，速度明显加快，地面产生持续火伤，要同时避开尾击范围与火伤区域。",
+     "强化冲锋：不再有后跳前兆，原地轻跳一步后下压身体直接冲锋，仍是三连、第三次红光。",
+     "强化喷火：覆盖范围大幅扩大；完美闪避后衔接强化普攻反击效率更高。",
+     "循环：狂暴状态下被破防倒地会暂时回到普通状态，但很快再次蓄力。狂暴时喷火后的红光可能替换为舌头横扫——看到下压头部并张嘴就是前兆。"
+   ],
+   tips:[
+     "逃课点位：BOSS 出现后立刻向后跑，爬上右侧大树的树干平台。Boss 没有任何对空能力，技能全摸不到你，远程安心输出即可。",
+     "S2 已不能切人，旧攻略里“曜上树拉仇恨再切伽罗”的步骤可省略，远程角色直接上树输出依然成立。",
+     "逃课属于社区发现的地形利用，可能随版本修复；修复后按正常机制打即可。"
+   ]},
+  {n:"芒鬓巨熊（公熊 / 母熊）", where:"公熊：织梦原 · 攀云塔下方山谷；母熊：织梦原 · 丰云野右侧洞穴", tag:"野外 Boss", diff:3,
+   summary:"攻击力极高，招式以近身连击与范围砸地为主，容错率低。两只熊位置不同，首杀奖励与经验各自独立。",
+   normal:[
+     "近身连续挥击：对靠近的角色造成多次伤害。",
+     "远距离冲锋：后肢蓄力、身体前倾时发动，直线冲刺速度很快。",
+     "范围砸地：人立蓄力后发动，伤害较高。",
+     "冰锥：前摇明显，生成后不会立刻爆炸；站在结冰草地上会累积冰冻条，条满被冻住，此时被冰锥击中很可能被秒杀。"
+   ],
+   rage:[],
+   tips:[
+     "逃课点位：传送遁丘 → 视角左转朝探索点走，从左侧绕到熊的背后；在石头位置普攻一下拉住仇恨，等 BOSS 过来后带着它往中间冰柱走，爬上冰柱高处站定输出。",
+     "冰冻条是主要死因：看到结冰草地就提前离开，别在冰面上打。"
+   ]}
+];
+const WILD_COMMON = [
+  "野外强敌在地图上有明确标记，首杀经验极高，是冲级的捷径；重复挑战已击杀的强敌不再产生额外经验。",
+  "等级差 10 级以内可以组队挑战，找大佬带是常见做法。",
+  "强敌掉落装备与材料，装备掉落装等会随你身上最高装等水涨船高（见「唤灵装备」）。",
+  "社区攻略中还常提到傲火隼、辰雷巨蜥、灼珑、云狂等野外强敌，具体位置与机制请以游戏内地图标记为准。",
+  "逃课、卡位属于地形与判定层面的技巧，官方未禁止但可能随时修复，别把它当成唯一解法。"
+];
+
+/* ============ 竞技 PVP ============ */
+const PVP = {
+  modes:[
+    {n:"孤身论决", f:"1v1 · 公平", d:"双方初始属性、装备、技能完全统一，剥离大世界养成影响，纯拼操作与反应。先累计击倒对手 3 次获胜。", tip:"每场可带 1 个召唤师技能（爆气、闪现、护盾等 5 选 1）；完美闪避会触发时停并让敌方易伤，是最强的反击窗口。"},
+    {n:"武道对决", f:"1v1 · 数值", d:"带入自身装备、铭文、凝武与流脉，战力差距会影响结果。波流 2 级解锁，每日 11:00–24:00 开放匹配。", tip:"有独立段位，晋升段位发奖励，最高段位送限定稀有皮肤。"},
+    {n:"协战争魁", f:"团队 · 带装备", d:"团队对抗模式，围绕推车与占点展开，节奏快、强调配合。", tip:"不同资料对人数（3v3 / 4v4）与模式定位的说法不完全一致，以游戏内玩法说明为准。"},
+    {n:"墟境角逐", f:"4v4 · 目标", d:"目标导向的 4v4 模式，围绕中央据点争夺推进敌方基地，是最接近 MOBA 的一档。", tip:"局内击杀与占点会升级技能，加点优先级要提前想好。"},
+    {n:"巅峰赛", f:"1v1 · 顶级", d:"S1 新增的顶级单挑排位，需达到王者段位或当赛季高档位资格才能进入。", tip:"7 天不参赛会按规则扣分（衰减），冲分玩家要注意保持活跃。"},
+    {n:"三英轮战", f:"3v3 · S2 新增", d:"三队组队轮换征战，一对一车轮战决定胜负，强调排兵布阵。", tip:"S2 新玩法，考验队伍顺序与英雄池深度。"},
+    {n:"快速匹配 / 自定义房", f:"练习向", d:"快速匹配用于练习；自定义房间开服即可创建，可设规则，适合固定队训练与社区赛。", tip:"自定义房是练连招、练配合最省事的地方。"}
+  ],
+  rules:[
+    "设备隔离：PC 只匹配 PC、手机只匹配手机，保证操作公平；PVE 内容跨平台互通。",
+    "账号隔离：QQ 与微信数据独立，不能跨账号匹配或组队。",
+    "赛季制：段位、赛季奖励与共鸣战力按赛季重置，结算前务必领完奖励。",
+    "排位周期：据游戏内规则说明，排位赛约三个月为一个周期，赛季结束结算并继承新段位。",
+    "没有大世界 PVP：所有对抗都在专用竞技场内进行，大世界探索不会被其他玩家攻击。"
+  ],
+  rewards:[
+    "竞技代币 / 榜券：可在竞技商店兑换英雄、共鸣与外观，是不靠抽卡扩池的途径。",
+    "段位奖励：钻石段位可得代币，20 枚可兑换一套角色时装；最高段位送限定稀有皮肤。",
+    "称号与成就点：排位与周榜都会给称号，部分称号带展示效果。",
+    "周榜：PVP 有每周更新的赛季排行榜。",
+    "注意：PVP 奖励不影响大世界养成，纯粹是技术与荣誉的证明。"
+  ],
+  tips:[
+    "1v1：把完美闪避练成本能——时停 + 敌方易伤是最高效的翻盘手段；熟悉自己与对手的技能循环和克制关系。",
+    "1v1：召唤师技能别乱交，留给对手关键技能或作为反打手段。",
+    "4v4：优先抢中立资源点，资源控制往往比击杀更重要。",
+    "4v4：团战集火、别分散；利用高低差与掩体伏击、绕后。",
+    "4v4：明确分工——前排承伤控制、核心输出、机动支援，各司其职。",
+    "通用：保持低延迟，PC 端键鼠或手柄按自己习惯调好键位。"
+  ]
+};
+
+/* ============ 家园生活 ============ */
+const HOME = {
+  base:[
+    {t:"居所等级与地块", d:"完成稷下主线引导后自动解锁专属家园地块，主界面「家园」图标进入。居所自带等级（最初 1–40，后续上限提高到 80，S2 再提到 99），升级解锁新地块、家具图纸、种子与新功能。共 4 块地，最后一块在早期版本需居所 22 级解锁。"},
+    {t:"建造（按 5 打开建造菜单）", d:"自由摆放、旋转、拆卸，没有网格强制对齐。家具与建筑都可在地块范围内随意调整。"},
+    {t:"预设模板", d:"商店提供成套的房屋模板，购买前可预览；一套完整模板约 23 万百工币。S2 新增「竹隐」一键套用模板，另有归园 · 桑榆小筑、街陌 · 环松庭等。四个地块可以各用不同主题。"},
+    {t:"百工币怎么来", d:"核心来源是种田卖菜：农田 → 播种 → 浇水 / 施肥 / 除虫 → 收获 → 菜摊出售。居所升级、大世界探索也会奖励百工币。"},
+    {t:"种植周期", d:"作物分约 5 小时、16 小时、20 小时三档周期，分别对应高频上线、隔夜、每天一次。香蜜瓜约 2 分钟速熟，是前期刷百工币的首选。"},
+    {t:"浇水与宠物", d:"作物需要浇水才能正常生长，自己浇或让吃饱的宠物自动浇；好友来访也能帮你浇，并获得少量百工币。"},
+    {t:"孵化箱 + 药庐", d:"孵化箱专门培育草药（约 20 小时周期），草药送到药庐制成战斗药剂——家园直接反哺副本与 Boss 战。"},
+    {t:"渔场与观鱼池（S2）", d:"野外钓到的鱼可放进养殖箱培育，升级养殖箱能增加槽位、提高变异概率，配合鱼融合养出高品质鱼。观鱼池最多展示 50 条，按小 / 中 / 大 / 特大分区，池内鱼越多百工币持续产出越高，也可拿到鱼摊换收益。"},
+    {t:"居所宴请（S2）", d:"居所 13 级解锁。可自定义主题与简介，邀请好友或其他玩家来做客，主题包括农场互助、居所商人、休闲社交、掼蛋与自定义主题。宴请期间累积人气值，人气高了系统会主动推送给陌生玩家。"},
+    {t:"牧场（S1 起）", d:"牧场养动物，产出可售卖或做料理。S2 加入王昭君作为到访英雄，效果是让牧场成熟时间减半；农田新增鲁班大师与孙膑，每日收获时有概率触发英雄到访。动物派遣支持一键操作。"},
+    {t:"宠物", d:"喂饱的宠物会自动浇水、看家防偷（有人偷菜会被赶出去），还能派出去探索（派遣）带回图纸与材料。宠物饿了就什么都不干，记得定期喂。"},
+    {t:"英雄派遣", d:"指派已解锁英雄去梦语湖、稷下前山等区域离线采集木材、石料、布料、种子与铭文碎片。优先派采集加成高的英雄，每日清满上限。"},
+    {t:"社交互动", d:"按 8 可传送到好友家园；可以帮好友浇水（得百工币）、偷菜、祈福（让作物产量翻倍）、留言。居所主人可设置谁可以浇水、留言、喂猫，留言板支持一键拉黑。"}
+  ],
+  route:[
+    {lv:"初期（居所 1–20 级）", d:"优先开农田 → 种香蜜瓜速刷百工币 → 建基础工坊 → 做低级料理 → 每日派遣拉满。"},
+    {lv:"中期（20–40 级）", d:"升级农田与工坊 → 解锁高级作物与料理 → 扩建家园、装修 → 养宠物 → 多参加宴会拿 Buff，适配周本与灾兽。"},
+    {lv:"后期（40 级以上）", d:"打造个性化家园 → 做毕业级增益料理 → 满派遣 + 高收益种植 → 渔场、宴请、斗牌等社交玩法拉满。"}
+  ],
+  tips:[
+    "家园不是纯休闲：料理提供战斗增益、药庐提供药剂、派遣提供材料，都直接影响战力。",
+    "每天上线花 2 分钟：收菜、卖菜、派宠物、领祈福，百工币会稳定增长。",
+    "百工币只能在居所系统内花，别指望它换战力；它买的是家具、模板与建材。",
+    "祈福有保底：失败达到一定次数后下一次必定成功，不用担心一直非酋。"
+  ]
+};
+
+/* ============ 冲级路线 ============ */
+const LEVELUP = {
+  channels:[
+    {n:"主线任务", p:"★★★★★", d:"前期经验最集中、性价比最高的来源，同时解锁地图、渡石、免费英雄与核心玩法。能推就一直推，直到遇到等级锁。"},
+    {n:"每日朝闻道", p:"★★★★★", d:"每日刷新，全部完成约 2600–3000 点固定元流经验并返还体力，10 分钟左右做完，前期能直接升 1 级。"},
+    {n:"周常 / 阵营 / 军团任务", p:"★★★★☆", d:"单条经验显著高于日常，还附带稀有养成材料，每周刷新后第一时间清满。"},
+    {n:"一次性高经验任务", p:"★★★★☆", d:"鲲游（每张地图约 2 个，单个耗时约 30 分钟）、溯闻、英雄传记、开服限时活动。经验极高且不可复刷，逾期永久失效。"},
+    {n:"野外强敌首杀", p:"★★★★☆", d:"首次击杀给巨额经验，地图有明确标记；重复挑战没有额外经验，所以只打当前战力能稳过的。"},
+    {n:"副本（耗体力）", p:"★★★☆☆", d:"锻锋砺炼、稷云阵等常规本约 1 体力 ≈ 5 元流经验（40 体力 ≈ 200 经验），同时产出养成材料；组队刷高难度有额外经验加成。"},
+    {n:"大世界探索", p:"★★☆☆☆", d:"开宝箱（约 50 经验 / 个）、激活渡石、完成区域探索度。只在跑主线和做任务时顺路做，专门肝探索会严重拖慢升级节奏。"}
+  ],
+  stages:[
+    {lv:"1–20 级", d:"主线 + 支线 + 每日任务拉满，体力全部投入经验副本。卡级时优先做逍遥游首杀与「消失的战争英雄」系列任务解锁新地图。"},
+    {lv:"20–30 级", d:"每日买 4 次体力（主流玩家最优解），组队刷高难度副本吃经验加成；30 级前确定两名主玩英雄，避免材料冲突。"},
+    {lv:"休闲党", d:"每天只清朝闻道 + 清体力，其余随缘，第二周结束前也能平稳到 30 级、解锁全部基础功能。"},
+    {lv:"冲级党", d:"体力买满 6 次，双倍经验活动期间集中刷本，限时一次性任务全部清空，可以明显领先大部队。"}
+  ],
+  avoid:[
+    "拒绝体力溢出：每日体力必须用完，溢出等于经验损失。",
+    "不盲目挑战高难度：18 级前别碰「溯间秋水」三部曲，战力不足反复失败最浪费时间。",
+    "晶珀优先换英雄，体力按需买——除冲级党外不建议买满。",
+    "别专门跑图开宝箱：单点经验极少，单位时间收益远低于任务与副本。",
+    "组队效率更高：多人副本既有经验加成又能降低难度。"
+  ]
+};
+
+/* ============ 套装全集 ============ */
+const SUITS = [
+  {n:"舞怜", cls:"对抗", tier:"高级", d:"每次成功完美闪避，提升全流强度，持续 20 秒。", e:"5 级：全流强度 +12%｜10 级：+24%｜15 级：可叠加 2 层｜20 级：叠加上限 3 层"},
+  {n:"霸者", cls:"对抗", tier:"高级", d:"化解、成功招架后获得绝技能力与增益（每 5 秒最多 1 次）。", e:"5 级：绝技能量 +8%｜10 级：+16%｜15 级：15 秒内 2 次化解 / 招架后获得【不动】，暴击率提升至 100%，持续 15 秒｜20 级：【不动】使下一次流技伤害 +40%"},
+  {n:"庇护", cls:"对抗", tier:"高级", d:"每次成功完美闪避获得增益，持续 5 秒。", e:"5 级：攻击力 +30%｜10 级：额外提升当前生命百分比 ×60% 的攻击力｜15 级：受伤 5 秒内触发完美闪避，恢复 10% 已损失生命｜20 级：恢复效果翻倍"},
+  {n:"噩兆", cls:"对抗", tier:"高级", d:"生命值发生变化时获得属性加成（每 0.5 秒最多 1 次），持续 6 秒。", e:"5 级：每层 +2% 追击率与 +2% 攻击力，最多 5 层｜10 级：上限 10 层｜15 级：生命低于 50% 时效果提升至 200%｜20 级：提升至 400%"},
+  {n:"沐光", cls:"对抗", tier:"低级", d:"战斗开始后获得护盾，持续 15 秒，护盾消失 10 秒后再次加持（后台也生效）。", e:"2 级：抵挡 200 伤害｜5 级：500｜8 级：护盾消失时剩余护盾值的 150% 转为生命"},
+  {n:"守护", cls:"对抗", tier:"低级", d:"化解、成功招架、完美闪避后获得增益，持续 20 秒。", e:"2 级：攻击力 +12%｜5 级：+32%｜8 级：下一次攻击伤害 +100%（每 5 秒 1 次）"},
+  {n:"博学", cls:"强攻", tier:"高级", d:"流技造成伤害后获得属性加成，持续 6 秒。", e:"5 级：防御穿透 +10%、流技强度 +12%｜10 级：20% / 25%｜15 级：每 2 次流技命中附加【巫语颂】，下一次普攻附带 400% 攻击力伤害（每 20 秒 3 次）｜20 级：【巫语颂】伤害 +100%"},
+  {n:"化蝶", cls:"强攻", tier:"高级", d:"流技命中后提升流技强度，可叠 4 层；前后台共鸣受伤时清除层数。", e:"5 级：流技强度 +8%｜10 级：+16%｜15 级：每层额外 +6% 伤害，受击时保留一半层数｜20 级：伤害加成翻倍"},
+  {n:"怒魂", cls:"强攻", tier:"高级", d:"普通攻击命中后获得属性加成，持续 15 秒。", e:"5 级：普攻暴击率 +15%｜10 级：暴击率 +22%、暴击效果 +12%｜15 级：暴击后 10 秒内 +12% 普攻暴击效果，可叠 3 层｜20 级：上限 6 层"},
+  {n:"冰痕", cls:"强攻", tier:"高级", d:"普攻命中获得【王牌】，流技命中获得【疾风】，各持续 15 秒。", e:"5 级：【王牌】流技强度 +15%、【疾风】追击率 +15%｜10 级：各 30%｜15 级：同时拥有时伤害 +20%｜20 级：+40%"},
+  {n:"暴烈", cls:"强攻", tier:"高级", d:"普攻命中获得增益，持续 5 秒，最多叠 25 层。", e:"5 级：每层 +1% 追击率｜10 级：叠满额外 +20% 普攻伤害｜15 级：触发追击额外叠【燎天】最多 80 层，绝技消耗【燎天】造成层数 ×45% 攻击力伤害｜20 级：每层额外 +1% 防御穿透，持续 45 秒"},
+  {n:"炼金", cls:"强攻", tier:"低级", d:"攻击生命值高于 50% 的敌人时获得伤害加成。", e:"2 级：伤害 +7%｜5 级：+20%｜8 级：敌人生命低于 70% 时普攻额外附带 400% 攻击力伤害（每 10 秒 1 次）"},
+  {n:"斗士", cls:"强攻", tier:"低级", d:"造成伤害后获得属性加成，持续 10 秒。", e:"2 级：攻击力 +5%｜5 级：攻击力 +6%、暴击率 +7.5%｜8 级：可叠加 2 层"},
+  {n:"魔女", cls:"辅助", tier:"高级", d:"对敌人施加负面效果时，使目标获得【崩坏】，持续 10 秒。", e:"5 级：崩坏目标受伤 +3%｜10 级：+6%｜15 级：破势处决伤害 +15%｜20 级：+30%"},
+  {n:"旭日", cls:"辅助", tier:"高级", d:"生命值大于 50% 时提升护盾效果。", e:"5 级：护盾效果 +20%｜10 级：+40%｜15 级：护盾存在期间前后台防御穿透 +15%｜20 级：护盾期间伤害 +8%"},
+  {n:"圣树", cls:"辅助", tier:"高级", d:"释放流技或绝技时，后台共鸣获得增益（每 10 秒最多 2 次）。", e:"5 级：放流技得 5% 绝技能量｜10 级：10%｜15 级：放绝技提升 60% 共流技强度 15 秒｜20 级：放绝技额外恢复后台 18% 最大生命"},
+  {n:"痛苦", cls:"辅助", tier:"高级", d:"释放共流技时，为自身与周围生命最低的队友建立链接，5 秒内双方回血（距离过远会断开）。", e:"5 级：恢复 7.5% 最大生命｜10 级：15%｜15 级：断开 / 结束时 +18% 攻击力 5 秒，并立即回 10% 生命｜20 级：破势强度 +20% 5 秒"},
+  {n:"魅影", cls:"辅助", tier:"低级", d:"进入战斗 30 秒后获得增益。", e:"2 级：治愈强度 +15%｜5 级：+40%｜8 级：处于后台时每秒 +0.7% 绝技能量"},
+  {n:"暗夜", cls:"辅助", tier:"低级", d:"释放共流技后恢复生命值。", e:"2 级：恢复 7% 最大生命｜5 级：20%｜8 级：30 秒内放 2 次共流技得 10% 攻击力 10 秒，后台恢复 12% 最大生命"}
+];
+const SUIT_HERO = [
+  ["元流之子","博学 / 冰痕"],["西施","博学 / 圣树"],["铠","霸者"],["东方曜","冰痕 / 怒魂"],
+  ["王昭君","旭日"],["伽罗","怒魂"],["孙膑","化蝶 / 魔女"],["鲁班大师","圣树"],
+  ["花木兰","化蝶 / 霸者"],["冷春","噩兆"],["蒙犽","暴烈"]
+];
+const SLOTS = [
+  ["头盔 / 衣甲","固定提供防御或生命属性，是生存向装备"],
+  ["护手","固定提供攻击百分比或固定攻击，是输出核心部位"],
+  ["护腿","百分比属性自由组合（防御、生命、攻击力、破势强度），需要刷毕业属性"],
+  ["饰品","暴击率、暴击效果、流技强度、百分比攻击力、绝技充能效率自由组合，需要刷毕业属性"]
+];
+
+/* ============ 淬炼 / 铭文 / 流脉 / 凝武 细则 ============ */
+const REFINE = {
+  refine:[
+    "淬炼是定位专精系统：分强攻（输出）、对抗（坦克）、辅助（增益 / 治疗）三大方向，每个方向 3 个阶段，逐步解锁属性、特殊效果与组合技。",
+    "升级消耗淬炼石（探索、副本、活动产出），可免费重置，随时切换以适配不同副本。",
+    "搭配建议：输出 → 强攻拉满 + 辅助 / 对抗；坦克 → 对抗拉满 + 辅助；辅助 → 辅助拉满 + 对抗。"
+  ],
+  rune:[
+    "铭文分三色：红（攻击 / 暴伤）、蓝（生命 / 防御）、绿（冷却 / 穿透 / 移速），每种 6 个，最高 10 级。",
+    "全角色共用一套配置，不用给每个英雄单独养，这是铭文性价比高的原因。",
+    "通用搭配：输出 → 红暴击暴伤、绿穿透、蓝冷却；坦克 → 红生命、蓝防御、绿韧性；辅助 → 红攻击 / 冷却、蓝生命、绿移速。",
+    "官方示例（绯瞳刃舞）：暴君 → 神纹灼域、蜜露 → 丰华破术、纷争 → 神纹灼域；核心词条是追击率、百分比攻击力。",
+    "升级消耗铭文碎片（日常、体力本、活动），前期一键穿戴 + 快捷升级即可。"
+  ],
+  stream:[
+    "流脉共 10 阶：单数阶升级技能，双数阶解锁被动 / 分支，关键节点二选一且不可逆，选之前想清楚。",
+    "分支方向：输出走伤害 / 暴击 / 穿透，辅助走增伤 / 护盾 / 冷却，坦克走生命 / 格挡 / 减伤。",
+    "材料为流脉尘 / 髓 / 核，紫色材料周本限量产出——这就是“30 级前只养两个角色”的根本原因。",
+    "升级优先级：主 C 核心节点 → 共流位 → 其他。"
+  ],
+  weapon:[
+    "凝武品阶大致为 白 → 蓝 → 紫 → 橙 → 红（不同资料的分档说法略有差异，以游戏内为准），突破提升品质与等级上限。",
+    "升级消耗凝武铁 / 钢 / 晶（日常、体力本、大世界 Boss），进阶消耗凝武突破石（周本 / 奇境），红武洗词条用重锻模组。",
+    "词条方向：输出优先暴击率 / 暴伤 / 攻击，坦克优先生命 / 格挡 / 减伤。",
+    "建议主 C 凝武先拉到橙阶以上再考虑其他角色。"
+  ]
+};
+
+/* ============ 地图详细攻略 ============ */
+const MAPGUIDE = [
+  {region:"姑射山（S2 新区域）", lv:"元流 12 级推进主线后乘孕周抵达", items:[
+    {t:"隐藏 Boss · 焚天蛮炬", s:["姑射山地图下方的岩浆区域，有一把陷入地面的铁锤","按 F 触摸铁锤即可召唤火牛","首次打完回到锤子处与 NPC 对话，之后会显示 Boss 复活时间"], r:"首杀奖励含【猿鸣 · 灵蕴】（S2 由 1 个提升为 2 个）"},
+    {t:"隐藏 Boss · 凛绒", s:["找到堆放杂乱木桩的区域","用火罐子或拥有灼流技能的英雄烧掉挡路的藤蔓","走到前方升降台按 F 下落，进入洞窟先领宝箱","在石台查看小铁锤，会有一扇石门打开","跳入深潭，顺着前方游过去就能找到凛绒"], r:"洞窟宝箱 + 隐藏 Boss 奖励"},
+    {t:"隐藏 Boss · 白猿翁", s:["位置在姑射山地图左侧","完成姑射山的鲲游任务即可解锁剧情","全部通关后可以升级李白的红武"], r:"李白相关唤灵 / 红武升级"},
+    {t:"隐藏任务 · 天地一醉（8 环）", s:["传送到「诗剑行 · 长风」，旁边有一个鸟巢","把旁边的酒坛放到周围的木桌上，会出现动画，随后开启身边的宝箱","依次完成诗剑行系列任务：长风、山月、莺歌、高天、春夜、苍南、宿山等共 8 个","全部完成后回姑射山找 NPC 麦繁之提交道具"], r:"云贝 + 食谱【姑射仙锅】：使用后穿透目标 10% 防御力、绝技冷却缩减 24%，持续 20 分钟"},
+    {t:"区域要点", s:["四大主题区域：姑射山门、风竹海、高天云崖、荻花间 / 铸剑遗址","论剑台是 12 人团本「剑心三问」所在地","墟市是江湖市集，值得走一遭","心剑空间是国风写意的最终战场","新增斗牌玩法（黑市牌赛 · 武练斗牌）"], r:""}
+  ]},
+  {region:"天柱墟", lv:"前期 · 资源产出地图", items:[
+    {t:"荟英场石阵", s:["最简单但容易卡关：到达后先点传送离开，再折返即可刷新探索判定","完成交互后向侧方移动，可获得隐藏工艺图"], r:"隐藏工艺图谱"},
+    {t:"阶梯机关", s:["从荟英场沿阶梯向上走，会自动触发机关装置"], r:"解锁成就 + 顶级武器升阶材料"},
+    {t:"天柱墟秘宝", s:["先在避难所领取藏宝图","返回后地图上出现多个黄色光圈，每个光圈对应一枚秘宝碎片","按图索骥抵达最终宝藏位置"], r:"秘宝 + 碎片"},
+    {t:"诡秘芳园", s:["继续向纵深推进到诡秘芳园","与燃山石学者对话接取样本收集任务","找到并提交三处指定样本"], r:"样本任务奖励"},
+    {t:"修复石碑（最隐蔽）", s:["位于地图左下角，需要贴墙移动才能抵达","三座石碑分别在：入口通道正前方、废墟建筑后方、避难所楼梯转角","全部提交后开启双重大宝箱"], r:"隐藏头像框、铸星金、升阶材料、稀有图纸"},
+    {t:"效率提示", s:["把地图缩放到最大层级，所有交互点位会清晰呈现","区域内小宝箱与零散资源属补充项，不收集不影响核心进度","整条动线约 30 分钟可以走完"], r:""}
+  ]},
+  {region:"云梦泽 / 观海台", lv:"中期 · 遗石残像聚集区", items:[
+    {t:"观海台 · 疑失残阵（顺序陷阱）", s:["初始有一根石柱已在正确落点，但它正好卡在通往第二根石柱的唯一通道上","必须先把这根「占位柱」横向移开，腾出通道","把内部石柱推到位后，再把占位柱沿原路复位","顺序错了会直接锁死，只能用机关旁的重置交互重来"], r:"环金为主，附突破书、天赋书、体力药、传送券"},
+    {t:"云下津断桥山洞（当前最难）", s:["入口只看得到一根石柱，推到位宝箱也没反应","另外两根被锁在后方双门里：左门机关藏在门前灌木 / 树枝下（普攻清掉即可），右门机关被碎石压着（击碎障碍）","开门后先别急着推石柱：左门后的墙体可开启，内有宝箱；右门内有环金资源","最终顺序：右柱居中、中柱居右、左柱居左，三束激光同时命中宝箱"], r:"门内宝箱 + 环金 + 最终宝箱"},
+    {t:"云梦泽瀑布隐藏洞穴", s:["需要冰系技能冻住水面才能进入"], r:"隐藏洞穴奖励"}
+  ]},
+  {region:"春溪漫滩 · 飞升遗迹", lv:"新手区 · 三段式解谜", items:[
+    {t:"遗石残阵三段流程", s:["第一段：场地中央是待解锁宝箱，四周是可推动的光柱石柱；逐一挪动并微调角度，让所有光柱的光线全部对准中央宝箱，解锁后开启上层通路","第二段：开完宝箱向后转沿台阶前进，台阶左侧有可牵引的石块，长按牵引把它拉到上下移动的升降石板旁；等石板抬升时带着石块站上去，借石板抵达最高平台；把石块放在地面的压力按钮上压住","第三段：按钮压稳后对面下方的地窖门开启，跳下进门；视角往右看，下蹲俯身穿过墙体小洞往里走，通道尽头就是最终探秘宝箱"], r:"探秘宝箱 + 探索完成"}
+  ]},
+  {region:"稷下学院 / 春溪原", lv:"起始区域", items:[
+    {t:"关键点位", s:["云根：互动后解锁共鸣能力【原初之流】","溯洄营地：芷青处解锁制药（蜂草散）","春幽水潭、古丘城台阶：渡石","古丘城：元歌傀儡 Boss 战","珠玑树许愿石：支线小剧情","学士鹅答题：溯洄营地传送点附近，答对 3 题领奖（固定答案：霜云镇 → 百鸣港 → 珠玑树），答错会被顶飞重置"], r:"经验 + 道具"}
+  ]},
+  {region:"隐匿村", lv:"支线 · 隐藏任务", items:[
+    {t:"消失的英雄", s:["与 NPC 宿尘对话触发任务","按 ESC 调出时间系统，把游戏内时间设为凌晨，守卫才会离岗","多层踏板 + 燃烧石 + 钥匙 + 旋转机关 + 电梯的组合解谜","部分嵌入地面的宝箱需要近战英雄起跳攻击才能开启"], r:"孙膑限定皮肤等稀有奖励"}
+  ]}
+];
+const SPOT_TYPES = [
+  {t:"共鸣试炼", d:"探秘点的一种，通常是战斗或共鸣相关的挑战点。"},
+  {t:"青铜石碑", d:"比遗石残像简单的解谜机关，难度较低、分布广，适合练手。"},
+  {t:"遗石残像", d:"激光推柱解谜，难度最高。奖励以环金为主，附带突破书、天赋书、体力药、传送券，是长线养成的稳定来源。"},
+  {t:"遗迹寻踪", d:"以搜寻与路径探索为主的探秘点。"}
+];
+const RELIC_STEPS = [
+  "全局扫描：先看有没有被锁住的石柱或封闭区域（石门、灌木、碎石）。",
+  "先解除封锁：清树枝、击碎石块、激活隐藏机关，同时把门内宝箱与环金先收掉。",
+  "再规划顺序：按推箱子逻辑反向推导——已就位的石柱可能挡路，要先移开再复位。",
+  "卡死就重置：用机关旁的重置交互重启，不要硬推。",
+  "先清周边资源再专心解密，避免来回跑。"
+];
+
+/* ============ 图片素材（平台托管，链接长期有效） ============ */
+const IMG_HERO = {
+  yuanliu:"assets/h_yuanliu.jpg",
+  kai:"assets/h_kai.jpg",
+  mulan:"assets/h_mulan.jpg",
+  lengchun:"assets/h_lengchun.jpg",
+  yao:"assets/h_yao.jpg",
+  jialuo:"assets/h_jialuo.jpg",
+  mengya:"assets/h_mengya.jpg",
+  shangxiang:"assets/h_shangxiang.jpg",
+  libai:"assets/h_libai.jpg",
+  feihan:"assets/h_feihan.jpg",
+  xishi:"assets/h_xishi.jpg",
+  zhaojun:"assets/h_zhaojun.jpg",
+  sunbin:"assets/h_sunbin.jpg",
+  luban:"assets/h_luban.jpg",
+  longya:"assets/h_longya.jpg"
+};
+const IMG_MAP = {
+  "稷下学院":"assets/m_jixia.jpg",
+  "梦启春溪原 / 春溪漫滩":"assets/m_chunxi.jpg",
+  "天柱墟":"assets/m_tianzhu.jpg",
+  "观星群山 / 烟痕谷":"assets/m_yanhen.jpg",
+  "云梦泽":"assets/m_yunmeng.jpg",
+  "通天塔":"assets/m_tongtian.jpg",
+  "彩云盆地":"assets/m_caiyun.jpg",
+  "姑射山（S2 新）":"assets/m_gushe.jpg",
+  "居梦谷":"assets/m_jumeng.jpg",
+  "隐匿村":"assets/m_yinni.jpg"
+};
+const heroImg = h => IMG_HERO[h.id] ? `<img class="thumb" src="${IMG_HERO[h.id]}" alt="${esc(h.name)} ${esc(h.title)}" loading="lazy">` : "";
+const mapImg = m => IMG_MAP[m.name] ? `<img class="thumb map" src="${IMG_MAP[m.name]}" alt="${esc(m.name)}" loading="lazy">` : "";
+const IMG_BOSS = {
+  dixin:"assets/b_dixin.jpg",
+  yuange:"assets/b_yuange.jpg",
+  qingyue:"assets/b_qingyue.jpg",
+  xinhong:"assets/b_xinhong.jpg",
+  bifang:"assets/b_bifang.jpg",
+  shendao:"assets/b_shendao.jpg",
+  rongyan:"assets/b_rongyan.jpg",
+  bingshuang:"assets/b_bingshuang.jpg",
+  shuangying:"assets/b_shuangying.jpg",
+  quanyuan:"assets/b_quanyuan.jpg",
+  cangzhou:"assets/b_cangzhou.jpg",
+  fentian:"assets/b_fentian.jpg",
+  liexi:"assets/b_liexi.jpg"
+};
+const IMG_WILD = {
+  "燎原巨蜥":"assets/w_liaoyuan.jpg",
+  "芒鬓巨熊（公熊 / 母熊）":"assets/w_mangxiong.jpg"
+};
+const IMG_GUIDE = {
+  "隐藏 Boss · 焚天蛮炬":"assets/b_fentian.jpg",
+  "隐藏 Boss · 凛绒":"assets/g_linrong.jpg",
+  "隐藏 Boss · 白猿翁":"assets/g_baiyuan.jpg"
+};
+const bossImg = b => IMG_BOSS[b.id] ? `<img class="thumb boss" src="${IMG_BOSS[b.id]}" alt="${esc(b.name)} Boss 战斗画面" loading="lazy">` : "";
+const wildImg = w => IMG_WILD[w.n] ? `<img class="thumb boss" src="${IMG_WILD[w.n]}" alt="${esc(w.n)} 野外强敌" loading="lazy">` : "";
+const guideImg = it => IMG_GUIDE[it.t] ? `<img class="thumb guide" src="${IMG_GUIDE[it.t]}" alt="${esc(it.t)}" loading="lazy">` : "";
+
+/* ============ 工具函数 ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const stars = n => "★".repeat(n) + "<span style='opacity:.28'>" + "★".repeat(5-n) + "</span>";
+const pill = (txt, cls) => `<span class="pill ${cls||""}">${esc(txt)}</span>`;
+const rolePill = r => `<span class="pill ${ROLE[r].cls}">${ROLE[r].label}</span>`;
+
+function store(k, v){
+  try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"{}"); localStorage.setItem(k, JSON.stringify(v)); }
+  catch(e){ return {}; }
+}
+
+/* ============ 路由 ============ */
+function go(id, anchor){
+  location.hash = id;
+  if(anchor){ setTimeout(()=>{ const el=document.getElementById(anchor); if(el) el.scrollIntoView({behavior:"smooth"}); }, 80); }
+}
+function router(){
+  let id = (location.hash||"#home").slice(1);
+  if(!VIEWS.some(v=>v.id===id)) id="home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $("#v-"+id).classList.add("on");
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.id===id));
+  window.scrollTo({top:0,behavior:"instant"});
+}
+window.addEventListener("hashchange", router);
+
+/* ============ 视图：首页 ============ */
+function viewHome(){
+  const t = HEROES.filter(h=>h.obtainTag==="free").map(h=>h.name).join("、");
+  return `
+  <div class="hero" style="background-image:linear-gradient(115deg,rgba(11,16,33,.96) 0%,rgba(15,23,48,.90) 45%,rgba(15,23,48,.62) 100%),url('assets/m_jixia.jpg');background-size:cover;background-position:center">
+    <span class="badge">S2 赛季「剑心不灭」· 2026-12-03 开服</span>
+    <h2>从峡谷到世界，<em>一份能直接抄作业</em>的攻略全书</h2>
+    <p>覆盖新手入门、共鸣英雄、共流配队、Boss 机制、地图探索、资源养成与副本玩法。全部内容按 S2 现行机制（单共鸣 + 共流）整理，旧版“双共鸣切换”攻略已不适用。</p>
+    <div class="cta">
+      <button class="btn" onclick="go('basics')">新手先看这里</button>
+      <button class="btn ghost" onclick="go('heroes')">查英雄</button>
+      <button class="btn ghost" onclick="go('boss')">打 Boss</button>
+      <button class="btn ghost" onclick="go('resource')">资源规划</button>
+    </div>
+  </div>
+
+  <div class="note tip"><b>30 秒看懂这游戏：</b>你是“元流之子”，可以和王者英雄共鸣并使用他们的技能。S2 起战斗为<b>主共鸣 + 共流</b>：操作一名英雄，另一名作为共流位充能放援护技。地图是无缝开放世界，可以攀爬、滑翔、潜水、钩索；养成线是流脉、凝武、铭文、装备、唤灵、共流六条。</div>
+
+  <h3 class="sec">核心要点速览 <small>先记住这 8 条</small></h3>
+  <div class="grid g4">
+    ${[
+      ["只养两个角色","一主 C + 一共流位，资源分散等于开荒崩盘"],
+      ["30 级前定阵容","之后流脉稀有材料限量，材料冲突会卡进度"],
+      ["体力别溢出","上限 360，溢出存溢光露盏（上限 1000）"],
+      ["每日先清朝闻道","不耗体力，120 活跃度拿满，稳定经验来源"],
+      ["每周清周本","奇境 2 次、灾兽共斗、狩邪猎影，错过不补"],
+      ["红光要反制","完美闪避或控制反制，削韧 + 眩晕"],
+      ["破势才是输出窗口","打空白色韧性条，Boss 倒地防御暴跌"],
+      ["晶珀留 2000+","后期买周本次数、体力与刚需材料"]
+    ].map(([a,b])=>`<div class="card"><h5>${a}</h5><p>${b}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">免费能拿到的共鸣 <small>零氪也有完整阵容</small></h3>
+  <div class="note"><b>免费共鸣：</b>${esc(t)}。S2 起伽罗与铠加入新手初始可选，共鸣与战力都能靠游戏内体验成长获取。</div>
+
+  <h3 class="sec">成长时间线 <small>什么等级解锁什么</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>等级</th><th>解锁内容</th><th>说明</th></tr></thead>
+    <tbody>${TIMELINE.map(r=>`<tr><td><span style="color:var(--gold2);font-weight:700">${r.lv}</span></td><td><span>${r.t}</span></td><td><span style="color:var(--muted)">${r.d}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">去哪找什么 <small>按需求跳转</small></h3>
+  <div class="grid g3">
+    ${[
+      ["heroes","共鸣英雄","15 名共鸣的技能、连招、获取方式与搭配建议"],
+      ["team","共流与配队","S2 共流机制 + 12 组推荐配队 + 配队雷区"],
+      ["boss","Boss 攻略",`${BOSSES.length} 个 Boss 的阶段机制与应对，含猩红神兽陨石打法`],
+      ["wild","野外强敌","燎原巨蜥、芒鬓巨熊的普通/狂暴机制与逃课点位"],
+      ["map","地图探索","10 大区域 + 逐区域流程攻略：隐藏 Boss、隐藏任务、遗石残像解法"],
+      ["resource","资源养成","货币、体力、养成线总览、材料来源与每日每周清单"],
+      ["spirit","唤灵装备","13 只唤灵图鉴 + 19 套套装全集、部位属性、淬炼与铭文"],
+      ["collect","收集成就","溯闻 / 鲲游 / 问迹 / 绘影章 / 隐藏任务与全收集习惯"],
+      ["homestead","家园生活","种植、建造、渔场、宴请、牧场、宠物与百工币"],
+      ["dungeon","副本玩法","17 种玩法入口、解锁等级与奖励"],
+      ["pvp","竞技PVP","7 种竞技模式、匹配规则、段位奖励与实战技巧"],
+      ["pay","付费外观","不卖数值的商业化模型、皮肤档位、卡池、月卡战令"],
+      ["glossary","术语速查",`${GLOSSARY.length} 条术语，看攻略不再卡词`]
+    ].map(([id,n,d])=>`<div class="card click" onclick="go('${id}')"><h5>${n} <span class="pill gold">进入</span></h5><p>${d}</p></div>`).join("")}
+  </div>`;
+}
+
+/* ============ 视图：新手入门 ============ */
+function viewBasics(){
+  return `
+  <h3 class="sec">操作键位 <small>PC 键鼠端默认键位，移动端为右下角图标</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>按键</th><th>作用</th></tr></thead>
+    <tbody>${KEYS.map(k=>`<tr><td><span class="pill gold">${k.k}</span></td><td><span>${k.d}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note"><b>开局设置建议：</b>打开高帧率、自由攻击、锁敌头像、绝对血量最少优先，关闭多余特效；卡顿时降低分辨率、关闭动态模糊与光追、开启 DLSS/FSR。S2 已支持键鼠与手柄自定义键位。</div>
+
+  <h3 class="sec">核心战斗机制 <small>搞懂这几条，打什么本都不慌</small></h3>
+  <div class="grid g2">
+    ${BOSS_MECH.map(m=>`<div class="card"><h5>${m.t}</h5><p>${m.d}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">开荒第一天该做什么 <small>按顺序做，效率最高</small></h3>
+  <ol class="steps">
+    <li><b>先把福利领完</b>：预约奖励、首日登录礼、七日礼、邮箱附件、活动页任务，里面有晶珀、体力药与基础材料。</li>
+    <li><b>调好设置</b>：高帧率、自由攻击、锁敌头像、绝对血量最少优先；多余特效关掉。</li>
+    <li><b>练熟基础操作</b>：移动、普攻、技能、闪避、格挡，尤其是完美闪避——触发后增伤还能减伤。</li>
+    <li><b>猛推主线</b>：主线是解锁等级、地图、玩法和免费英雄的唯一途径，沿途渡石全部激活。</li>
+    <li><b>10 级后每天清朝闻道</b>：不耗体力，稳定经验与云游金。</li>
+    <li><b>顺手做英雄传记</b>：经验与流脉材料比瞎刷小怪划算得多。</li>
+    <li><b>只养两个角色</b>：主 C + 共流位，按铭文 → 流脉 → 凝武 → 装备的顺序堆资源。</li>
+    <li><b>别硬刚精英怪与高难 Boss</b>：战力不够只会卡关，浪费时间和体力。</li>
+  </ol>
+
+  <h3 class="sec">三大定位怎么选 <small>决定你的战斗风格</small></h3>
+  <div class="grid g3">
+    ${Object.entries(ROLE).map(([k,v])=>`
+      <div class="card">
+        <h5>${rolePill(k)} ${v.label}位</h5>
+        <p>${v.desc}</p>
+        <div class="kv" style="margin-top:10px">
+          <dt>代表</dt><dd>${HEROES.filter(h=>h.role===k).map(h=>h.name).join("、")}</dd>
+        </div>
+      </div>`).join("")}
+  </div>
+  <div class="note warn"><b>定位误区：</b>辅助看似操作简单，实则需要高意识与预判。S2 起辅助必须站到前台持续发挥价值，团队治疗与保护能力已被显著强化。新手如果不确定，先从对抗位或强攻位入手。</div>
+
+  <h3 class="sec">S2 相比旧版最大的变化 <small>看旧攻略前先看这里</small></h3>
+  <div class="grid g2">
+    <div class="card"><h5>战斗框架</h5><p>双共鸣随时切换 → <b>单共鸣站场 + 共流援护</b>。你只操作一名英雄，另一名变成可充能释放的共流技（护盾、治疗、增伤、削韧）。操作链路变短，注意力回到英雄技能循环与 Boss 机制博弈上。</p></div>
+    <div class="card"><h5>新手流程</h5><p>新增初始可选共鸣伽罗与铠；主线提供故事 / 冒险两种难度；Boss 红光可设为自动闪避反击；60 级前新增“王者之路”段位式成长系统；原前八章主线移入玩法手册按等级解锁，不再强制推进。</p></div>
+    <div class="card"><h5>装备减负</h5><p>新增<b>六级词条</b>、<b>定向重铸</b>（消耗材料修改随机词条）、<b>装等继承</b>（高装等可继承给词条更好的低装等装备）。刷到好词条不再因为装等低而浪费。</p></div>
+    <div class="card"><h5>多人玩法</h5><p>首个 12 人团本「剑心三问」；大世界刷怪「狩邪猎影」替代顶峰挑战；暗影试炼新副本「沧舟危澜」；3V3 车轮战「三英轮战」；新增“战团”系统（专属驻地、共享仓库、团队活跃奖励）。</p></div>
+  </div>
+
+  <h3 class="sec">画质与配置 <small>PC 端为主，卡顿时照着调</small></h3>
+  <h4>配置要求</h4>
+  <div class="grid g2">
+    ${CONFIG.spec.map(c=>`<div class="card"><h5>${esc(c.t)}</h5><p>${esc(c.d)}</p></div>`).join("")}
+  </div>
+  <h4>画质设置怎么调</h4>
+  <div class="grid g2">
+    ${CONFIG.gfx.map(c=>`<div class="card"><h5>${esc(c.t)}</h5><p>${esc(c.d)}</p></div>`).join("")}
+  </div>
+  <h4>常见问题速修</h4>
+  <ul class="bul">${CONFIG.fix.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+
+  <h3 class="sec">冲级路线 <small>元流等级怎么升最快</small></h3>
+  <div class="note tip"><b>核心思路：</b>升级的本质是“资源分级管理”——优先做经验密度最高的事，拒绝盲目探索。主线能推就一直推，卡等级时再用其他途径补。</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:170px">经验渠道</th><th style="width:80px">优先级</th><th>说明</th></tr></thead>
+    <tbody>${LEVELUP.channels.map(c=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(c.n)}</span></td><td><span style="color:var(--gold)">${c.p}</span></td><td><span>${esc(c.d)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+  <h4>分阶段策略</h4>
+  <div class="grid g2">
+    ${LEVELUP.stages.map(s=>`<div class="card"><h5>${esc(s.lv)}</h5><p>${esc(s.d)}</p></div>`).join("")}
+  </div>
+  <h4>冲级避坑</h4>
+  <ul class="bul">${LEVELUP.avoid.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+}
+
+/* ============ 视图：英雄 ============ */
+let heroFilter = {role:"all", obtain:"all"};
+function viewHeroes(){
+  const list = HEROES.filter(h =>
+    (heroFilter.role==="all" || h.role===heroFilter.role) &&
+    (heroFilter.obtain==="all" || h.obtainTag===heroFilter.obtain));
+  return `
+  <h3 class="sec">共鸣英雄 <small>共 ${HEROES.length} 名 · 点击卡片查看技能、连招与搭配</small></h3>
+  <div class="filter">
+    <span class="lbl">定位</span>
+    <button class="${heroFilter.role==='all'?'on':''}" onclick="setHF('role','all')">全部</button>
+    <button class="${heroFilter.role==='atk'?'on':''}" onclick="setHF('role','atk')">强攻</button>
+    <button class="${heroFilter.role==='def'?'on':''}" onclick="setHF('role','def')">对抗</button>
+    <button class="${heroFilter.role==='sup'?'on':''}" onclick="setHF('role','sup')">辅助</button>
+  </div>
+  <div class="filter">
+    <span class="lbl">获取</span>
+    <button class="${heroFilter.obtain==='all'?'on':''}" onclick="setHF('obtain','all')">全部</button>
+    <button class="${heroFilter.obtain==='free'?'on':''}" onclick="setHF('obtain','free')">免费 / 主线</button>
+    <button class="${heroFilter.obtain==='pay'?'on':''}" onclick="setHF('obtain','pay')">晶珀 / 赛季</button>
+  </div>
+  <div class="grid g3">
+    ${list.map(h=>`
+      <div class="card click hero-card" onclick="openHero('${h.id}')">
+        ${heroImg(h)}
+        <div class="top">
+          <div class="avatar" style="background:linear-gradient(135deg,${h.color},#2b3a6b)">${esc(h.name[0])}</div>
+          <div>
+            <h5 style="margin:0">${esc(h.name)} <span style="color:var(--muted);font-weight:400;font-size:13px">· ${esc(h.title)}</span></h5>
+            <div class="meta">${rolePill(h.role)} ${pill(h.obtainTag==="free"?"免费":"晶珀/赛季", h.obtainTag==="free"?"free":"pay")} <span class="stars">${stars(h.diff)}</span></div>
+          </div>
+        </div>
+        <p>${esc(h.sub)}</p>
+        <p style="margin-top:6px;font-size:13px">获取：${esc(h.obtain)}</p>
+      </div>`).join("") || `<div class="card"><p>没有符合条件的英雄。</p></div>`}
+  </div>
+  <div class="note"><b>难度说明：</b>★ 越多代表操作要求越高。★1–2 适合新手开荒，★★★ 需要熟练掌握形态切换、控血线或卡点派生。</div>
+  <div class="note tip"><b>S2 后续共鸣：</b>泉渊目前以 12 人团本「剑心三问」最终 Boss 的身份登场；官方已确认她将作为 S2 后续赛季内容开放，获取方式随新一期战令一同开启。当前可玩共鸣共 ${HEROES.length} 名。</div>`;
+}
+function setHF(k,v){ heroFilter[k]=v; render("heroes"); }
+
+function openHero(id){
+  const h = HEROES.find(x=>x.id===id); if(!h) return;
+  $("#modal").innerHTML = `
+    <button class="close" onclick="closeModal()">✕</button>
+    ${IMG_HERO[h.id] ? `<img class="heroimg" src="${IMG_HERO[h.id]}" alt="${esc(h.name)} ${esc(h.title)}">` : ""}
+    <h3>${esc(h.name)} <span style="color:var(--muted);font-size:15px;font-weight:400">· ${esc(h.title)}</span></h3>
+    <div class="sub">${rolePill(h.role)} ${pill(h.sub)} ${pill("操作难度 "+h.diff+" 星","gold")} ${pill(h.obtain, h.obtainTag==="free"?"free":"pay")}</div>
+    <div class="note tip"><b>定位：</b>${ROLE[h.role].desc}。${esc(h.pair)}</div>
+    <h6>技能组</h6>
+    ${h.skills.map(s=>`<div class="skill"><span class="key">${esc(s.k)}</span><b>${esc(s.n)}</b><p>${esc(s.d)}</p></div>`).join("")}
+    <h6>推荐连招</h6>
+    <div class="note"><b>${esc(h.combo)}</b></div>
+    <h6>实战要点</h6>
+    <ul class="bul">${h.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+  $("#mask").classList.add("show");
+}
+function closeModal(){ $("#mask").classList.remove("show"); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ============ 视图：配队 ============ */
+function viewTeam(){
+  const tiers = ["T0","T1"];
+  return `
+  <h3 class="sec">共流系统与配队原则 <small>S2 现行框架</small></h3>
+  <div class="grid g2">
+    ${TEAMS.rules.map(r=>`<div class="card"><h5>${esc(r.t)}</h5><p>${esc(r.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">推荐配队 <small>主共鸣 + 共流位，按强度分档</small></h3>
+  ${tiers.map(t=>`
+    <h4>${t} 档</h4>
+    <div class="grid g2">
+      ${TEAMS.list.filter(x=>x.tier===t).map(x=>`
+        <div class="card">
+          <h5>${pill(x.tier, x.tier==="T0"?"gold":"")} ${esc(x.main)} <span style="color:var(--gold)">+</span> ${esc(x.sub)} ${pill(x.tag)}</h5>
+          <p>${esc(x.d)}</p>
+        </div>`).join("")}
+    </div>`).join("")}
+
+  <h3 class="sec">配队雷区 <small>踩一个就容易卡关</small></h3>
+  <div class="note warn"><b>避坑清单：</b><ul class="bul" style="margin-top:8px">${TEAMS.pitfall.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+
+  <h3 class="sec">共流技怎么放才不亏 <small>操作节奏</small></h3>
+  <ol class="steps">
+    <li><b>共流技留给机制窗口</b>：Boss 红光蓄力、破势倒地、虚弱期是最佳释放时机，平时别随手交。</li>
+    <li><b>护盾类共流提前挂</b>：如王昭君的冰霜护盾可持续 15 秒，在 Boss 大招前挂上收益最大。</li>
+    <li><b>增伤类共流先于爆发</b>：鲁班爆伤、龙牙破甲要先于主 C 的绝技，顺序错了伤害差一截。</li>
+    <li><b>治疗类共流看血线</b>：S2 辅助治疗能力已强化，别等残血才放，波动 / 护盾类提前覆盖伤害段。</li>
+    <li><b>主共鸣技能循环别断</b>：S2 的核心乐趣在于单英雄的完整循环，共流只是援护，不要为了放共流技打乱自己的输出节奏。</li>
+  </ol>`;
+}
+
+/* ============ 视图：Boss ============ */
+function viewBoss(){
+  return `
+  <h3 class="sec">通用 Boss 机制 <small>先搞懂这 6 条，再看具体 Boss</small></h3>
+  <div class="grid g3">
+    ${BOSS_MECH.map(m=>`<div class="card"><h5>${m.t}</h5><p>${m.d}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">Boss 图鉴速览 <small>共 ${BOSSES.length} 个 · 点卡片直达详细打法</small></h3>
+  <div class="grid g3">
+    ${BOSSES.map(b=>`
+      <div class="card click" onclick="jumpBoss('${b.id}')">
+        ${bossImg(b)}
+        <h5>${esc(b.name)} ${pill(b.tag)}</h5>
+        <p>${esc(b.where)}</p>
+      </div>`).join("")}
+  </div>
+
+  <h3 class="sec">Boss 图鉴与打法 <small>共 ${BOSSES.length} 个 · 点击展开阶段机制与应对</small></h3>
+  ${BOSSES.map((b,i)=>`
+    <div class="acc ${i===3?'open':''}" id="boss-${b.id}">
+      <div class="hd" onclick="toggleAcc(this)">
+        <span>${esc(b.name)}</span>
+        ${pill(b.tag)} ${pill(b.where)}
+        <span class="stars" title="难度">${stars(b.diff)}</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="bd">
+        ${bossImg(b)}
+        <p style="color:var(--muted);margin:12px 0">${esc(b.summary)}</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th style="width:150px">阶段 / 招式</th><th>机制表现</th><th>应对方法</th></tr></thead>
+          <tbody>${b.phases.map(p=>`<tr><td><span style="color:var(--gold2);font-weight:600">${esc(p.p)}</span></td><td><span>${esc(p.m)}</span></td><td><span style="color:#b9f5d0">${esc(p.c)}</span></td></tr>`).join("")}</tbody>
+        </table></div>
+        <ul class="bul">${b.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+    </div>`).join("")}
+
+  <h3 class="sec">开荒期打 Boss 的准备清单 <small>通用</small></h3>
+  <ul class="bul">
+    <li><b>备药</b>：百草堂买基础药（铜钱、每日限购），或用百草家自己炼；高难本带暴击药、攻击药、解控药与抗性药。</li>
+    <li><b>吃饭</b>：肴馔家的增益饭菜能提供攻击 / 防御临时 Buff，打周本前吃一份。</li>
+    <li><b>看装等</b>：装等低于 Boss 会降伤，差距过大直接刮痧。</li>
+    <li><b>定分工</b>：谁破韧、谁保血、谁吃机制，固定队提前说好；野排至少确认有治疗。</li>
+    <li><b>先观察再输出</b>：多数 Boss 招式前摇明显（红光、金光、直立、抬手），第一轮以观察为主。</li>
+  </ul>`;
+}
+function toggleAcc(el){ el.parentElement.classList.toggle("open"); }
+function jumpBoss(id){
+  const el = document.getElementById("boss-" + id);
+  if(!el) return;
+  el.classList.add("open");
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ============ 视图：地图 ============ */
+function viewMap(){
+  return `
+  <h3 class="sec">世界区域一览 <small>共 ${MAPS.length} 个主要区域</small></h3>
+  <div class="grid g2">
+    ${MAPS.map(m=>`
+      <div class="card">
+        ${mapImg(m)}
+        <h5>${esc(m.name)} ${pill(m.tag,"gold")} ${pill(m.lv)}</h5>
+        <p>${esc(m.d)}</p>
+        <ul class="bul" style="margin-top:8px">${m.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      </div>`).join("")}
+  </div>
+
+  <h3 class="sec">探索机制 <small>渡石、解谜、宝箱、移动方式</small></h3>
+  <div class="grid g2">
+    ${EXPLORE.map(e=>`<div class="card"><h5>${esc(e.t)}</h5><p>${esc(e.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">跑图效率建议 <small>少走冤枉路</small></h3>
+  <ol class="steps">
+    <li><b>渡石优先</b>：推主线时沿途渡石全部激活；地图上点渡石可标记路线自动寻路。</li>
+    <li><b>先清主线再回头收集</b>：主线解锁地图与玩法，收集可以之后按区域补。</li>
+    <li><b>做溯闻 / 鲲游时随手扫一圈</b>：很多隐藏宝箱就在任务结束点附近。</li>
+    <li><b>多用钩索、滑翔、云舟</b>：S2 新增纵向快速跳跃，垂直地形不再靠爬。</li>
+    <li><b>看到发光点就捡</b>：草药、矿石、食材、燃山石，后期全都要用。</li>
+    <li><b>遇到解谜先清周边</b>：把周围资源拿完再专心推石柱，避免来回跑。</li>
+  </ol>
+
+  <h3 class="sec">区域详细攻略 <small>隐藏 Boss、隐藏任务、解谜流程逐步走</small></h3>
+  <div class="note tip"><b>用法：</b>下面按区域列出可直接照做的流程，包括隐藏 Boss 触发方式、隐藏任务链条与高难解谜的推进顺序。隐藏内容不主动提示，卡住时按步骤对照即可。</div>
+  ${MAPGUIDE.map(g=>`
+    <div class="acc">
+      <div class="hd" onclick="toggleAcc(this)"><span>${esc(g.region)}</span> ${pill(g.lv,"gold")}<span class="arrow">▶</span></div>
+      <div class="bd">
+        ${g.items.map(it=>`
+          <h6>${esc(it.t)}</h6>
+          ${guideImg(it)}
+          <ol class="steps">${it.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+          ${it.r?`<p style="color:#b9f5d0;font-size:13.5px">奖励：${esc(it.r)}</p>`:""}
+        `).join("")}
+      </div>
+    </div>`).join("")}
+
+  <h3 class="sec">探秘点的四种类型 <small>地图上看到这些图标就知道是什么</small></h3>
+  <div class="grid g4">
+    ${SPOT_TYPES.map(s=>`<div class="card"><h5>${esc(s.t)}</h5><p>${esc(s.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">遗石残像专题 <small>全图最难解谜的通用打法</small></h3>
+  <div class="note"><b>机制：</b>推动 3 根发射激光的石柱，让所有光束同时命中中央宝箱即可开启。本质是推箱子——已就位的石柱可能挡住别人的路，必须先移开再复位。</div>
+  <h4>五步通关法</h4>
+  <ol class="steps">${RELIC_STEPS.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+  <div class="note warn"><b>最常见的失败原因：</b>没做全局观察就开始推。推错顺序会造成不可逆锁死，只能重置重来——所以“先看、先解锁、先收资源，最后才推”。</div>
+
+  <h3 class="sec">时段 / 元素 / 交互触发汇总 <small>隐藏内容不会主动提示</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:150px">触发条件</th><th style="width:230px">典型场景</th><th>具体做法</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:var(--gold2);font-weight:600">时段（凌晨）</span></td><td><span>隐匿村「消失的英雄」</span></td><td><span>按 ESC 调出时间系统，把游戏内时间设为凌晨，守卫离岗后才能继续推进。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">冰系技能</span></td><td><span>云梦泽瀑布隐藏洞穴</span></td><td><span>用冰系技能冻住水面才能进入。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">灼流 / 火罐子</span></td><td><span>姑射山隐藏 Boss · 凛绒</span></td><td><span>烧掉挡路的藤蔓，才能走到升降台按 F 下落。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">F 键交互物</span></td><td><span>焚天蛮炬、天地一醉</span></td><td><span>触摸岩浆区的铁锤召唤火牛；把酒坛放到木桌上触发动画并开启宝箱。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">潜水 / 跳跃</span></td><td><span>云下津断桥山洞、凛绒洞窟</span></td><td><span>跳水潜泳进入神殿或深潭，再顺着水道游到对岸。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">机关与道具</span></td><td><span>遗石残像、燃山石</span></td><td><span>推石柱让三束激光同时命中宝箱；燃山石放置在踏板 / 机关上触发。</span></td></tr>
+      <tr><td><span style="color:var(--gold2);font-weight:600">近战起跳攻击</span></td><td><span>隐匿村嵌入地面的宝箱</span></td><td><span>部分宝箱需要近战英雄起跳攻击才能开启。</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sec">探索度自查 <small>怎么确认自己没漏东西</small></h3>
+  <ul class="bul">
+    <li>把地图缩放到最大层级，所有交互点位（渡石、探秘点、宝箱、遗石残像）都会清晰呈现。</li>
+    <li>逐区域看探索度覆盖率，比凭记忆靠谱。</li>
+    <li>任务追踪（V）可以显示目标距离；地图指针消失多半是没开追踪，重新点击追踪即可。</li>
+    <li>S2 起逍遥游支持遗漏奖励补领，漏了可以回头领，不用重开档。</li>
+    <li>隐藏内容常与时段、天气、元素技能相关：隐匿村要凌晨，云梦泽瀑布要冰系技能，凛绒要灼流或火罐子。</li>
+  </ul>`;
+}
+
+/* ============ 视图：资源 ============ */
+function viewResource(){
+  const st = store("hokw_check");
+  const done = id => st[id] ? "done" : "";
+  const box = id => `<span class="box">${st[id]?"✓":""}</span>`;
+  const total = DAILY.length + WEEKLY.length;
+  const cnt = [...DAILY,...WEEKLY].filter(x=>st[x.id]).length;
+  return `
+  <h3 class="sec">货币体系 <small>先分清“能肝的”和“充值的”</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>货币</th><th>类型</th><th>用途</th><th>主要来源</th></tr></thead>
+    <tbody>${CURRENCY.map(c=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(c.n)}</span></td><td><span>${esc(c.t)}</span></td><td><span>${esc(c.u)}</span></td><td><span style="color:var(--muted)">${esc(c.s)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note warn"><b>别混淆：</b>璇晶是充值货币，不能抽秘藏之露；晶珀是可肝货币，能换英雄与外观。抽卡 150 晶珀 / 抽，120 抽保底。</div>
+
+  <h3 class="sec">体力机制与分配 <small>每天最值钱的资源</small></h3>
+  <div class="grid g2">
+    <div class="card"><h5>体力怎么来</h5><ul class="bul">${STAMINA.base.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h5>体力花在哪</h5><ul class="bul">${STAMINA.use.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div>
+  <h4>按等级段的体力规划</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:130px">等级段</th><th>分配方案</th></tr></thead>
+    <tbody>${STAMINA.plan.map(p=>`<tr><td><span style="color:var(--gold2);font-weight:700">${p.lv}</span></td><td><span>${esc(p.p)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">每日 / 每周清单 <small>勾选记录，保存在本机浏览器</small></h3>
+  <div class="progress"><i style="width:${Math.round(cnt/total*100)}%"></i></div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:12px">本周完成度：${cnt} / ${total}　<button class="btn ghost" style="padding:4px 12px;font-size:12.5px" onclick="resetCheck()">重置清单</button></p>
+  <div class="grid g2">
+    <div>
+      <h4>每日必做</h4>
+      <ul class="check">${DAILY.map(d=>`<li class="${done(d.id)}" onclick="tick('${d.id}')">${box(d.id)}<span class="txt">${esc(d.t)}<small>${esc(d.s)}</small></span></li>`).join("")}</ul>
+    </div>
+    <div>
+      <h4>每周必清</h4>
+      <ul class="check">${WEEKLY.map(d=>`<li class="${done(d.id)}" onclick="tick('${d.id}')">${box(d.id)}<span class="txt">${esc(d.t)}<small>${esc(d.s)}</small></span></li>`).join("")}</ul>
+    </div>
+  </div>
+
+  <h3 class="sec">养成线总览 <small>战力从哪来 · 共 ${GROWTH.length} 条</small></h3>
+  <div class="grid g2">
+    ${GROWTH.map(g=>`<div class="card"><h5>${esc(g.n)}</h5><p>${esc(g.d)}</p><p style="margin-top:8px;color:#b9f5d0">${esc(g.tip)}</p></div>`).join("")}
+  </div>
+  <div class="note"><b>养成优先级：</b>铭文（全共鸣通用、见效最快）→ 流脉（主 C 核心分支）→ 凝武（大量攻击力、优先级高于流脉）→ 装备（前期主线装够用）。所有资源优先给主 C，共流位排后。</div>
+
+  <h3 class="sec">材料来源速查 <small>缺什么去哪刷</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>材料</th><th>获取途径</th><th>用途</th><th>注意</th></tr></thead>
+    <tbody>${MATERIALS.map(m=>`<tr><td><span style="font-weight:600">${esc(m.n)}</span></td><td><span>${esc(m.s)}</span></td><td><span>${esc(m.u)}</span></td><td><span style="color:#ffb1a8">${esc(m.w)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">S2 赛季福利 <small>「剑心不灭」首月活动，限时领取</small></h3>
+  <div class="grid g2">
+    <div class="card"><h5>登录与试用</h5><ul class="bul">
+      <li>12 月 3 日当天登录即领 1000 晶珀，首周累计可领 1360 晶珀。</li>
+      <li>登录赠送「共鸣契」，可免费试用包括李白在内的所有未拥有共鸣 7 天——想试新英雄不必先买。</li>
+    </ul></div>
+    <div class="card"><h5>活动产出与战令</h5><ul class="bul">
+      <li>参与新赛季探索与首月各项活动，累计可获得 7000+ 晶珀。</li>
+      <li>同期奖励包含全新时装、凝武外观、赛季盲盒、唤灵、宠物与「相会之契」。</li>
+      <li>解锁并升级 S2 战令可得共鸣「李白 · 青莲剑仙」与皮肤「李白 · 将进酒」。</li>
+    </ul></div>
+  </div>
+  <div class="note warn"><b>时效提醒：</b>以上为官方首月福利信息，具体档期与领取条件以游戏内活动页为准；限时奖励错过档期通常不补发。</div>
+
+  <h3 class="sec">生活职业（百家） <small>战斗力的一部分</small></h3>
+  <div class="grid g3">
+    ${LIFESKILL.map(l=>`<div class="card"><h5>${esc(l.n)}</h5><p>${esc(l.d)}</p><p style="margin-top:8px;color:#b9f5d0">${esc(l.tip)}</p></div>`).join("")}
+  </div>
+  <div class="note"><b>S2 新增：</b>百家赛季专精随赛季同步开放，生活职业在赛季内会新增对应的专精内容；打本前的制药与烹饪增益依旧是固定环节。</div>`;
+}
+function tick(id){ const st=store("hokw_check"); st[id]=!st[id]; store("hokw_check", st); render("resource"); }
+function resetCheck(){ store("hokw_check", {}); render("resource"); }
+
+/* ============ 视图：副本 ============ */
+function viewDungeon(){
+  const groups = ["日常","材料本","周本","大世界","试炼","12 人团本","爬塔","一次性探索","PVP","休闲"];
+  const other = DUNGEONS.filter(d=>!groups.includes(d.type));
+  return `
+  <h3 class="sec">玩法手册总览 <small>按类型分组 · 共 ${DUNGEONS.length} 种玩法</small></h3>
+  <div class="note tip"><b>优先级口诀：</b>每日必做朝闻道（不耗体力）与日行修炼（清体力）；每周必清奇境、灾兽共斗、狩邪猎影；阶段性推进逍遥游、鲲梦决、居所与百家。</div>
+  ${groups.map(g=>{
+    const items = DUNGEONS.filter(d=>d.type===g);
+    if(!items.length) return "";
+    return `<h4>${g}</h4><div class="grid g2">${items.map(d=>`
+      <div class="card">
+        <h5>${esc(d.n)} ${pill(d.lv,"gold")}</h5>
+        <p>${esc(d.d)}</p>
+        <p style="margin-top:8px;color:#b9f5d0">${esc(d.tip)}</p>
+      </div>`).join("")}</div>`;
+  }).join("")}
+  ${other.length?`<h4>其他</h4><div class="grid g2">${other.map(d=>`
+      <div class="card"><h5>${esc(d.n)} ${pill(d.lv,"gold")}</h5><p>${esc(d.d)}</p><p style="margin-top:8px;color:#b9f5d0">${esc(d.tip)}</p></div>`).join("")}</div>`:""}
+
+  <h3 class="sec">副本奖励的三种发放方式 <small>别以为没拿到就是没给</small></h3>
+  <div class="grid g3">
+    <div class="card"><h5>即时到账</h5><p>经验、金币等自动进入背包，无需操作。</p></div>
+    <div class="card"><h5>副本内拾取</h5><p>地面掉落与宝箱需要手动捡取；副本重置前可以重复进入补捡。</p></div>
+    <div class="card"><h5>结算 / 首通奖励</h5><p>在结算页面或玩法手册中领取，长期有效，不会过期。</p></div>
+  </div>
+
+  <h3 class="sec">社交系统：社团与战团 <small>组队收益与固定队</small></h3>
+  <div class="grid g2">
+    <div class="card">
+      <h5>社团（10 级开放） ${pill("社交养成","gold")}</h5>
+      <p>主界面右下角【社团】入口，可申请加入，也可消耗少量游戏内货币自建。成员的日常与协作任务都会计入活跃度，活跃度可解锁社团科技树、社团商店与限时活动奖励。</p>
+      <ul class="bul" style="margin-top:8px">
+        <li>入社后可用内置聊天频道约人、一键邀请副本队友、查看成员列表与个人贡献值排名。</li>
+        <li>每周有社团周礼包与限时共建任务，属于稳定的额外资源来源。</li>
+        <li>新手建议先加入在线人数多、标注「活跃」的社团，审核通过率与功能体验都更好；熟悉机制后再考虑自建。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>战团（S2 新增） ${pill("PvE 固定队","gold")}</h5>
+      <p>专为高规格多人本设计的固定搭子组织，解决 12 人团本「找固定队友难」的问题。</p>
+      <ul class="bul" style="margin-top:8px">
+        <li>完成战团活跃目标后，全员共享等级奖励。</li>
+        <li>拥有战团专属驻地与共享仓库，成员之间可自由交换食物、药品等消耗品。</li>
+        <li>打「剑心三问」前优先在战团内组好三支 4 人小队，跨队支援与星火守护的配合会顺很多。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>野排 vs 固定队：</b>日常本野排够用；周本、灾兽共斗与 12 人团本建议固定队，机制分工（破韧 / 保血 / 吃机制）提前说好，能省掉大部分翻车时间。</div>`;
+}
+
+/* ============ 视图：FAQ ============ */
+function viewFaq(){
+  return `
+  <h3 class="sec">常见问题 <small>共 ${FAQ.length} 条 · 点击展开</small></h3>
+  ${FAQ.map((f,i)=>`
+    <div class="acc ${i===0?'open':''}">
+      <div class="hd" onclick="toggleAcc(this)"><span>${esc(f.q)}</span><span class="arrow">▶</span></div>
+      <div class="bd"><p style="margin-top:12px;color:var(--muted)">${esc(f.a)}</p></div>
+    </div>`).join("")}
+
+  <h3 class="sec">开荒避坑总表 <small>把这些记牢，少走 90% 弯路</small></h3>
+  <div class="grid g2">
+    <div class="card"><h5>资源类</h5><ul class="bul">
+      <li>晶珀留 2000 以上，别前期抽外观、换非必要道具。</li>
+      <li>体力别溢出，每天清空；免费次数先用掉。</li>
+      <li>环金前中期极度紧缺，只给主力。</li>
+      <li>流脉稀有材料别混用，选定两名角色后专一培养。</li>
+      <li>多余高品质装备分解换荣耀残片，别卖。</li>
+    </ul></div>
+    <div class="card"><h5>养成类</h5><ul class="bul">
+      <li>只养一主一辅，别贪多练第三个。</li>
+      <li>装备优先看装等，同装等再看套装。</li>
+      <li>铭文全共鸣通用，优先给主 C 凑整套。</li>
+      <li>凝武升级优先级高于流脉。</li>
+      <li>30 级前定好阵容，避免材料冲突。</li>
+    </ul></div>
+    <div class="card"><h5>战斗类</h5><ul class="bul">
+      <li>红光招式要反制，别硬吃。</li>
+      <li>破势窗口才是真正的输出时间。</li>
+      <li>共流技留给机制窗口，别随手交。</li>
+      <li>战力不足别硬刚精英与高难 Boss。</li>
+      <li>场地掩体要保护，可能被 Boss 技能摧毁。</li>
+    </ul></div>
+    <div class="card"><h5>探索类</h5><ul class="bul">
+      <li>渡石沿途全激活，跑图效率翻倍。</li>
+      <li>做溯闻 / 鲲游时顺手扫一圈找隐藏宝箱。</li>
+      <li>解谜卡住用机关旁的重置交互。</li>
+      <li>部分隐藏区域需要特定元素或时段。</li>
+      <li>看到材料就捡，后期全都要用。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec">版本沿革 <small>S0 → S1 → S2，看旧攻略前先对一下时间</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:170px">版本</th><th>主题</th><th>主要内容</th></tr></thead>
+    <tbody>${VERSIONLOG.map(v=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(v.v)}</span></td><td><span>${esc(v.t)}</span></td><td><span style="color:var(--muted)">${esc(v.d)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">数据说明</h3>
+  <div class="note"><b>版本口径：</b>本页内容依据《王者荣耀世界》官网公告、S2 赛季开服公告、平衡性公告与公开玩家攻略整理，时间基准为 2026 年 12 月（S2「剑心不灭」上线后）。游戏数值、奖励与活动会随版本调整，<b>具体请以游戏内实际显示为准</b>。标注“赛季 / 商城获取”的英雄，其获取途径可能随后续活动变化。</div>`;
+}
+
+/* ============ 视图：唤灵与装备 ============ */
+function viewSpirit(){
+  return `
+  <h3 class="sec">唤灵图鉴 <small>共 ${SPIRITS.length} 只主力唤灵 · 22 级解锁，战斗中放完技能即消失</small></h3>
+  <div class="note tip"><b>怎么选：</b>不知道带什么就带<b>猩红神兽</b>（唯一通用型，提供破势强度与冷却缩减）；有专属唤灵的角色优先带专属；治疗 / 护盾向唤灵给辅助位。<b>唤灵不吃付费</b>，全部通过探索、任务、Boss 与活动获取，集中资源养一只是关键。</div>
+  <div class="grid g2">
+    ${SPIRITS.map(s=>`
+      <div class="card">
+        <h5>${esc(s.n)} ${pill(s.tag,"gold")}</h5>
+        <div class="kv">
+          <dt>获取</dt><dd>${esc(s.get)}</dd>
+          <dt>效果</dt><dd>${esc(s.eff)}</dd>
+          <dt>适配</dt><dd>${esc(s.fit)}</dd>
+        </div>
+        <p style="margin-top:8px;color:#b9f5d0">${esc(s.note)}</p>
+      </div>`).join("")}
+  </div>
+  <div class="note"><b>其他唤灵：</b>灼绒、降霜一刻、风舞牙猊、傲火隼、魇影隼、蛮角牛、膨葫果、木篱巫祝、木篱蛮兵、坚盾晶铠等，主要通过御流百艺、图纸与活动获取，定位与上述唤灵互补。唤灵数量随版本增加，以游戏内图鉴为准。</div>
+
+  <h3 class="sec">装备系统 <small>品质、装等、套装、词条</small></h3>
+  <div class="grid g2">
+    ${GEAR.base.map(g=>`<div class="card"><h5>${esc(g.t)}</h5><p>${esc(g.d)}</p></div>`).join("")}
+  </div>
+  <div class="note warn"><b>最常见的误区：</b>只看品质不看装等。装等压制是实打实的伤害修正，一件低装等装备会拖垮整套；同装等再比套装档位与词条。</div>
+
+  <h3 class="sec">凝武（专属武器） <small>不需要抽取</small></h3>
+  <ul class="bul">${GEAR.weapon.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+
+  <h3 class="sec">装等目标 <small>什么时候能打困难本</small></h3>
+  <ul class="bul">${GEAR.target.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+
+  <h3 class="sec">部位属性 <small>哪个部位出攻击、哪个部位要刷</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:140px">部位</th><th>属性规律</th></tr></thead>
+    <tbody>${SLOTS.map(([a,b])=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(a)}</span></td><td><span>${esc(b)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note"><b>掉落机制：</b>副本掉落装等永远比你身上同部位最高装等高 2 级（比如头盔 70、包里有一件 72，下一件掉落就是 74）。所以<b>不要盲目分解高装等装备</b>，留着能抬高掉落等级。</div>
+
+  <h3 class="sec">套装全集 <small>对抗 6 套 / 强攻 7 套 / 辅助 6 套</small></h3>
+  <div class="note tip"><b>怎么读：</b>高级套装在 5 / 10 / 15 / 20 级触发效果，低级套装在 2 / 5 / 8 级触发。毕业思路是凑齐高级套装的 20 级效果；前期凑不齐时优先装等与品级，紫金直接穿。</div>
+  ${["对抗","强攻","辅助"].map(cls=>`
+    <h4>${cls}套装</h4>
+    <div class="grid g2">
+      ${SUITS.filter(s=>s.cls===cls).map(s=>`
+        <div class="card">
+          <h5>${esc(s.n)} ${pill(s.tier, s.tier==="高级"?"gold":"")}</h5>
+          <p>${esc(s.d)}</p>
+          <p style="margin-top:8px;color:#b9f5d0;font-size:13.5px">${esc(s.e)}</p>
+        </div>`).join("")}
+    </div>`).join("")}
+
+  <h3 class="sec">英雄套装推荐 <small>按定位与机制匹配</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:150px">共鸣</th><th>推荐套装</th></tr></thead>
+    <tbody>${SUIT_HERO.map(([a,b])=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(a)}</span></td><td><span>${esc(b)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note warn"><b>别照抄：</b>套装推荐来自开服阶段的公开攻略，S2 新增六级词条与定向重铸后搭配可能变化。拿不准时先在游戏内「共鸣装备」图鉴里查套装效果与获取方式，再决定刷哪个副本。</div>
+
+  <h3 class="sec">淬炼 / 铭文 / 流脉 / 凝武 细则 <small>四条养成线的具体规则</small></h3>
+  <div class="grid g2">
+    <div class="card"><h5>淬炼（定位专精）</h5><ul class="bul">${REFINE.refine.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h5>铭文（三色搭配）</h5><ul class="bul">${REFINE.rune.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h5>流脉（10 阶天赋）</h5><ul class="bul">${REFINE.stream.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h5>凝武（品阶与词条）</h5><ul class="bul">${REFINE.weapon.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div>`;
+}
+
+/* ============ 视图：收集与成就 ============ */
+function viewCollect(){
+  return `
+  <h3 class="sec">收集体系总览 <small>逍遥游下的五类内容 + 绘影章 / 成就 / 隐藏任务</small></h3>
+  <div class="note tip"><b>收集的真正价值：</b>溯闻与鲲游给的是<b>一次性大量经验</b>，是开荒期最快升级的手段之一；赋神令能<b>永久提升体力上限</b>；鲲游与溯闻还直接给唤灵与武器外观。做完任务顺手扫一圈周边，是性价比最高的习惯。</div>
+  <div class="grid g2">
+    ${COLLECT.map(c=>`
+      <div class="card">
+        <h5>${esc(c.n)} ${pill(c.tag,"gold")}</h5>
+        <p>${esc(c.d)}</p>
+        <p style="margin-top:8px;color:#b9f5d0">${esc(c.tip)}</p>
+      </div>`).join("")}
+  </div>
+
+  <h3 class="sec">全收集的四个习惯 <small>少漏东西</small></h3>
+  <ol class="steps">
+    <li><b>任务结束立刻环视一圈</b>：隐藏宝箱、机关、暗格大多在任务终点的视角盲区。</li>
+    <li><b>打开地图核对探索度</b>：逐区域看覆盖率，比凭记忆靠谱。</li>
+    <li><b>注意时段、天气与 NPC 行为</b>：很多任务只在特定条件下出现，隐匿村任务就要把时间调到凌晨。</li>
+    <li><b>漏了别慌</b>：S2 起逍遥游支持遗漏奖励补领，回头补即可。</li>
+  </ol>`;
+}
+
+/* ============ 视图：付费与外观 ============ */
+function viewPay(){
+  return `
+  <h3 class="sec">商业化模型 <small>先说结论：不卖数值</small></h3>
+  <div class="grid g2">
+    ${PAY.model.map(m=>`<div class="card"><h5>${esc(m.t)}</h5><p>${esc(m.d)}</p></div>`).join("")}
+  </div>
+  <div class="note"><b>官方口径：</b>所有影响战斗平衡的核心资源均可免费获取，无角色抽卡机制。零氪与氪佬的差距主要在颜值，不在强度。</div>
+
+  <h3 class="sec">外观档位与价格 <small>红 / 金 / 紫 / 免费</small></h3>
+  <div class="grid g2">
+    ${PAY.skin.map(s=>`<div class="card"><h5>${esc(s.t)}</h5><p>${esc(s.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">卡池一览 <small>灵遇 / 秘藏之露 / 残契</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:140px">卡池</th><th>规则</th></tr></thead>
+    <tbody>${PAY.pool.map(p=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(p.t)}</span></td><td><span>${esc(p.d)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">月卡 / 战令 / 体力 / 云游戏 <small>性价比排序</small></h3>
+  <div class="grid g2">
+    ${PAY.pass.map(p=>`<div class="card"><h5>${esc(p.t)}</h5><p>${esc(p.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">花钱与不花钱的建议</h3>
+  <div class="note warn"><b>避坑清单：</b><ul class="bul" style="margin-top:8px">${PAY.advice.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`;
+}
+
+/* ============ 视图：术语速查 ============ */
+function viewGlossary(){
+  return `
+  <h3 class="sec">术语速查表 <small>共 ${GLOSSARY.length} 条 · 看攻略再也不会卡词</small></h3>
+  <div class="note tip"><b>最容易被问到的三个：</b><b>共鸣</b>=你能操作的英雄；<b>共流</b>=S2 新增的援护位，放护盾/治疗/增伤；<b>破势</b>=打空 Boss 韧性条后的爆发窗口。</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:170px">术语</th><th>含义</th></tr></thead>
+    <tbody>${GLOSSARY.map(([t,d])=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(t)}</span></td><td><span>${esc(d)}</span></td></tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+/* ============ 视图：野外强敌 ============ */
+function viewWild(){
+  return `
+  <h3 class="sec">野外强敌 <small>共 ${WILDS.length} 只详解 · 地图有标记，首杀经验极高</small></h3>
+  <div class="note tip"><b>定位区别：</b>「Boss 攻略」讲的是主线与副本 Boss；这里讲的是<b>大世界野外强敌</b>——它们常被当作冲级捷径与装备来源，机制更简单，但有独特的逃课点位。</div>
+  ${WILDS.map(w=>`
+    <div class="acc open">
+      <div class="hd" onclick="toggleAcc(this)">
+        <span>${esc(w.n)}</span> ${pill(w.tag,"gold")} ${pill(w.where)}
+        <span class="stars">${stars(w.diff)}</span><span class="arrow">▶</span>
+      </div>
+      <div class="bd">
+        ${wildImg(w)}
+        <p style="color:var(--muted);margin:12px 0">${esc(w.summary)}</p>
+        ${w.normal.length?`<h6>普通状态</h6><ul class="bul">${w.normal.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+        ${w.rage.length?`<h6>狂暴状态</h6><ul class="bul">${w.rage.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+        <h6>实战与逃课</h6>
+        <ul class="bul">${w.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>`).join("")}
+
+  <h3 class="sec">野外强敌通用规则</h3>
+  <ul class="bul">${WILD_COMMON.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+
+  <h3 class="sec">逃课点位怎么找 <small>思路比点位更重要</small></h3>
+  <ol class="steps">
+    <li><b>找高处</b>：Boss 没有对空能力时，树干平台、冰柱、岩石顶部就是安全区。</li>
+    <li><b>先拉仇恨再就位</b>：在安全区边缘打一下把 Boss 引过来，确认它够不到你再开始输出。</li>
+    <li><b>用远程角色</b>：伽罗这类长手角色收益最大，近战角色上去了也打不到。</li>
+    <li><b>注意版本</b>：地形判定可能被修复，发现失效就按正常机制打，别硬等。</li>
+  </ol>`;
+}
+
+/* ============ 视图：竞技 PVP ============ */
+function viewPvp(){
+  return `
+  <h3 class="sec">竞技模式一览 <small>公平档 vs 数值档，按自己需求选</small></h3>
+  <div class="note tip"><b>一句话选模式：</b>想纯拼操作 → <b>孤身论决</b>；想检验养成 → <b>武道对决</b>；想打配合 → <b>墟境角逐 / 协战争魁</b>；冲顶级荣誉 → <b>巅峰赛</b>。</div>
+  <div class="grid g2">
+    ${PVP.modes.map(m=>`
+      <div class="card">
+        <h5>${esc(m.n)} ${pill(m.f,"gold")}</h5>
+        <p>${esc(m.d)}</p>
+        <p style="margin-top:8px;color:#b9f5d0">${esc(m.tip)}</p>
+      </div>`).join("")}
+  </div>
+
+  <h3 class="sec">通用规则 <small>匹配、账号、赛季</small></h3>
+  <ul class="bul">${PVP.rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+
+  <h3 class="sec">PVP 奖励 <small>不靠抽卡也能扩池</small></h3>
+  <ul class="bul">${PVP.rewards.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+
+  <h3 class="sec">实战技巧</h3>
+  <ul class="bul">${PVP.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="note warn"><b>心态提示：</b>PVP 奖励主要是外观、称号与代币，不影响大世界养成。打得开心最重要，别为了段位影响日常体验。</div>`;
+}
+
+/* ============ 视图：家园生活 ============ */
+function viewHomestead(){
+  return `
+  <h3 class="sec">家园系统总览 <small>建造 + 种田 + 派遣 + 烹饪 + 社交</small></h3>
+  <div class="note tip"><b>家园不是纯休闲：</b>料理提供战斗增益、药庐提供药剂、派遣提供材料、渔场与农田产出百工币——它是一条稳定的日常补给线，每天花 2 分钟打理就够。</div>
+  <div class="grid g2">
+    ${HOME.base.map(h=>`<div class="card"><h5>${esc(h.t)}</h5><p>${esc(h.d)}</p></div>`).join("")}
+  </div>
+
+  <h3 class="sec">家园升级路线 <small>按阶段做，效率最高</small></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:170px">阶段</th><th>重点</th></tr></thead>
+    <tbody>${HOME.route.map(r=>`<tr><td><span style="color:var(--gold2);font-weight:700">${esc(r.lv)}</span></td><td><span>${esc(r.d)}</span></td></tr>`).join("")}</tbody>
+  </table></div>
+
+  <h3 class="sec">每日 2 分钟清单</h3>
+  <ul class="bul">${HOME.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+}
+
+/* ============ 渲染 ============ */
+const RENDER = {home:viewHome, basics:viewBasics, heroes:viewHeroes, team:viewTeam, spirit:viewSpirit, boss:viewBoss, wild:viewWild, map:viewMap, resource:viewResource, collect:viewCollect, homestead:viewHomestead, dungeon:viewDungeon, pvp:viewPvp, pay:viewPay, glossary:viewGlossary, faq:viewFaq};
+function render(id){ $("#v-"+id).innerHTML = RENDER[id](); }
+
+/* ============ 搜索 ============ */
+function buildIndex(){
+  const idx = [];
+  HEROES.forEach(h=>idx.push({t:h.name+" · "+h.title, s:h.sub+" "+h.kw+" "+h.skills.map(x=>x.n).join(" "), tag:"共鸣", v:"heroes", act:()=>openHero(h.id)}));
+  BOSSES.forEach(b=>idx.push({t:b.name, s:b.where+" "+b.tag+" "+b.summary+" "+b.phases.map(p=>p.m+" "+p.c).join(" "), tag:"Boss", v:"boss", anchor:"boss-"+b.id}));
+  MAPS.forEach(m=>idx.push({t:m.name, s:m.d+" "+m.pts.join(" "), tag:"地图", v:"map"}));
+  EXPLORE.forEach(e=>idx.push({t:e.t, s:e.d, tag:"探索", v:"map"}));
+  MAPGUIDE.forEach(g=>g.items.forEach(it=>idx.push({t:"地图攻略 · "+g.region+" · "+it.t, s:it.s.join(" ")+" "+(it.r||""), tag:"地图攻略", v:"map"})));
+  SPOT_TYPES.forEach(s=>idx.push({t:"探秘点 · "+s.t, s:s.d, tag:"地图攻略", v:"map"}));
+  RELIC_STEPS.forEach((x,i)=>idx.push({t:"遗石残像 · 第 "+(i+1)+" 步", s:x, tag:"地图攻略", v:"map"}));
+  DUNGEONS.forEach(d=>idx.push({t:d.n, s:d.d+" "+d.tip, tag:"玩法", v:"dungeon"}));
+  GROWTH.forEach(g=>idx.push({t:g.n, s:g.d+" "+g.tip, tag:"养成", v:"resource"}));
+  MATERIALS.forEach(m=>idx.push({t:m.n, s:m.s+" "+m.u, tag:"材料", v:"resource"}));
+  CURRENCY.forEach(c=>idx.push({t:c.n, s:c.u+" "+c.s, tag:"货币", v:"resource"}));
+  LIFESKILL.forEach(l=>idx.push({t:l.n, s:l.d, tag:"生活职业", v:"resource"}));
+  TEAMS.list.forEach(x=>idx.push({t:x.main+" + "+x.sub, s:x.d+" "+x.tag, tag:"配队", v:"team"}));
+  WILDS.forEach(w=>idx.push({t:"野外强敌 · "+w.n, s:w.where+" "+w.summary+" "+w.normal.join(" ")+" "+w.rage.join(" ")+" "+w.tips.join(" "), tag:"强敌", v:"wild"}));
+  PVP.modes.forEach(m=>idx.push({t:"竞技 · "+m.n, s:m.f+" "+m.d+" "+m.tip, tag:"PVP", v:"pvp"}));
+  HOME.base.forEach(h=>idx.push({t:"家园 · "+h.t, s:h.d, tag:"家园", v:"homestead"}));
+  LEVELUP.channels.forEach(c=>idx.push({t:"冲级 · "+c.n, s:c.d, tag:"升级", v:"basics"}));
+  SUITS.forEach(s=>idx.push({t:"套装 · "+s.n+"（"+s.cls+"）", s:s.tier+" "+s.d+" "+s.e, tag:"套装", v:"spirit"}));
+  SUIT_HERO.forEach(([a,b])=>idx.push({t:"套装推荐 · "+a, s:b, tag:"套装", v:"spirit"}));
+  REFINE.refine.forEach(x=>idx.push({t:"淬炼", s:x, tag:"养成", v:"spirit"}));
+  REFINE.rune.forEach(x=>idx.push({t:"铭文搭配", s:x, tag:"养成", v:"spirit"}));
+  SPIRITS.forEach(s=>idx.push({t:"唤灵 · "+s.n, s:s.tag+" "+s.get+" "+s.eff+" "+s.fit, tag:"唤灵", v:"spirit"}));
+  GEAR.base.forEach(g=>idx.push({t:"装备 · "+g.t, s:g.d, tag:"装备", v:"spirit"}));
+  COLLECT.forEach(c=>idx.push({t:c.n, s:c.d+" "+c.tip, tag:"收集", v:"collect"}));
+  PAY.skin.forEach(s=>idx.push({t:"外观 · "+s.t, s:s.d, tag:"付费", v:"pay"}));
+  PAY.pool.forEach(s=>idx.push({t:"卡池 · "+s.t, s:s.d, tag:"付费", v:"pay"}));
+  PAY.pass.forEach(s=>idx.push({t:s.t, s:s.d, tag:"付费", v:"pay"}));
+  GLOSSARY.forEach(([t,d])=>idx.push({t:"术语 · "+t, s:d, tag:"术语", v:"glossary"}));
+  CONFIG.spec.forEach(c=>idx.push({t:"配置 · "+c.t, s:c.d, tag:"画质", v:"basics"}));
+  CONFIG.gfx.forEach(c=>idx.push({t:"画质 · "+c.t, s:c.d, tag:"画质", v:"basics"}));
+  VERSIONLOG.forEach(v=>idx.push({t:"版本 · "+v.v+" "+v.t, s:v.d, tag:"版本", v:"faq"}));
+  FAQ.forEach(f=>idx.push({t:f.q, s:f.a, tag:"问答", v:"faq"}));
+  return idx;
+}
+const INDEX = buildIndex();
+function doSearch(q){
+  const box = $("#qres");
+  q = q.trim();
+  if(!q){ box.classList.remove("show"); box.innerHTML=""; return; }
+  const kw = q.toLowerCase();
+  const hits = INDEX.filter(x => (x.t+" "+x.s).toLowerCase().includes(kw)).slice(0,14);
+  if(!hits.length){ box.innerHTML = `<div><small>没有找到相关内容</small></div>`; box.classList.add("show"); return; }
+  box.innerHTML = hits.map((h,i)=>`<div data-i="${i}"><span class="tag">${h.tag}</span>${esc(h.t)}<small>${esc(h.s.slice(0,60))}…</small></div>`).join("");
+  box.classList.add("show");
+  box.querySelectorAll("div[data-i]").forEach(el=>{
+    el.onclick = ()=>{
+      const h = hits[+el.dataset.i];
+      box.classList.remove("show"); $("#q").value="";
+      if(h.act){ go(h.v); setTimeout(h.act, 80); }
+      else go(h.v, h.anchor);
+    };
+  });
+}
+
+/* ============ 初始化 ============ */
+$("#tabs").innerHTML = VIEWS.map(v=>`<button data-id="${v.id}" onclick="go('${v.id}')">${v.name}</button>`).join("");
+VIEWS.forEach(v=>render(v.id));
+router();
+
+$("#q").addEventListener("input", e=>doSearch(e.target.value));
+document.addEventListener("click", e=>{ if(!e.target.closest(".search")) $("#qres").classList.remove("show"); });
+window.addEventListener("scroll", ()=>{ $("#toTop").classList.toggle("show", window.scrollY>400); });
+</script>
+</body>
+</html>
