@@ -738,3 +738,113 @@ tr.ys-group td {
   .hero { padding: 24px 20px; }
   .hero h2 { font-size: 26px; }
 }
+
+/* ============================================================
+   手机端专项优化 (max-width: 640px)
+   目标：顶栏不挤压、卡片不截断、触摸目标够大、长文本可换行
+   ============================================================ */
+@media (max-width: 640px) {
+  html, body { font-size: 14px; }
+
+  /* 顶栏用 Grid 重构：第一行 菜单|印章|按钮组，第二行 搜索框独占 */
+  .topbar {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "menu brand actions"
+      "search search search";
+    align-items: center;
+    gap: 9px 10px;
+    padding: 9px 12px;
+  }
+  .menu-btn { grid-area: menu; padding: 5px 9px; font-size: 17px; justify-self: start; }
+  .brand { grid-area: brand; min-width: 0; gap: 9px; }
+  .brand-seal { width: 34px; height: 34px; font-size: 19px; flex: none; }
+  /* 品牌标题在 Hero 中已呈现，手机端只留印章给按钮腾空间 */
+  .brand h1, .brand p { display: none; }
+  .topbar-right {
+    grid-area: actions;
+    display: flex; justify-content: flex-end; gap: 5px;
+  }
+  .topbar-right .ghost-btn { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
+  .search-wrap { grid-area: search; min-width: 0; max-width: none; margin: 0; }
+  #globalSearch { font-size: 14px; padding: 9px 14px; }
+  .search-results { max-height: 56vh; }
+
+  /* 侧栏抽屉宽度适配 */
+  .sidebar { width: min(82vw, 300px); padding-top: 16px; }
+
+  /* 内容区留白收紧 */
+  .content { padding: 18px 13px 90px; }
+
+  /* 标题层级缩小，避免换行突兀 */
+  .sec-head { margin-bottom: 16px; }
+  .sec-head h2 { font-size: 22px; }
+  .sec-head p { font-size: 13px; }
+  h3 { font-size: 17px; margin: 22px 0 10px; }
+  h4 { font-size: 14px; }
+
+  /* Hero：缩小内边距与字号，隐藏巨型水印字 */
+  .hero { padding: 20px 18px; border-radius: 12px; }
+  .hero h2 { font-size: 23px; }
+  .hero p { font-size: 13px; }
+  .hero::after { font-size: 90px; right: 8px; bottom: -18px; }
+  .hero-tags span { font-size: 11.5px; padding: 3px 9px; }
+
+  /* 卡片单列，减少最小宽度约束 */
+  .grid, .grid.wide, .two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .card { padding: 14px 15px; }
+  .card-title { font-size: 15px; }
+
+  /* 统计卡片一行两个，不再被截断 */
+  .stat-row { gap: 9px; }
+  .stat { flex: 1 1 calc(50% - 5px); min-width: 0; padding: 11px 12px; }
+  .stat b { font-size: 21px; }
+  .stat span { font-size: 11.5px; }
+
+  /* 筛选/搜索控件占满宽度，避免溢出 */
+  .filters { padding: 10px 11px; gap: 8px; }
+  .filters input[type="search"], .filters select {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+  .filter-count { margin-left: 0; }
+
+  /* 标签按钮放大触摸区 */
+  .chip, .subtab { padding: 7px 12px; font-size: 12.5px; }
+  .tab { padding: 9px 12px; font-size: 13px; }
+
+  /* 表格：允许横向滚动，表头文字不换行 */
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  table { font-size: 12.5px; }
+  th, td { padding: 8px 10px; }
+
+  /* 行旅图 Banner 高度与标题适配 */
+  .map-banner { height: 170px; }
+  .map-banner-cap { left: 14px; bottom: 14px; max-width: 92%; }
+  .map-banner-cap h3 { font-size: 21px; }
+  .map-banner-cap p { font-size: 12.5px; }
+
+  /* 详情弹窗贴边，标题与立竖排 */
+  .modal-panel { width: 94vw; padding: 18px 16px; max-height: 92vh; }
+  .detail-hero { gap: 12px; }
+  .detail-portrait { height: 190px; }
+  .detail .kv { grid-template-columns: 72px 1fr; font-size: 13px; }
+
+  /* AI 面板在手机上改为接近全屏的底部抽屉 */
+  .ai-panel {
+    right: 8px; left: 8px;
+    top: auto; bottom: 8px;
+    width: auto;
+    max-height: 82vh;
+    border-radius: 14px;
+  }
+
+  /* 全收集表格首列更窄，给内容留空间 */
+  .qa-src-tbl th, th.nowrap { white-space: normal; }
+  tr.ys-group td { padding: 9px 10px; }
+}
