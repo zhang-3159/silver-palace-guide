@@ -135,6 +135,70 @@ footer{border-top:1px solid var(--line); margin-top:40px; padding:22px 0 10px; c
 .lang-btn.is-zh .l-zh,.lang-btn.is-en .l-en{opacity:1;font-weight:900}
 .lang-btn .l-sep{opacity:.55}
 @keyframes langGlow{0%,100%{box-shadow:0 4px 16px rgba(255,79,163,.5)}50%{box-shadow:0 4px 28px rgba(255,200,87,.9)}}
+
+/* ===== 手机端布局优化 ===== */
+@media(max-width:700px){
+  html,body{overflow-x:hidden}
+  body{font-size:15px; line-height:1.68; -webkit-text-size-adjust:100%}
+  main{padding:0 12px 60px}
+  section{padding:26px 0 4px; scroll-margin-top:92px}
+  .top-inner{padding:8px 12px; gap:8px}
+  .brand{gap:7px}
+  .brand .logo{width:30px;height:30px;font-size:13px;border-radius:8px}
+  .brand b{font-size:15px;white-space:nowrap}
+  nav.links{gap:2px;margin-top:2px}
+  nav.links a{padding:5px 10px;font-size:12.5px}
+  .lang-btn{margin-left:6px;padding:6px 12px;font-size:13px;letter-spacing:0}
+  .lang-btn .globe{font-size:15px}
+  h1{font-size:26px;line-height:1.32;margin-bottom:10px}
+  h2{font-size:21px;gap:7px}
+  h2 .tag{font-size:11px;padding:2px 7px}
+  h3{font-size:17px;margin:18px 0 6px}
+  h4{font-size:15px;margin:14px 0 4px}
+  .hero{margin-top:14px;padding:20px 16px;border-radius:16px}
+  .hero p{font-size:14.5px;line-height:1.7}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .kpi{padding:10px 12px}
+  .kpi .n{font-size:19px}
+  .kpi .l{font-size:11.5px;line-height:1.4}
+  .card{padding:13px 14px;border-radius:12px}
+  .grid{gap:10px}
+  .g2,.g3,.gallery{grid-template-columns:1fr}
+  ul,ol{margin:6px 0 6px 18px}
+  li{margin:3px 0}
+  .note,.warn,.tip{padding:8px 11px;margin:10px 0;font-size:14px}
+  table{font-size:12.5px;margin:10px 0}
+  th,td{padding:7px 8px;line-height:1.5;white-space:normal}
+  th{font-size:12px;white-space:nowrap}
+  .tbl-wrap{border:0;border-radius:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tbl-wrap table.wide{min-width:720px}
+  .tbl-wrap table.mid{min-width:560px}
+  .chip{font-size:11px;padding:1px 7px;margin:1px 3px 1px 0}
+  details{padding:0 12px;margin:10px 0}
+  details>summary{padding:11px 0;font-size:15px}
+  .mission{grid-template-columns:1fr;gap:5px}
+  .mission label{padding:7px 9px;font-size:14px;min-height:40px}
+  .mission input{width:17px;height:17px;margin-top:2px}
+  .fig{margin:12px 0}
+  .fig figcaption{font-size:11.5px}
+  .portrait{height:180px}
+  .gallery{gap:12px}
+  .map-box{padding:8px;border-radius:12px}
+  .kv{grid-template-columns:auto 1fr;gap:3px 8px;font-size:13.5px}
+  .kv b{white-space:normal}
+  .legend{gap:6px 12px;font-size:12px}
+  footer{font-size:12.5px;margin-top:30px;padding:18px 0 10px}
+  #toTop{right:12px;bottom:12px;width:40px;height:40px;font-size:16px}
+  pre{overflow-x:auto}
+  a{word-break:break-word}
+}
+@media(max-width:380px){
+  .lang-btn{padding:5px 9px;font-size:12px}
+  .brand b{font-size:14px}
+  h1{font-size:24px}
+  .kpis{gap:6px}
+  .kpi .n{font-size:17px}
+}
 </style>
 </head>
 <body data-inspector-id="html:b9324236:5">
@@ -2517,6 +2581,26 @@ var I18N_ZH = {"Discharge Time":"出院时间","Checking Out":"退房","The Cart
   if(btn)btn.addEventListener('click',function(){lang=(lang==='en')?'zh':'en';apply();});
   apply();
   window.__i18n={total:total,done:done,lang:function(){return lang;}};
+})();
+</script>
+
+<script>
+/* 手机端：为未包裹的表格添加横向滚动容器，避免撑破窄屏 */
+(function(){
+  function wrap(){
+    document.querySelectorAll('table').forEach(function(t){
+      var cols=t.rows.length?t.rows[0].cells.length:0;
+      if(cols>=5) t.className=(t.className?t.className+' ':'')+'wide';
+      else if(cols===4) t.className=(t.className?t.className+' ':'')+'mid';
+      if(t.parentElement && t.parentElement.classList.contains('tbl-wrap')) return;
+      var d=document.createElement('div');
+      d.className='tbl-wrap';
+      t.parentNode.insertBefore(d,t);
+      d.appendChild(t);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wrap);
+  else wrap();
 })();
 </script>
 </body>
