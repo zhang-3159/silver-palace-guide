@@ -178,6 +178,123 @@ mark{background:var(--gold);color:#fff;padding:0 2px;border-radius:2px}
 .searchpanel.show{display:block}
 
 footer{text-align:center;color:var(--ink2);font-size:12px;padding:50px 0 80px}
+
+/* ============ 响应式：平板 ============ */
+@media (max-width:820px){
+  .wrap{padding:0 16px}
+  .hero{min-height:440px}
+  .hero h1{font-size:52px;letter-spacing:5px}
+  .hero .sub{font-size:16px}
+  .tocgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+
+/* ============ 响应式：手机 ============ */
+@media (max-width:600px){
+  html{scroll-padding-top:64px}
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+
+  /* 顶栏：两行布局，logo 独占一行，搜索+按钮一行 */
+  .topbar .wrap{height:auto;min-height:52px;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .logo{font-size:18px;flex:1 1 auto}
+  .logo small{display:none}
+  .search{order:3;flex:1 1 100%}
+  .search input{height:34px;font-size:13px}
+  .iconbtn{width:36px;height:36px;flex:none}
+  .searchpanel{position:relative;z-index:5}
+
+  /* 封面 */
+  .hero{min-height:380px}
+  .hero .inner{padding:44px 0 56px}
+  .hero .tag{font-size:10px;letter-spacing:2px;margin-bottom:12px}
+  .hero h1{font-size:40px;letter-spacing:3px}
+  .hero .sub{font-size:14px;line-height:1.7;margin-top:16px}
+  .hero .meta{margin-top:18px;gap:8px 14px;font-size:11px}
+  .hero .meta span{border-left-width:2px;padding-left:7px}
+  .heroimg{object-position:center 45%}
+  .scrollhint{font-size:11px;bottom:12px}
+
+  /* 快捷入口 */
+  .quick{margin:22px 0 8px;gap:8px}
+  .quick button{padding:6px 12px;font-size:12px}
+
+  /* 目录卡 */
+  .toc{padding:16px}
+  .tocgrid{grid-template-columns:1fr;gap:4px}
+  .tocgrid a{padding:8px 10px}
+  .tocgrid a .d{font-size:10px}
+
+  /* 章节标题 */
+  .chapter{padding:32px 0 6px;scroll-margin-top:96px}
+  .chead{gap:10px;flex-wrap:wrap}
+  .chead .num{font-size:20px;width:42px;height:42px}
+  .chead h2{font-size:22px;letter-spacing:1px}
+  .chead .en{display:none}
+  .chapter .lead{font-size:13px;margin:8px 0 16px;padding-left:10px}
+  .chapter h3{font-size:17px;margin:20px 0 8px}
+  .chapter ul,.chapter ol{margin-left:18px}
+
+  /* 卡片网格：单列 */
+  .grid,.sectgrid,.gallery{grid-template-columns:1fr;gap:10px}
+  .gallery figure{display:flex;align-items:center;gap:12px}
+  .gallery img{width:104px;height:68px;flex:none}
+  .gallery figcaption{text-align:left;padding:8px 4px}
+  .sectcard{flex-direction:row;align-items:stretch}
+  .sectcard img{width:100px;height:auto;min-height:96px;flex:none;object-position:center 30%}
+  .sectcard .sc-body{padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+
+  /* 表格：由 JS 包裹 .table-scroll 实现横向滑动，列宽不被挤压 */
+  .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:14px 0}
+  .table-scroll table{display:table;width:max-content;min-width:100%;margin:0;font-size:12px}
+  .table-scroll th,.table-scroll td{white-space:normal;min-width:60px;padding:7px 9px}
+  details.boss .table-scroll{margin:10px 0}
+  details.boss .table-scroll table{font-size:11px}
+  details.boss .table-scroll th,details.boss .table-scroll td{min-width:56px;padding:5px 7px}
+  /* 滑动提示 */
+  .table-scroll-hint{font-size:10px;color:var(--ink2);opacity:.7;margin:-6px 0 8px;text-align:right}
+
+  /* 首领折叠卡 */
+  .bossbar button{flex:1 1 auto;padding:6px 10px}
+  details.boss>summary{padding:12px 14px;gap:6px 10px}
+  details.boss .bn{font-size:16px}
+  details.boss .btag{font-size:10px;padding:2px 8px}
+  details.boss .bstar{margin-left:0;font-size:10px}
+  details.boss .bbody{padding:4px 12px 14px}
+  .bosscover{max-height:200px}
+
+  /* 提示框 */
+  .note{padding:12px 14px;font-size:12px}
+
+  /* 工具区 */
+  .tool{padding:16px}
+  .tool .row{gap:8px}
+  .tool label{min-width:0;flex:0 0 100%;font-size:12px}
+  .tool select,.tool input[type=number]{flex:1 1 100%;min-width:0;width:100%}
+  .btn{width:100%;padding:9px}
+  .result{font-size:12px;line-height:1.7}
+
+  /* 抽屉目录 */
+  .drawer .panel{width:88vw;padding:20px 16px}
+
+  /* 悬浮按钮：靠右下，缩小并半透明减少对正文遮挡 */
+  .fab{right:10px;bottom:12px;gap:5px}
+  .fab button{width:36px;height:36px;font-size:11px;opacity:.82;background:color-mix(in srgb,var(--card) 88%,transparent)}
+  .fab button:active{opacity:1}
+
+  /* 缩略图 */
+  .imgthumb{width:72px;height:42px}
+
+  footer{padding:36px 0 70px;font-size:11px}
+}
+
+/* 超窄屏（≤360px）微调 */
+@media (max-width:360px){
+  .hero h1{font-size:34px}
+  .hero .sub{font-size:13px}
+  .chead h2{font-size:20px}
+  .quick button{font-size:11px;padding:5px 10px}
+}
 </style>
 </head>
 <body>
@@ -991,6 +1108,23 @@ function renderDaily(){
 }
 renderDaily();
 document.getElementById('resetDaily').onclick=()=>{dailyState={date:today,done:{}};localStorage.setItem('yy-daily',JSON.stringify(dailyState));renderDaily()};
+
+/* ================= 手机表格：包一层横向滚动容器 ================= */
+function wrapTablesForMobile(){
+  if(window.innerWidth>600)return;
+  document.querySelectorAll('table').forEach(t=>{
+    if(t.parentElement&&t.parentElement.classList.contains('table-scroll'))return;
+    const wrap=document.createElement('div');wrap.className='table-scroll';
+    t.parentNode.insertBefore(wrap,t);wrap.appendChild(t);
+    // 列数多（≥4）时加滑动提示
+    const cols=t.querySelector('tr')?.children.length||0;
+    if(cols>=4&&!wrap.nextElementSibling?.classList?.contains('table-scroll-hint')){
+      const hint=document.createElement('div');hint.className='table-scroll-hint';hint.textContent='← 左右滑动查看完整表格 →';
+      wrap.insertAdjacentElement('afterend',hint);
+    }
+  });
+}
+wrapTablesForMobile();
 </script>
 </body>
 </html>
