@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燕云十六声 · 全流程攻略手册（增强版）</title>
+<style>
+:root{
+  --bg:#f4efe4; --bg2:#ebe3d3; --card:#faf7ef; --ink:#2b2620; --ink2:#5c5347;
+  --accent:#a4342b; --accent2:#8a2a22; --line:#d6cbb6; --gold:#a8843f; --jade:#3f6b5b;
+  --shadow:0 6px 24px rgba(60,44,24,.10); --serif:"Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#1a1815; --bg2:#24211c; --card:#211e19; --ink:#e8e0d0; --ink2:#b0a693;
+  --accent:#d0584a; --accent2:#e0715f; --line:#3b352c; --gold:#c9a45c; --jade:#6fa08c;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.85;font-size:15px;transition:background .3s,color .3s}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.logo{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:1px}
+.logo small{color:var(--ink2);font-size:12px;font-weight:400;margin-left:6px;letter-spacing:0}
+.search{flex:1;position:relative}
+.search input{width:100%;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:0 14px 0 34px;font-size:13px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search::before{content:"⌕";position:absolute;left:12px;top:5px;color:var(--ink2);font-size:18px}
+.iconbtn{width:34px;height:34px;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;cursor:pointer;font-family:var(--serif);font-size:15px;transition:.2s}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.iconbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* 封面 */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(160deg,#cbb79a,#9a8a72 45%,#5c5a52)}
+html[data-theme="dark"] .hero{background:linear-gradient(160deg,#4a4034,#2e2c27 55%,#1c1b18)}
+.hero .mount{position:absolute;inset:0;opacity:.9}
+.hero .heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.92}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 55%,rgba(0,0,0,.18))}
+.hero .inner{position:relative;z-index:2;color:#fff;padding:60px 0}
+.hero .tag{font-size:12px;letter-spacing:3px;opacity:.9;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-size:64px;letter-spacing:8px;line-height:1.1;text-shadow:0 3px 18px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:#f0b9a6}
+.hero .sub{margin-top:22px;font-family:var(--serif);font-size:18px;line-height:1.9;max-width:560px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;opacity:.92}
+.hero .meta span{border-left:2px solid #e8b09a;padding-left:10px}
+.scrollhint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-size:12px;opacity:.8;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* 快捷入口 */
+.quick{margin:34px 0 10px;display:flex;flex-wrap:wrap;gap:10px}
+.quick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 16px;font-size:13px;cursor:pointer;transition:.2s}
+.quick button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* 目录卡 */
+.toc{margin:26px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.toc h2{font-family:var(--serif);font-size:20px;margin-bottom:4px;color:var(--accent)}
+.toc .hint{font-size:12px;color:var(--ink2);margin-bottom:16px}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.tocgrid a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px;border:1px solid transparent;border-radius:8px;color:var(--ink);font-size:13px}
+.tocgrid a:hover{background:var(--bg2);border-color:var(--line)}
+.tocgrid a .t{font-family:var(--serif);font-weight:700;margin-right:6px;color:var(--accent)}
+.tocgrid a .d{color:var(--ink2);font-size:11px;white-space:nowrap}
+
+/* 章节 */
+.chapter{padding:44px 0 10px;scroll-margin-top:70px;border-top:1px dashed var(--line);margin-top:20px}
+.chapter:first-of-type{border-top:none}
+.chead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.chead .num{font-family:var(--serif);font-size:28px;color:var(--accent);border:1px solid var(--accent);width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:8px;flex:none}
+.chead h2{font-family:var(--serif);font-size:28px;letter-spacing:2px}
+.chead .en{font-size:11px;letter-spacing:3px;color:var(--ink2);text-transform:uppercase;margin-left:auto;text-align:right}
+.chapter .lead{color:var(--ink2);font-size:14px;margin:10px 0 20px;padding-left:14px;border-left:3px solid var(--gold)}
+.chapter h3{font-family:var(--serif);font-size:19px;margin:26px 0 10px;color:var(--accent2);display:flex;align-items:center;gap:8px}
+.chapter h3:before{content:"◆";font-size:11px;color:var(--gold)}
+.chapter p{margin:9px 0}
+.chapter ul,.chapter ol{margin:9px 0 9px 22px}
+.chapter li{margin:5px 0}
+.chapter strong{color:var(--accent2)}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:12px;color:var(--jade)}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h4{font-family:var(--serif);font-size:16px;color:var(--accent);margin-bottom:6px}
+.card p{font-size:13px;color:var(--ink2)}
+.card .k{display:inline-block;background:var(--bg2);border-radius:4px;padding:1px 8px;font-size:11px;color:var(--ink);margin:2px 4px 2px 0}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--bg2);font-family:var(--serif);color:var(--accent2);font-weight:700}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 40%,transparent)}
+
+/* 提示框 */
+.note{border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13px;border-left:4px solid}
+.note.tip{background:color-mix(in srgb,var(--jade) 10%,var(--card));border-color:var(--jade)}
+.note.warn{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-color:var(--accent)}
+.note b{color:var(--accent2)}
+
+/* 首领折叠卡 */
+.bossbar{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.bossbar button{font-size:12px;padding:5px 14px}
+details.boss{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--card);overflow:hidden}
+details.boss>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;user-select:none}
+details.boss>summary::-webkit-details-marker{display:none}
+details.boss>summary:hover{background:var(--bg2)}
+details.boss .bn{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--accent)}
+details.boss .btag{font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+details.boss .bstar{margin-left:auto;font-size:12px;color:var(--accent);letter-spacing:1px;white-space:nowrap}
+details.boss .bbody{padding:4px 18px 18px;border-top:1px dashed var(--line)}
+details.boss .bdesc{font-size:13px;color:var(--ink2);margin:12px 0}
+details.boss table{font-size:12px;margin:10px 0}
+details.boss th,details.boss td{padding:6px 8px}
+details.boss .note{margin:12px 0 0}
+
+/* 图片 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+.gallery figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;height:130px;object-fit:cover;display:block;background:var(--bg2)}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--ink2);text-align:center}
+.gallery figcaption b{color:var(--accent);font-family:var(--serif)}
+.bosscover{width:100%;max-height:300px;object-fit:cover;display:block;border-radius:8px;margin:12px 0;background:var(--bg2)}
+/* 门派卡（带图） */
+.sectgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+.sectcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.sectcard img{width:100%;height:118px;object-fit:cover;object-position:center 35%;display:block;background:var(--bg2)}
+.sectcard .sc-body{padding:12px 14px 14px}
+.sectcard h4{font-family:var(--serif);font-size:16px;color:var(--accent);margin-bottom:5px}
+.sectcard p{font-size:13px;color:var(--ink2);line-height:1.65}
+.imgthumb{width:96px;height:54px;object-fit:cover;border-radius:6px;display:block;background:var(--bg2)}
+.img-cell{display:flex;align-items:center;gap:8px}
+.img-note{font-size:11px;color:var(--ink2);margin:6px 0 12px}
+img{border:0}
+
+/* 工具区 */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.tool h3{margin-top:0}
+.tool .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.tool label{font-size:13px;color:var(--ink2);min-width:64px}
+.tool select,.tool input[type=number]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 10px;font-size:13px;flex:1;min-width:120px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:13px;transition:.2s}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.result{margin-top:14px;padding:14px 16px;background:var(--bg2);border-radius:8px;font-size:13px;min-height:44px}
+.result b{color:var(--accent2)}
+.bar{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;background:var(--jade);width:0;transition:width .4s}
+.bar i.over{background:var(--accent)}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px}
+.chk.done span{text-decoration:line-through;color:var(--ink2)}
+.prog{font-size:12px;color:var(--ink2);margin-top:10px}
+
+/* 抽屉目录 */
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:var(--card);overflow-y:auto;padding:24px;transform:translateX(100%);transition:.25s}
+.drawer.open .panel{transform:none}
+.drawer h3{font-family:var(--serif);font-size:20px;margin-bottom:16px;color:var(--accent);display:flex;justify-content:space-between}
+.drawer .close{cursor:pointer;color:var(--ink2)}
+.drawer a{display:block;padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink);font-size:13px}
+.drawer a:hover{color:var(--accent)}
+
+/* 悬浮按钮 */
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:8px}
+.fab button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:12px;box-shadow:var(--shadow);transition:.2s}
+.fab button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* 搜索高亮 */
+mark{background:var(--gold);color:#fff;padding:0 2px;border-radius:2px}
+.hit{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--card);font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.searchpanel{display:none;margin:10px 0 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.searchpanel.show{display:block}
+
+footer{text-align:center;color:var(--ink2);font-size:12px;padding:50px 0 80px}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="topbar"><div class="wrap">
+  <div class="logo">燕<small>全流程攻略手册 · 增强版</small></div>
+  <div class="search"><input id="search" type="search" placeholder="搜关键词：调律 / 白狼主 / 渡尘墟"></div>
+  <button class="iconbtn" id="themeBtn" title="切换明暗">夜</button>
+  <button class="iconbtn" id="starBtn" title="保存/回到进度">☆</button>
+  <button class="iconbtn" id="tocBtn" title="全目录">目</button>
+</div></div>
+
+<div class="searchpanel wrap" id="searchPanel"></div>
+
+<!-- 封面 -->
+<header class="hero">
+  <svg class="mount" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8c6a8"/><stop offset="1" stop-color="#8a806c"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="520" fill="url(#sky)"/>
+    <circle cx="690" cy="150" r="46" fill="#e8b09a" opacity=".75"/>
+    <path d="M0 420 L120 250 L210 350 L330 180 L470 380 L600 230 L720 390 L900 240 L900 520 L0 520Z" fill="#5c5a52" opacity=".55"/>
+    <path d="M0 470 L150 340 L280 440 L430 300 L560 450 L700 350 L900 460 L900 520 L0 520Z" fill="#3f3e39" opacity=".7"/>
+    <path d="M0 500 L200 440 L400 490 L620 430 L900 500 L900 520 L0 520Z" fill="#2b2a26" opacity=".85"/>
+    <g stroke="#3a382f" stroke-width="3" fill="none" opacity=".6">
+      <path d="M120 120 q10 -12 20 0 q10 -12 20 0"/>
+      <path d="M180 100 q8 -10 16 0 q8 -10 16 0"/>
+    </g>
+  </svg>
+  <img class="heroimg" src="images/maps/kaifeng.webp" alt="开封城实机场景" onerror="this.style.display='none'">
+  <div class="inner wrap">
+    <div class="tag">WUXIA · OPEN WORLD · 增强版手册</div>
+    <h1>燕云<em>十六声</em></h1>
+    <div class="sub">从初入江湖的第一柄剑，到浴血不见山的最后一战——<br>一份可以直接照着走完、还能动手算一算的完整攻略。</div>
+    <div class="meta">
+      <span>伍拾章 · 含附录速查</span><span>7 大门派 · 30+ 首领</span>
+      <span>9 大区域 · 资源经济</span><span>版本参考 · 2026 冬</span>
+    </div>
+  </div>
+  <div class="scrollhint">↓ 向下滚动，或点「目」看全目录</div>
+</header>
+
+<div class="wrap">
+
+  <!-- 快捷入口 -->
+  <div class="quick" id="quick">
+    <button data-go="intro">🌱 新手：前30小时</button>
+    <button data-go="mainline">🗺 主线：开图顺序</button>
+    <button data-go="combat">⚔ 战斗：核心手感</button>
+    <button data-go="boss">💀 首领：招式拆解</button>
+    <button data-go="stats">📊 词条：毕业标准</button>
+    <button data-go="tools">🧮 工具：配装/算词条</button>
+    <button data-go="trade">💰 赚钱：零氪循环</button>
+    <button data-go="pitfalls">⚠ 避坑：20条</button>
+  </div>
+
+  <!-- 目录卡 -->
+  <nav class="toc" id="toc">
+    <h2>本手册目录</h2>
+    <div class="hint">共 19 章 + 3 个交互工具，点标题直达。顶部搜索可按关键词定位。</div>
+    <div class="tocgrid" id="tocgrid"></div>
+  </nav>
+
+  <!-- 章节容器 -->
+  <main id="chapters"></main>
+
+  <footer>
+    燕云十六声 · 全流程攻略手册（增强版） · 内容基于公开攻略整理，数值以游戏内为准<br>
+    勾选进度与书签保存在本机浏览器，换设备不共享。
+  </footer>
+</div>
+
+<!-- 悬浮按钮 -->
+<div class="fab">
+  <button id="fabTop" title="回到顶部">顶</button>
+  <button id="fabPrev" title="上一章">‹</button>
+  <button id="fabNext" title="下一章">›</button>
+  <button id="fabToc" title="目录">目</button>
+</div>
+
+<!-- 抽屉目录 -->
+<div class="drawer" id="drawer"><div class="panel">
+  <h3>全目录 <span class="close" id="drawerClose">✕</span></h3>
+  <div id="drawerList"></div>
+</div></div>
+
+<script>
+/* ================= 数据 ================= */
+const chapters = [
+{id:"intro",num:"壹",en:"Getting Started",title:"入门开局",lead:"前 30 小时怎么走，决定你后面 300 小时的顺不顺。这一章只讲最要紧的几件事。",body:`
+<h3>开局武器怎么选</h3>
+<div class="grid">
+  <div class="card"><h4>首选 · 扇 · 明川药典</h4><p>治疗 + 远程消耗，自带回血与群体治疗，开荒几乎不耗血瓶。单刷容错率最高，建议新手主手。</p><span class="k">远程</span><span class="k">治疗</span><span class="k">低消耗</span></div>
+  <div class="card"><h4>副手 · 剑 · 无名剑法</h4><p>近战爆发，轻击快、蓄力剑气伤害高，与扇远程互补。切「易武」打一套再拉开距离。</p><span class="k">近战</span><span class="k">爆发</span><span class="k">剑气</span></div>
+  <div class="card"><h4>稳健备选 · 枪 / 陌刀</h4><p>喜欢正面硬刚选枪或陌刀，配合天泉门派正面刚。对弹反时机要求更高。</p><span class="k">正面</span><span class="k">重武</span></div>
+</div>
+<h3>新手 7 日清单</h3>
+<ol>
+  <li><strong>D1</strong>：跟主线到清河开图，把「天涯客」点了，路上宝箱顺手开。</li>
+  <li><strong>D2</strong>：解锁扇与剑双武器，练熟卸势（红光弹反）手感。</li>
+  <li><strong>D3</strong>：清河蹊跷、见闻清一轮，攒第一笔钱；体力优先做药与食物卖钱。</li>
+  <li><strong>D4</strong>：加门派（纠结就先当散人），把主武学升到当前上限。</li>
+  <li><strong>D5</strong>：进开封，开侠迹镇守，开始碰第一个世界首领。</li>
+  <li><strong>D6</strong>：确认心法只练 4 本，别把资源摊薄。</li>
+  <li><strong>D7</strong>：复盘面板：三率是否达标，缺哪补哪（见「面板与词条」）。</li>
+</ol>
+<h3>四条新手铁律</h3>
+<div class="note tip"><b>①</b> 主武学优先升满，其余先放。<br><b>②</b> 心法只练 4 本，宁精勿多。<br><b>③</b> 奇术至少带 1 个功能型（解控 / 位移 / 回血）。<br><b>④</b> 前期体力别砸弓具射玦，先做药和食物卖钱。</div>`},
+
+{id:"story",num:"贰",en:"Story & Lore",title:"剧情与世界观",lead:"知道自己在为谁而战，主线看着才不带劲都难。",body:`
+<h3>时间轴一句话</h3>
+<p>后晋至宋初的乱世，燕云十六州割裂百年。你是一名无名游侠，在「朝廷—江湖—契丹」三方夹缝里，找回自己的身世，也卷入十六州归属的洪流。</p>
+<h3>三方势力</h3>
+<div class="grid">
+  <div class="card"><h4>朝廷 · 宋</h4><p>想要收复燕云，重定秩序。代表：开封官署、禁军、六扇门一类的官方力量。</p></div>
+  <div class="card"><h4>江湖 · 武林</h4><p>门派林立，重义气也重恩怨。天泉、孤云、梨园等皆属此列，是玩家主要归属。</p></div>
+  <div class="card"><h4>契丹 · 辽</h4><p>控扼燕云，与宋对峙。色目、 Golden 家族与北方势力构成主要外部压力。</p></div>
+</div>
+<div class="note tip">剧情党建议：主线别跳过对话，关键 NPC 多聊两句，很多奇遇和门派支线是从闲聊触发的。</div>`},
+
+{id:"mainline",num:"叁",en:"Main Story",title:"主线与开图顺序",lead:"按这个顺序推，等级与开放区域刚好咬合，不用来回折返。",body:`
+<h3>推荐开图顺序</h3>
+<p><strong>清河 → 开封 → 河西 → 不见山 → 青州 → 江南</strong></p>
+<table><tr><th>阶段</th><th>区域</th><th>重点</th></tr>
+<tr><td>1</td><td>清河</td><td>新手区，清蹊跷 / 宝箱 / 见闻，30 级前扫干净</td></tr>
+<tr><td>2</td><td>开封</td><td>主城，侠迹镇守、NPC 结交、商店兑换</td></tr>
+<tr><td>3</td><td>河西</td><td>沙漠戈壁，天气与时辰解谜多</td></tr>
+<tr><td>4</td><td>不见山</td><td>高难度剧情章节，首领密集，做好配装</td></tr>
+<tr><td>5</td><td>青州</td><td>山地与门派据点，支线丰富</td></tr>
+<tr><td>6</td><td>江南</td><td>水乡，生活玩法与经济成熟期</td></tr>
+</table>
+<h3>侠迹与镇守</h3>
+<p>主线推进会解锁「侠迹」支线与「镇守」据点。镇守给的不只是经验，还有稳定的心法残页与兑换货币来源，路过就打。</p>`},
+
+{id:"combat",num:"肆",en:"Combat",title:"战斗系统",lead:"一句话核心：用卸势把敌人的「气」削空 → 进入气竭 → 在窗口里打爆发 → 处决收尾。",body:`
+<h3>三色提示（务必刻进肌肉记忆）</h3>
+<table><tr><th>提示色</th><th>应对</th><th>说明</th></tr>
+<tr><td style="color:#c33">● 红光</td><td>卸势 / 完美弹反</td><td>削气最多，是打开局面的关键</td></tr>
+<tr><td style="color:#c90">● 金光</td><td>闪避</td><td>不可格挡位移技，硬吃会吃满</td></tr>
+<tr><td style="color:#888">○ 白光</td><td>格挡 / 走位</td><td>普通攻击，格挡或拉开即可</td></tr>
+</table>
+<h3>气竭与处决</h3>
+<p>连续卸势会快速削减敌人「气」条；气条清空进入<strong>气竭</strong>，此时敌人僵直、受伤加成。抓这个窗口打最高爆发，接近处决条件时一套收尾。</p>
+<h3>常用键位参考</h3>
+<p><code>Q</code> 突进/起手　<code>R</code> 蓄力重击　<code>E</code> 闪避　<code>Tab</code> 易武切换　<code>~</code> 特殊技/上 Buff</p>
+<h3>三天练成手感</h3>
+<ol><li>D1：只练卸势，找小怪练红光反应，不追求输出。</li><li>D2：练「卸势→气竭→爆发」的完整窗口衔接。</li><li>D3：加易武切换，把两套武器循环接起来。</li></ol>
+<div class="note warn"><b>提醒：</b>难度是社区体感评分，仅供参考。别被星级吓住，机制看懂了比等级更重要。</div>`},
+
+{id:"build",num:"伍",en:"Builds",title:"流派配装",lead:"主流流派一览 + 兵器全表 + 组队四定位。选一套顺手的，深挖到底。",body:`
+<h3>主流流派</h3>
+<div class="grid">
+  <div class="card"><h4>无名剑 + 枪</h4><p>剑气 + 突进，远近兼备，新手友好。</p></div>
+  <div class="card"><h4>裂石钧 · 唐刀</h4><p>重刀蓄力，单发爆发高，吃卸势时机。</p></div>
+  <div class="card"><h4>裂石威 · 陌刀</h4><p>正面硬刚，范围大，配合天泉。</p></div>
+  <div class="card"><h4>鸣金虹 · 剑意</h4><p>剑意叠加，持续输出，操作上限高。</p></div>
+  <div class="card"><h4>鸣金影 · 九剑</h4><p>连段流畅，机动性强，适合操作党。</p></div>
+  <div class="card"><h4>青溪 · 奶扇</h4><p>治疗辅助，组队永远有人要（见门派）。</p></div>
+  <div class="card"><h4>九流 · 绳镖</h4><p>远程牵制，讨厌被贴脸就选它。</p></div>
+</div>
+<h3>兵器全表（定位）</h3>
+<div class="gallery">
+  <figure><img src="images/weapons/fan.jpg" alt="扇" loading="lazy"><figcaption><b>扇</b> · 远程 / 治疗</figcaption></figure>
+  <figure><img src="images/weapons/sword.webp" alt="剑" loading="lazy"><figcaption><b>剑</b> · 近战 / 剑气</figcaption></figure>
+  <figure><img src="images/weapons/spear.jpg" alt="枪" loading="lazy"><figcaption><b>枪</b> · 突进 / 正面</figcaption></figure>
+  <figure><img src="images/weapons/tangdao.jpg" alt="唐刀" loading="lazy"><figcaption><b>唐刀</b> · 重击 / 爆发</figcaption></figure>
+  <figure><img src="images/weapons/modao.jpg" alt="陌刀" loading="lazy"><figcaption><b>陌刀</b> · 重击 / 正面</figcaption></figure>
+  <figure><img src="images/weapons/rope.png" alt="绳镖" loading="lazy"><figcaption><b>绳镖</b> · 远程牵制</figcaption></figure>
+</div>
+<table><tr><th>兵器</th><th>定位</th><th>适配</th></tr>
+<tr><td>扇</td><td>远程 / 治疗</td><td>明川药典、青溪</td></tr>
+<tr><td>剑</td><td>近战 / 剑气</td><td>无名剑法、鸣金虹/影</td></tr>
+<tr><td>枪</td><td>突进 / 正面</td><td>天泉、无名剑</td></tr>
+<tr><td>唐刀 / 陌刀</td><td>重击 / 爆发</td><td>裂石钧 / 裂石威</td></tr>
+<tr><td>绳镖</td><td>远程牵制</td><td>九流门</td></tr>
+</table>
+<div class="img-note">▲ 武器图为《燕云十六声》实机截图，部分保留官方角标。</div>
+<h3>组队四定位</h3>
+<p>一个稳的队伍通常是：<strong>主坦（拉怪卸势）＋ 主 C（气竭爆发）＋ 辅助（治疗/增益）＋ 功能（解控/控场）</strong>. 单党不必齐活，但要知道自己缺什么。</p>
+<div class="note tip">想直接算一套配装？滑到下面「交互工具 · 配装模拟器」，选完武器和心法会给定位评分。</div>`},
+
+{id:"stats",num:"陆",en:"Stats",title:"面板与词条",lead:"三个硬上限先记牢，再谈词条优先级。",body:`
+<h3>三条硬上限（黄字）</h3>
+<table><tr><th>属性</th><th>上限</th><th>说明</th></tr>
+<tr><td>精准率</td><td>100%</td><td>满了再加无收益，溢出即浪费</td></tr>
+<tr><td>会心率</td><td>80%</td><td>会心=暴击伤害触发率</td></tr>
+<tr><td>会意率</td><td>40%</td><td>稀有高阶词条，成本高</td></tr>
+</table>
+<h3>属性优先级</h3>
+<p>大类：<strong>环佩 &gt; 武器 &gt; 防具</strong>　｜　养成：<strong>心法 &gt; 奇术 &gt; 装备</strong></p>
+<p>叠音顺序同理：先升<strong>环佩</strong>，其次武器，最后防具。资源有限时按这个顺序砸，不要平均分配。</p>
+<div class="note tip">用下面的「词条上限计算器」输入当前三率，一眼看哪条溢出、哪条还差。</div>`},
+
+{id:"slots",num:"柒",en:"Gear Slots",title:"各部位词条毕业标准",lead:"十件装备分工不同，别把好词条洗在不通用的位置上。",body:`
+<h3>十件分工</h3>
+<table><tr><th>部位</th><th>优先词条</th><th>备注</th></tr>
+<tr><td>武器（主/副）</td><td>攻击、会心、主武学加成</td><td>优先拉满</td></tr>
+<tr><td>环佩 ×2</td><td>精准、会意、核心属性</td><td>叠音最先升</td></tr>
+<tr><td>防具（头/衣/腕/靴）</td><td>气血、防御、减伤</td><td>够用即可，别过度堆</td></tr>
+<tr><td>饰品</td><td>对应流派核心词条</td><td>随流派调整</td></tr>
+</table>
+<h3>调平词条</h3>
+<p>毕业不是某一件极品，而是整体「调平」：先把精准补到 100%，再堆会心到 80%，最后有余力冲会意 40%。单件溢出不如整体均衡。</p>
+<div class="note warn"><b>避坑：</b>不要在过渡装备上烧高级调律材料，等拿到毕业底子再洗，不然全打水漂。</div>`},
+
+{id:"combos",num:"捌",en:"Combos",title:"连招实战",lead:"武器的循环、派生与易武衔接，决定你的输出上限。",body:`
+<h3>基础循环</h3>
+<p>起手（<code>Q</code> 突进）→ 轻击攒势 → 蓄力重击（<code>R</code>）→ 特殊技上 Buff（<code>~</code>）→ 易武（<code>Tab</code>）切副武器接一套 → 循环。</p>
+<h3>派生与易武</h3>
+<ul>
+  <li><strong>派生</strong>：部分招式命中后可接派生段，伤害更高，注意红光提示别贪刀。</li>
+  <li><strong>易武</strong>：切武器是无敌帧友好窗口，可用来躲技同时保持输出节奏。</li>
+  <li><strong>气竭窗口</strong>：敌人气竭时把最高伤害的一套全砸进去，别用低伤起手浪费时间。</li>
+</ul>
+<div class="note tip">练连招别在首领身上练，去镇守据点或木桩，把肌肉记忆打出来再实战。</div>`},
+
+{id:"skill",num:"玖",en:"Skills",title:"武学心法奇术",lead:"资源有限，心法只练 4 本，奇术至少带 1 个功能型。",body:`
+<h3>心法 · 只练 4 本</h3>
+<p>选定 4 本主力心法升到高境界，远胜于 20 本半吊子。优先级跟着你的主武学走：主输出心法 2 本 + 生存/功能 2 本。</p>
+<h3>奇术 · 功能型必带</h3>
+<table><tr><th>类型</th><th>作用</th><th>场景</th></tr>
+<tr><td>解控</td><td>摆脱控制 / 抓取</td><td>首领投技型必带</td></tr>
+<tr><td>位移</td><td>快速近身 / 拉开</td><td>金光闪避补充</td></tr>
+<tr><td>回血 / 护盾</td><td>续航</td><td>单刷容错</td></tr>
+</table>
+<h3>残页获取</h3>
+<p>心法残页主要来自镇守据点、侠迹支线与首领掉落。日常把镇守清一轮，残页就不缺。</p>`},
+
+{id:"sect",num:"拾",en:"Sects",title:"门派势力",lead:"七大门派 + 无门无派。选错门派不影响通关，但影响你玩得舒不舒服。",body:`
+<div class="sectgrid">
+  <div class="sectcard"><img src="images/sects/tianquan.jpg" alt="天泉" loading="lazy"><div class="sc-body"><h4>天泉</h4><p>想永远有人组队、正面硬刚 → 选它。重武与突进见长。</p></div></div>
+  <div class="sectcard"><img src="images/sects/qingxi.jpg" alt="青溪" loading="lazy"><div class="sc-body"><h4>青溪</h4><p>治疗辅助，组队最抢手，想一直有队就选青溪。</p></div></div>
+  <div class="sectcard"><img src="images/sects/jiuliumen.jpg" alt="九流门" loading="lazy"><div class="sc-body"><h4>九流门</h4><p>绳镖牵制，讨厌被贴脸、喜欢放风筝选它。</p></div></div>
+  <div class="sectcard"><img src="images/sects/sangengtian.jpg" alt="三更天" loading="lazy"><div class="sc-body"><h4>三更天</h4><p>暗杀与黑暗剧情，喜欢潜行刺杀选它。</p></div></div>
+  <div class="sectcard"><img src="images/sects/guyun.webp" alt="孤云" loading="lazy"><div class="sc-body"><h4>孤云</h4><p>解题与机关，喜欢动脑胜过打架选它。</p></div></div>
+  <div class="sectcard"><img src="images/sects/zuihuayin.jpg" alt="醉花阴" loading="lazy"><div class="sc-body"><h4>醉花阴</h4><p>风华与剧情氛围，偏社交与外观，休闲玩家友好。</p></div></div>
+  <div class="sectcard"><img src="images/sects/liyuan.png" alt="梨园" loading="lazy"><div class="sc-body"><h4>梨园</h4><p>生活与演艺氛围，偏休闲剧情，玩玩乐器唱唱戏。</p></div></div>
+  <div class="sectcard"><img src="images/sects/sanren.png" alt="散人" loading="lazy"><div class="sc-body"><h4>无门无派 · 散人</h4><p>暂时不想选就当散人，自由度高，随时可加入。</p></div></div>
+</div>
+<div class="note tip">门派只影响加成与成长方向，不锁内容。想换玩法不必纠结，先散人体验再决定。</div>`},
+
+{id:"social",num:"拾壹",en:"Companions",title:"人物结交",lead:"NPC 结交不只是看故事，还牵着心法、道具与奇遇。",body:`
+<h3>结交四步</h3>
+<ol>
+  <li><strong>加好友、刷好感</strong>：互赠偏好礼物、同游、路牌组队探索可提升好感（社区口径约 500，以游戏内为准）。</li>
+  <li><strong>开封找「时一墨」</strong>：在树下 NPC 处发起结缘/结义仪式，消耗少量铜钱。</li>
+  <li><strong>冲结义等级</strong>：组队做日常、副本、探索涨等级；长期不上线增益会「冻结」。</li>
+  <li><strong>和合花钱</strong>：结义商店货币，周获取上限约 2000，先解锁基础 Buff 再考虑外观。</li>
+</ol>
+<h3>社交效率清单</h3>
+<ul>
+  <li>队伍语音：匹配进试剑/快偈会自动建小队语音频道，可与队伍频道自由切换。</li>
+  <li>师徒：拜师后师徒在线时自动创建，带新人顺带拿师徒奖励。</li>
+  <li>优先级：先找 1–2 个固定队友刷镇守 → 再考虑结义 Buff → 最后才追-rank。</li>
+</ul>
+<div class="note warn"><b>单党别全放弃：</b>组队只为三件事——镇守效率、团本拾取、日常挂机参与，其余单人体验完整。</div>`},
+
+{id:"boss",num:"拾贰",en:"Boss Codex",title:"首领图鉴",lead:"首领分三类：剧情首领（主线必打）、世界首领（野外自由挑战）、副本首领（镇守/快偈/试剑）。所有首领共用一套破解公式，区别只在机制数量。",body:`
+<h3>通用首领公式</h3>
+<ol>
+  <li>初见先观察，别急着输出。</li>
+  <li>试探红光技，练卸势节奏。</li>
+  <li>稳定削气，压进气竭窗口。</li>
+  <li>气竭爆发，接近处决时收尾。</li>
+  <li>二阶段重新观察，招式会变。</li>
+  <li>组队时分清谁拉怪、谁爆发、谁辅助。</li>
+</ol>
+<div class="bossbar"><button class="btn ghost" id="bossExpand">展开全部</button><button class="btn ghost" id="bossCollapse">收起全部</button></div>
+<p style="font-size:13px;color:var(--ink2)">共 15 位首领 · 每位按「顺序 → 招式 → 提示 → 应对 → 破绽窗口」写清循环。点标题展开。带 ★ 为社区体感难度，仅供参考；具体以游戏内为准。</p>
+
+<details class="boss" open><summary><span class="bn">无相皇</span><span class="btag">副本 · 双阶段 · 投技型</span><span class="bstar">★★★★★★★☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/wuxiang.png" alt="无相皇" loading="lazy">
+<p class="bdesc">副本 · 无相山 · 新人第一道墙。招式是「固定节目单」，背下来就能无伤。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>开场</td><td>红光投技 / 跃步上砍</td><td>红光</td><td>等命中瞬间卸势，成功后补一次蓄力轻击</td><td>卸势成功硬直</td></tr>
+<tr><td>第一轮</td><td>立刀旋两圈后挥刀</td><td>短前摇</td><td>不好弹，直接后撤拉开</td><td>挥刀落空后</td></tr>
+<tr><td>第二轮</td><td>起跳转一圈下劈</td><td>红光</td><td>转完、下劈瞬间卸势</td><td>下劈瞬间</td></tr>
+<tr><td>接续</td><td>招式结束立刻接红光技</td><td>红光长前摇</td><td>把刀移到它左侧再按卸势，别抢按</td><td>命中瞬间</td></tr>
+<tr><td>金技</td><td>后跳 + 武器金光 → 远距剑气</td><td>金光</td><td>剑气飞来时<strong>左右</strong>闪避，别前后</td><td>剑气射完后</td></tr>
+<tr><td>二阶段</td><td>吸附顶部石壁 → 跳下带下劈；竖刀剑气变宽</td><td>红光+金光</td><td>站石墩卡位，剑气来了立刻后撤</td><td>跳下落地后</td></tr>
+</table>
+<div class="note tip"><b>卡位打法：</b>进副本往右走，沿水路到石墩位置，此点基本可安全输出。唐横刀固定连招：特殊技破韧 → 武学技两段 → 易武陌刀蓄力，两阶段各打一遍。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">煞地神</span><span class="btag">世界 · 单阶段 · 快慢刀/听觉型</span><span class="bstar">★★★★★★☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/shadi.png" alt="煞地神" loading="lazy">
+<p class="bdesc">世界 · 百草野 / 龙虎寨 · 这一个练的是耳朵，不是眼睛。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>1</td><td>出土旋身（空中转圈）</td><td>身法</td><td>数到<strong>第三圈</strong>按弹反打断，早一步都不行</td><td>第三圈</td></tr>
+<tr><td>2</td><td>双手红光钻地</td><td>红光</td><td>别找它在哪，听「破土而出」声响按弹反</td><td>破土声响起</td></tr>
+<tr><td>3</td><td>连续钻地</td><td>连续声</td><td>跟出土声节奏一下一下来，一口气连按必空</td><td>每个节奏点</td></tr>
+<tr><td>4</td><td>翻滚绕圈</td><td>追击</td><td>锁定 + 持续后退 + 连按弹反，站桩会因转向慢吃满</td><td>绕圈停滞后</td></tr>
+<tr><td>5</td><td>金光唤风暴</td><td>金光</td><td>只能用<strong>对应奇术</strong>打断，闪避躲不掉</td><td>奇术打断后</td></tr>
+</table>
+<div class="note tip"><b>通用技巧：</b>把首领引到左侧大树旁，让滚动攻击卡在树后，用剑气远程安全输出。副本场景里石头是保命资源，务必保住。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">皮影幕起</span><span class="btag">世界 · 单阶段 · 辨色型</span><span class="bstar">★★★★★☆☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/piying.png" alt="皮影幕起" loading="lazy">
+<p class="bdesc">世界 · 百草野西南 · 看刃不看身。少数「远程逃课」完全成立的首领。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>常驻</td><td>本体动作（会骗人）</td><td>看武器刃</td><td>盯<strong>武器的刃</strong>而非本体，本体动作是假动作</td><td>刃停瞬间</td></tr>
+<tr><td>大多</td><td>常规招式</td><td>可卸势</td><td>除两招外全部可卸势，正常弹反削气</td><td>卸势成功</td></tr>
+<tr><td>例外①</td><td>铁杆突刺</td><td>不可弹</td><td>不要用卸势，走位 / 闪避躲开</td><td>突刺落空后</td></tr>
+<tr><td>例外②</td><td>砸地</td><td>不可弹</td><td>拉开距离，别硬接</td><td>砸地后摇</td></tr>
+</table>
+<div class="note tip"><b>稳过优先：</b>站在戏台附近用扇子远程安全击杀，几乎不吃伤害。打不过就换扇子。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">鬼公子</span><span class="btag">世界 · 双阶段 · 听觉型</span><span class="bstar">★★★★★★★★☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/guigongzi.webp" alt="鬼公子" loading="lazy">
+<p class="bdesc">世界 · 开封雾隐林 · 前置任务必做。这场检验「听声辨位」，画面基本没用。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>前置</td><td>浮生瘴毒雾</td><td>环境</td><td>先完成「浮生瘴」任务清雾，否则持续掉血</td><td>清雾后开打</td></tr>
+<tr><td>常驻</td><td>隐身突袭</td><td>笑声</td><td>听到<strong>笑声</strong>即信号，立刻准备卸势或走位</td><td>笑声后现身瞬间</td></tr>
+<tr><td>一阶段</td><td>正面挥击</td><td>红光</td><td>陌刀正面对拼较稳；扇子则打续航靠时间磨</td><td>卸势成功</td></tr>
+<tr><td>二阶段</td><td>分身与幻象</td><td>血量条</td><td>只打<strong>有血条</strong>的那个，分身打不死</td><td>集火真身</td></tr>
+</table>
+<div class="note tip"><b>通关要点：</b>把音量开大，闭眼听笑声反而更容易过。带医道系同伴同行显著降低翻车率。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">白狼主</span><span class="btag">五人副本 · 机制型</span><span class="bstar">★★★★★★★★☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/bailangzhu.png" alt="白狼主" loading="lazy">
+<p class="bdesc">五人副本 · 幽牙蛇影 · 纯团队配合战，个人输出救不了不会救人的队伍。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>谁处理 / 应对</th><th>破绽窗口</th></tr>
+<tr><td>1</td><td>呼狼唤友</td><td>黄条路径</td><td>全体输出：小狼出现立刻集火，别管 BOSS（冲锋一次比一次快）</td><td>小狼蓄力时</td></tr>
+<tr><td>2</td><td>生生断</td><td>黄圈点名</td><td>被点名者：立刻离开人群，黄圈只圈自己</td><td>读条结束前</td></tr>
+<tr><td>3</td><td>凌月斩</td><td>红光范围</td><td>未倒地队友：进红光范围卸势打断，救被扑者</td><td>红光展开时</td></tr>
+<tr><td>4</td><td>一寻春 + 三从春</td><td>点名流血 / 5 秒</td><td>被点名者：5 秒内把血雾带到场地边缘</td><td>血雾爆开前</td></tr>
+</table>
+<div class="note tip"><b>天赋 1-1 条件：</b>在试剑中击败白狼主，且在凌月斩与生生断中至少成功帮队友卸势两次。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">蛇郎中</span><span class="btag">世界 · 召唤型 / 奇术联动</span><span class="bstar">★★★★★★☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/shelangzhong.jpg" alt="蛇郎中" loading="lazy">
+<p class="bdesc">世界 · 抱山湖 · 核心是「别让炎毒散开」。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>1</td><td>毒蛇召唤·炎（4 条远程毒蛇）</td><td>召唤</td><td>毒蛇出现后用奇术<strong>箫吟千浪</strong>把蛇聚在一起</td><td>聚怪完成</td></tr>
+<tr><td>2</td><td>集中击杀</td><td>—</td><td>集中击杀，让炎毒叠在同一个点</td><td>蛇死亡留毒</td></tr>
+<tr><td>3</td><td>炎毒合成（三个近距 → 大炎毒）</td><td>地面毒圈</td><td>三个炎毒靠近会合成大炎毒，范围伤害极高，保持同点后立刻撤出</td><td>合成瞬间远离</td></tr>
+</table>
+<div class="note warn"><b>灭团点：</b>散着杀，场地上会同时出现多个毒圈，五分钟内必灭团。先解毒再谈输出。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">叶万山</span><span class="btag">剧情 · 双阶段 · 二阶段秒杀</span><span class="bstar">★★★★★★★☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/yewanshan.png" alt="叶万山" loading="lazy">
+<p class="bdesc">剧情 · 清河菩提苦海 · 一阶段可贪，二阶段留耐力保命。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>一阶段</td><td>军阵 / 常规挥击</td><td>红光</td><td>以卸势为主，配合双人的设计意图</td><td>卸势成功</td></tr>
+<tr><td>辅助</td><td>持续掉气（淬毒散）</td><td>道具</td><td>用淬毒散让首领持续掉真气，大幅缩短进窗口时间</td><td>真气条见底</td></tr>
+<tr><td>打法</td><td>流血 build（积矩九剑）</td><td>配装</td><td>流血 build 在此表现极好</td><td>持续掉血期</td></tr>
+<tr><td>二阶段</td><td>秒杀级招式</td><td>陌生动作</td><td>容错极低，先撤再判断，留闪避耐力</td><td>招式后摇</td></tr>
+</table>
+<div class="note tip"><b>原则：</b>看到不认识的动作，先撤再判断，别用一阶段的习惯硬吃二阶段。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">肖十七</span><span class="btag">副本 · 单阶段 · 辨色型</span><span class="bstar">★★★★★☆☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/xiaoshiqi.png" alt="肖十七" loading="lazy">
+<p class="bdesc">副本 · 春秋别馆 / 潜龙渊 · 本质是一场「三色提示考试」。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>常驻</td><td>普通 / 红光技（可弹反）</td><td>白 / 红光</td><td>卸势弹反，红弹白格</td><td>卸势成功</td></tr>
+<tr><td>穿插</td><td>金光技（不可弹）</td><td>金光</td><td>只能闪避，别按卸势</td><td>技能落空后</td></tr>
+<tr><td>全场一次</td><td>瘴气刀</td><td>特殊</td><td>扛过去，后面就都是常规招式</td><td>扛过后</td></tr>
+</table>
+<div class="note tip"><b>练习场：</b>把它当三色判断练习场，打完之后你的卸势判断会稳一个档次。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">苍 & 金人太簇</span><span class="btag">野外 · 双首领 · 场地压缩型</span><span class="bstar">★★★★★★★★☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/cang.png" alt="苍 & 金人太簇" loading="lazy">
+<p class="bdesc">野外 · 不见山 · 不是「躲技能」，而是在缩小的场地里找落脚点。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>苍 1</td><td>重锤砸地 → 高温铁花铺开</td><td>地面火花</td><td>持续压缩安全站位，先找下一块落脚点，别追输出</td><td>重锤收招空档</td></tr>
+<tr><td>苍 2</td><td>血量下降后节奏加快</td><td>近身 + 铁花交错</td><td>近身攻击与铁花更频繁交错，抓间隙</td><td>交错间隙</td></tr>
+<tr><td>金人太簇</td><td>完全不同的战斗方式</td><td>换目标</td><td>两个目标分头拉，别让它们叠在一起，需换思路</td><td>分离后单挑</td></tr>
+</table>
+<div class="note tip"><b>双体处理：</b>分头拉，别叠一起。抓重锤收招空档反打，别追着打。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">笃墨蝎 · 拏云蛇</span><span class="btag">野外 · 机关型</span><span class="bstar">★★★★★★☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/moxie.png" alt="笃墨蝎 · 拏云蛇" loading="lazy">
+<p class="bdesc">野外 · 墨门 · 机巧机关造物。「由人之智巧所铸，亦能为人之智勇所破」。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>远</td><td>毒液 / 毒弹（内置毒囊）</td><td>弹道</td><td>蛇首蛇尾皆嵌机巧，注意远程毒弹</td><td>换弹间隙</td></tr>
+<tr><td>中</td><td>硬颅冲撞</td><td>冲撞</td><td>别正面接，绕到侧后</td><td>冲撞撞空后</td></tr>
+<tr><td>近</td><td>张口扑咬</td><td>近身</td><td>侧后走位躲开</td><td>扑咬落地</td></tr>
+<tr><td>扫</td><td>蛇尾扫砸</td><td>范围</td><td>拉远距离或跳跃规避</td><td>扫砸收尾</td></tr>
+<tr><td>破绽</td><td>磅礴躯体内的薄弱之隙</td><td>关节</td><td>抓关节间隙输出，绕侧后打关节</td><td>关节暴露</td></tr>
+</table>
+<div class="note tip"><b>三段威胁：</b>覆盖近中远三个距离，别被拖进正面硬碰。绕侧后打关节最稳。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">睡道人 · 寄棺主</span><span class="btag">世界 · 常规型 · 建议 30 级后</span><span class="bstar">★★★★★★☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/shuidaoren.jpg" alt="睡道人 · 寄棺主" loading="lazy">
+<p class="bdesc">世界 · 酒肉山林 / 野外据点 · 会卸势就能过的常规首领，适合练手。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>前置</td><td>周围小怪</td><td>杂兵</td><td>先清掉周围小怪，避免战斗中被打断卸势节奏</td><td>清场后</td></tr>
+<tr><td>睡道人</td><td>近身挥击（红光技明显）</td><td>红光</td><td>出没于酒肉山林东南粉树下，看到红光卸势</td><td>卸势成功</td></tr>
+<tr><td>寄棺主</td><td>范围技</td><td>脚下提示圈</td><td>据点类首领，范围技多，注意脚下提示圈规避</td><td>技能后摇</td></tr>
+</table>
+<div class="note tip"><b>通用：</b>两者都属于「会卸势就能过」，红光卸势 + 躲提示圈即可。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">枕月</span><span class="btag">野外 · 未央城华胥林 · 版本新首领</span><span class="bstar">★★★★★☆☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/zhenyue.png" alt="枕月" loading="lazy">
+<p class="bdesc">版本新野外首领。原手册未展开逐招，按野外首领通用处理整理。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>1</td><td>开场杂兵</td><td>小怪</td><td>先清小怪再开怪，避免被夹击打断节奏</td><td>清场后</td></tr>
+<tr><td>2</td><td>常规挥击</td><td>红光 / 白光</td><td>红卸白格，削气压真气条</td><td>卸势成功</td></tr>
+<tr><td>3</td><td>金光突进</td><td>金光</td><td>闪避不可弹技，别贪刀</td><td>突进落空后</td></tr>
+<tr><td>4</td><td>气竭窗口</td><td>真气条见底</td><td>蓄力重击 → 武学技 → 处决一套打满</td><td>气竭期</td></tr>
+</table>
+<div class="note warn">新首领机制可能随版本调整，实战以游戏内提示为准。</div>
+</div></details>
+
+<details class="boss" id="boss-tianying"><summary><span class="bn">田英 / 郭昕</span><span class="btag">侠境十人 · 碧血照黄沙 · 双阶段 · 六机制 + 军阵</span><span class="bstar">★★★★★★★★☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/tianying.jpg" alt="田英 / 郭昕" loading="lazy">
+<p class="bdesc">十人侠境 · 分两阶段：<strong>P1 田英</strong>六大机制循环，<strong>P2 郭昕</strong>守护战 + 五大机制。开场可直接开怪，重点是精准闪避与分工。以下机制名按社区通用译名整理，以游戏内实际提示为准。</p>
+
+<h4 style="font-family:var(--serif);color:var(--accent);margin:14px 0 4px">P1 · 田英 · 六大机制</h4>
+<table><tr><th>#</th><th>机制</th><th>识别信号</th><th>应对 / 分工</th><th>破解窗口</th></tr>
+<tr><td>1</td><td>金杖顿地（金杖遁地）</td><td>抬杖敲地，向前发三道冲击波；顶部有进度条</td><td>进度条接近尾声时<strong>三段跳</strong>跳过冲击波；奶压力小也可硬吃</td><td>冲击波通过后</td></tr>
+<tr><td>2</td><td>煞之分身（沙之分身）</td><td>召唤三个分身，伤害高</td><td>全队集火快速击杀；分身死后原地留雕像持续造成高伤，<strong>把三个拉到角落一起杀</strong></td><td>分身聚集时</td></tr>
+<tr><td>3</td><td>金光轰击</td><td>地面黄圈预警，预警结束法杖对圈内持续伤害</td><td>保持移动，持续闪避 / 跳跃脱离黄圈</td><td>黄圈结束后</td></tr>
+<tr><td>4</td><td>金杖降魔</td><td>点名两名玩家，脚下生成法杖（无伤害）</td><td>被点名者与墙边法杖联动生成减伤区，<strong>站场内获减伤</strong>；黄圈玩家聚集方便后续打杖</td><td>减伤区生成后</td></tr>
+<tr><td>5</td><td>明王怒相（冥王怒像）</td><td>随机点名，红光 + 田英大头标记，脚下金圈</td><td>被点名者<strong>进入三根法杖围成的三角法阵</strong>，站外面会被秒；无法规避只能硬抗，奶妈群抬 + 套盾</td><td>怒相结束后</td></tr>
+<tr><td>6</td><td>佛光普照</td><td>紧接明王怒相，田英脚下出现核心法杖</td><td>以最快速度<strong>集火打掉核心法杖</strong>打断施法，否则吃高额范围伤害</td><td>法杖被毁即打断</td></tr>
+</table>
+<div class="note tip"><b>P1 核心：</b>「金杖降魔」放的法杖是「明王怒相」的保命法阵，两者联动；怒相之后必接佛光普照，转火要快。</div>
+
+<h4 style="font-family:var(--serif);color:var(--accent);margin:18px 0 4px">P2 · 郭昕 · 守护战 + 五大机制</h4>
+<p style="font-size:13px;color:var(--ink2)"><b>一阶段 · 军旗守护：</b>保护军旗不让鸟群摧毁（军旗倒=失败）。大鸟俯冲可卸势，落羽红圈向四周闪避；清完怪后<strong>三名玩家拾取三面军旗</strong>转阶段（旗手增伤约 20%，推荐奶妈或血厚输出拿）。</p>
+<table><tr><th>#</th><th>机制</th><th>识别信号</th><th>应对 / 分工</th><th>破解窗口</th></tr>
+<tr><td>1</td><td>铁血军阵（弓兵）</td><td>召弓兵，红条可卸势 / 黄条点名</td><td>两人一组到弓兵红光处<strong>卸势</strong>，卸 1–2 次反弹死弓兵；黄条点名无法完美闪避，旗手开盾保护被点名者</td><td>弓兵被反弹后</td></tr>
+<tr><td>2</td><td>天罚鸣电（陌刀兵）</td><td>三个红圈 + 陌刀兵标志</td><td>三名旗手各带一名奶妈进圈<strong>卸势接住陌刀兵</strong>，成功后升起岚壁困住卸势者，迅速集火陌刀兵解救</td><td>陌刀兵被击杀</td></tr>
+<tr><td>3</td><td>雷光缚影（雷球）</td><td>旗手脚下生成圈，附近出追踪雷球并加速</td><td>雷球只锁旗手、接触即秒；<strong>非旗手（奶妈）主动撞击雷球</strong>处理，撞完几秒别贴旗手</td><td>雷球被撞掉</td></tr>
+<tr><td>4</td><td>贯日惊霆（雷剑）</td><td>郭昕蓄力射金光条，瞄准旗手</td><td>旗手按 G 举盾（屏障技能）挡掉；<strong>远离队友</strong>（有身后判定，站在背后也会死）</td><td>蓄力引导时远离</td></tr>
+<tr><td>5</td><td>天罚惊霆（点名）</td><td>点名一名玩家，大范围伤害</td><td>被点名者<strong>远离人群</strong>，奶妈锁头奶住即可</td><td>点名结束后</td></tr>
+</table>
+<div class="note warn"><b>灭团点：</b>旗手死亡会大幅增加郭昕战意，战意涨满触发全场团灭。二阶段进场注意，四五人重伤即团灭；陨雷矢（地面红圈）可卸势，其余机制循环。</div>
+</div></details>
+
+<details class="boss"><summary><span class="bn">舞狮兄弟</span><span class="btag">侠境 · 球 / 木桩 / 铜钱</span><span class="bstar">★★★★★★☆☆☆☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/wushi.png" alt="舞狮兄弟" loading="lazy">
+<p class="bdesc">侠境副本。三件事：球、木桩、铜钱。原手册指向副本章详解。</p>
+<table><tr><th>顺序</th><th>招式</th><th>提示</th><th>应对</th><th>破绽窗口</th></tr>
+<tr><td>1</td><td>抢球 / 舞球</td><td>球的去向</td><td>盯球，跟着球位移动，别站定</td><td>球落地间歇</td></tr>
+<tr><td>2</td><td>木桩阵</td><td>桩位</td><td>绕桩走位，借桩卡住冲撞</td><td>绕桩后摇</td></tr>
+<tr><td>3</td><td>铜钱机制</td><td>铜钱刷新</td><td>按机制拾取 / 规避铜钱，配合队友分工</td><td>机制完成</td></tr>
+<tr><td>4</td><td>兄弟轮转</td><td>换人</td><td>两兄弟招式侧重不同，切换时重新观察</td><td>切换间隙</td></tr>
+</table>
+</div></details>
+
+<details class="boss" id="boss-tianlu"><summary><span class="bn">天禄 / 望月婵媛</span><span class="btag">十人 · 万壑化龙吟 · 续灯 / 踢球</span><span class="bstar">★★★★★★★★★☆</span></summary><div class="bbody">
+<img class="bosscover" src="images/bosses/tianlu.png" alt="天禄 / 望月婵媛" loading="lazy">
+<p class="bdesc">十人团本 · 两位首领机制多但总体难度不大。天禄核心是<strong>流萤灯续光</strong>，望月婵媛核心是<strong>踢碎片 + 圆月护盾</strong>。以下按社区通用译名整理，以游戏内提示为准。</p>
+
+<h4 style="font-family:var(--serif);color:var(--accent);margin:14px 0 4px">BOSS 1 · 天禄 · 流萤灯 + 八大机制</h4>
+<div class="note tip"><b>核心 · 流萤灯：</b>场地有一盏带绿色血条的「流萤灯」。BOSS 处于迷雾中时<strong>无敌</strong>，须用灯光照出它才能破无敌。灯能量会自耗、携带时加速，场地萤火可补充（一次只投 1 个，多投浪费）。灯没能量陷入「长夜」，久不点亮全队叠易伤。<strong>至少 1 人专职盯灯</strong>，把能量维持在 80–90% 即可，别喂满（溢出后找不到萤火）。</div>
+<table><tr><th>#</th><th>机制</th><th>识别信号</th><th>应对 / 分工</th><th>破解窗口</th></tr>
+<tr><td>1</td><td>如影随形</td><td>BOSS 持续追踪流萤灯 + 放迷雾球</td><td>拿灯人走位躲开迷雾球，其余人趁机输出</td><td>迷雾球放完</td></tr>
+<tr><td>2</td><td>青瘴冲击</td><td>向流萤灯当前位置发动扇形强攻</td><td>拿灯人提前移开原位，避开扇形</td><td>冲击落地后</td></tr>
+<tr><td>3</td><td>青瘴环绕</td><td>点名多人，脚下生成跟随移动的范围伤害区</td><td>被点名者边走位边把圈带离大团</td><td>机制结束</td></tr>
+<tr><td>4</td><td>青蒿缠身</td><td>点名流萤灯 + 多人，召唤藤蔓控制并周期伤害</td><td>被点名者远离大团、红圈不重合；<strong>未点名者转火藤蔓，优先集火灯上的藤蔓</strong></td><td>藤蔓被打掉</td></tr>
+<tr><td>5</td><td>盗光之狼</td><td>召唤小怪偷取灯能量</td><td>立刻<strong>转火击杀小狼</strong>，别让它偷灯</td><td>小狼清掉</td></tr>
+<tr><td>6</td><td>迷雾之径（BOSS 跳跃）</td><td>BOSS 消失进迷雾，有黄条指引落点</td><td>拿灯人移动到落地点照亮；<strong>全员跟随灯圈移动，途中一起捡萤火</strong>（此阶段能量掉得极快）</td><td>落点被照亮</td></tr>
+<tr><td>7</td><td>青蒿祭仪（黑屏）</td><td>打散玩家、减速、场地陷入黑暗，BOSS 读条仪式</td><td>跟随萤火找到流萤灯，<strong>击杀 BOSS 脚下 4 个青蒿</strong>；躲黄光，出发前先确认方向</td><td>4 个青蒿清完</td></tr>
+<tr><td>8</td><td>长夜无生</td><td>全场永夜，BOSS 连续红环攻击，每放一次叠一层易伤</td><td>红环及时躲；别让 BOSS 进迷雾叠过高层数（天赋要求别超 15 层）</td><td>永夜结束</td></tr>
+</table>
+<div class="note warn"><b>团灭点：</b>灯灭 / 长夜久不点亮 → 全队易伤叠加；黑屏阶段打掉所有立柱再拉人，否则拉起来还得躺。黄圈一律远离灯，红圈卸势，出狼先打狼，有人被捆先救人。</div>
+
+<h4 style="font-family:var(--serif);color:var(--accent);margin:18px 0 4px">BOSS 2 · 望月婵媛 · 踢球 + 圆月机制</h4>
+<table><tr><th>#</th><th>机制</th><th>识别信号</th><th>应对 / 分工</th><th>破解窗口</th></tr>
+<tr><td>1</td><td>红条小怪</td><td>场地刷红条小怪（每轮数量递增）</td><td><strong>必须先集火打死小怪，再踢球</strong>；第一轮 1 只，第二轮 2 只，后续随机 2–4 只</td><td>小怪清完</td></tr>
+<tr><td>2</td><td>踢碎片（踢球）</td><td>场上出现月亮碎片</td><td>用<strong>千斤坠</strong>（跳 + 武学技）像踢球把碎片踢进月亮盒子；<strong>每个盒子不超过 9 格，场上不留残留碎片</strong>，满格爆炸 = 团灭</td><td>碎片入盒</td></tr>
+<tr><td>3</td><td>黄光点名</td><td>黄光锁定两名玩家</td><td>被点名者往场地边缘跑、持续跑动；中带电 debuff 后别吃伤害（中 2 次会对周围小范围 AOE）</td><td>点名结束</td></tr>
+<tr><td>4</td><td>红光挥砍 / 分身</td><td>锁定一名玩家挥砍 / 召分身</td><td>被锁者躲攻击；分身出现后除承伤外全员集火分身</td><td>分身击杀</td></tr>
+<tr><td>5</td><td>硕大圆月（50% 血）</td><td>场中升起紫色大月亮，BOSS 获护盾</td><td>全员<strong>集火打掉大月亮</strong>削护盾；期间<strong>不要触碰地上弯月碎片</strong>（会给 BOSS 回盾回血，别用凌云踏）。护盾结束对全场伤害，护盾越少人越安全</td><td>大月亮击破</td></tr>
+</table>
+<div class="note warn"><b>团灭点：</b>碎片满格或残留 → 团灭；雷电圈内死亡别在雷电未结束时拉人。望月环节所有红黄光都躲、红圈不卸势；护盾阶段碰碎片等于给 BOSS 回血。</div>
+<div class="note tip"><b>天赋提示：</b>天禄——别让迷雾叠 15 层以上、续灯不中断且灯能量别低于 30%；望月——护盾阶段不碰碎片、踢够次数、不中黄红圈技能。</div>
+</div></details>
+
+<h3>首领名录 · 按出处对号入座</h3>
+<div class="grid">
+  <div class="card"><h4>剧情首领</h4><p>无相皇、鬼公子、白狼主、叶万山、肖十七。主线推进必打，一次即可。</p></div>
+  <div class="card"><h4>世界首领</h4><p>煞地神、蛇郎中、睡道人、寄棺主、枕月。掉落心法心得，路过就打。</p></div>
+  <div class="card"><h4>副本 / 侠境 / 团本</h4><p>皮影幕起、苍&金人太簇、笃墨蝎·拏云蛇、田英/郭昕、舞狮兄弟、天禄/望月婵媛。装备瓶颈期必刷。</p></div>
+</div>
+
+<h3>机制七型 · 见到就知道怎么破</h3>
+<table><tr><th>类型</th><th>代表首领</th><th>破解思路</th></tr>
+<tr><td>投技型</td><td>无相皇</td><td>红光长前摇，等命中瞬间卸势，别提前按</td></tr>
+<tr><td>快慢刀型</td><td>煞地神</td><td>不数招式，只听破土声与命中节拍</td></tr>
+<tr><td>召唤型</td><td>蛇郎中、白狼主</td><td>先清小怪；用奇术聚怪再集中处理</td></tr>
+<tr><td>听觉型</td><td>鬼公子</td><td>笑声即信号，关环境音专注人声</td></tr>
+<tr><td>场地压缩型</td><td>苍</td><td>不追输出，先找下一块落脚点</td></tr>
+<tr><td>机关型</td><td>笃墨蝎、拏云蛇</td><td>绕侧后打关节，别正面接冲撞</td></tr>
+<tr><td>辨色型</td><td>肖十七、皮影幕起</td><td>红弹金闪白格，形成肌肉记忆</td></tr>
+</table>
+<div class="note tip"><b>高难档位：</b>切高难后招式数量与容错都会变，掉落上限也更高。判断标准：能稳定过普通档且机制形成肌肉记忆再上高难——高难是验证，不是练级。</div>`},
+
+{id:"explore",num:"拾叁",en:"Exploration",title:"探索、奇遇与收集",lead:"新区域先找天涯客，主线路过顺手开箱，收集党按条件清。",body:`
+<h3>探索四件事</h3>
+<ul>
+  <li>新区域先找<strong>天涯客</strong>：解锁传送与区域信息，少走回头路。</li>
+  <li>主线路过顺手开箱：宝箱、奇遇、蹊跷常与天气/时辰条件相关。</li>
+  <li>清河 30 级前把蹊跷、宝箱、见闻清一轮，收益最高。</li>
+  <li>看时辰与天气：夜间/下雨/特定时辰才出现的点位，做标记回头再来。</li>
+</ul>
+<h3>收集体系</h3>
+<p>见闻、蹊跷、宝箱、奇遇、题库构成探索完成度。题库（答题）与机关解谜给的是稳定资源，性价比高，优先做。</p>
+<div class="note tip">遇到卡住的解谜，多半是时辰或天气不对，换个时间再来，别硬磕。</div>`},
+
+{id:"map",num:"拾肆",en:"World Map",title:"九大区域速览",lead:"区域与主线节奏绑定，这里按解锁顺序速览。点图看大区实机风貌。",body:`
+<div class="gallery">
+  <figure><img src="images/maps/qinghe.jpg" alt="清河" loading="lazy"><figcaption><b>清河</b> · 溪畔桃花村镇</figcaption></figure>
+  <figure><img src="images/maps/kaifeng.webp" alt="开封" loading="lazy"><figcaption><b>开封</b> · 宝塔俯瞰主城</figcaption></figure>
+  <figure><img src="images/maps/hexi.png" alt="河西" loading="lazy"><figcaption><b>河西</b> · 沙漠驼队夕照</figcaption></figure>
+  <figure><img src="images/maps/bujianshan.webp" alt="不见山" loading="lazy"><figcaption><b>不见山</b> · 墨门机关城</figcaption></figure>
+  <figure><img src="images/maps/qingzhou.webp" alt="青州" loading="lazy"><figcaption><b>青州</b> · 山地黄昏</figcaption></figure>
+  <figure><img src="images/maps/jiangnan.jpg" alt="江南" loading="lazy"><figcaption><b>江南</b> · 水乡乌篷船</figcaption></figure>
+  <figure><img src="images/maps/beijing.jpg" alt="燕云北境" loading="lazy"><figcaption><b>燕云北境</b> · 雪山边境</figcaption></figure>
+  <figure><img src="images/maps/hexi_corridor.jpg" alt="河西走廊" loading="lazy"><figcaption><b>河西走廊</b> · 沙丘商道</figcaption></figure>
+  <figure><img src="images/maps/zhongyuan.jpg" alt="中原腹地" loading="lazy"><figcaption><b>中原腹地</b> · 河谷战场</figcaption></figure>
+</div>
+<table><tr><th>区域</th><th>特色</th><th>注意</th></tr>
+<tr><td>清河</td><td>新手区，水系与村镇</td><td>30 级前清干净</td></tr>
+<tr><td>开封</td><td>主城，繁华街市</td><td>结交、兑换、侠迹集中</td></tr>
+<tr><td>河西</td><td>沙漠戈壁</td><td>天气解谜多</td></tr>
+<tr><td>不见山</td><td>高难剧情区</td><td>首领密集，先配装</td></tr>
+<tr><td>青州</td><td>山地门派据点</td><td>支线丰富</td></tr>
+<tr><td>江南</td><td>水乡</td><td>生活与经济成熟区</td></tr>
+<tr><td>燕云北境</td><td>边境战场气氛</td><td>世界首领活跃</td></tr>
+<tr><td>河西走廊</td><td>商道与据点</td><td>交易路线相关</td></tr>
+<tr><td>中原腹地</td><td>后期开放</td><td>高等级内容</td></tr>
+</table>
+<div class="img-note">▲ 前 6 张为对应区域实机图；北境/河西走廊/中原腹地无独立官方命名地图，用风格相近的场景图代替。</div>
+<p>具体点位会随版本调整，游戏内地图标记与「天涯客」导航永远最准。</p>`},
+
+{id:"trade",num:"拾伍",en:"Economy",title:"装备与经济",lead:"零氪也能转起来：采集 → 加工 → 出售 → 兑换，形成闭环。",body:`
+<h3>每日体力怎么用</h3>
+<div class="note warn"><b>体力 450/天，上限 2500。</b> 前期不要把体力用于弓具射玦；优先做药与食物卖钱，现金流最稳。</div>
+<h3>零氪循环</h3>
+<ol>
+  <li>采集：路线固定，沿路资源顺手收。</li>
+  <li>加工：药、食物是硬通货，需求稳定。</li>
+  <li>出售：看商店回收价与玩家行情，比价后再卖。</li>
+  <li>兑换：铜钱/帮贡换心法残页与调律材料，反哺战力。</li>
+</ol>
+<h3>销金窟与比价</h3>
+<p>销金窟提供稀有兑换，先换战力向（心法残页、调律材料），外观放最后。</p>
+<h3>30 日成长节奏</h3>
+<table><tr><th>阶段</th><th>目标</th></tr>
+<tr><td>D1–7</td><td>开图、双武器、主武学拉满、现金流建立</td></tr>
+<tr><td>D8–14</td><td>心法 4 本成型、镇守清一轮、三率补达标</td></tr>
+<tr><td>D15–21</td><td>首领挑战、词条调平、门派稳定</td></tr>
+<tr><td>D22–30</td><td>副本/赛季内容、突破与等级冲刺</td></tr>
+</table>`},
+
+{id:"life",num:"拾陆",en:"Life",title:"生活玩法",lead:"打累了就种田钓鱼，家园和家业本身也是一套经济。",body:`
+<div class="grid">
+  <div class="card"><h4>🏠 家园</h4><p>摆设与风华，附产部分资源，休闲党的主场。</p></div>
+  <div class="card"><h4>🐎 坐骑</h4><p>提升跑图效率，做探索前先搞定代步。</p></div>
+  <div class="card"><h4>🎣 钓鱼</h4><p>看时辰天气，产出食材与兑换物。</p></div>
+  <div class="card"><h4>⚗ 炼药</h4><p>战斗续航来源，也是卖钱主力。</p></div>
+  <div class="card"><h4>🏪 家业经营</h4><p>挂机产出，配合帮派百业更省事。</p></div>
+  <div class="card"><h4>🎭 闲趣与风华</h4><p>外观、拍照、社交，纯放松向。</p></div>
+</div>
+<h3>百业（帮派）三方向</h3>
+<p>偏战斗 / 偏经济贸易 / 偏探索，只影响加成与成长方向，不锁内容。规模上限约 100 人，有独立百业空间与驻地建筑，能打练习赛。</p>
+<p>懒人玩法：百业派对、破军杀将、驻地三者挂机参与；百业货运做三次；百业战没人也能进去待一会儿。</p>`},
+
+{id:"pvp",num:"拾柒",en:"PvP",title:"竞技与赛季",lead:"想打架就去试剑与赛季场，装备不是唯一，手感才是。",body:`
+<h3>主要玩法</h3>
+<ul>
+  <li><strong>试剑 / 快偈</strong>：匹配对战，会自动建语音，适合练连招与反应。</li>
+  <li><strong>镇守 / 据点</strong>：帮派协作，拿心法残页与兑换货币。</li>
+  <li><strong>赛季场</strong>：跟随赛季主题更新，奖励与排名挂钩。</li>
+</ul>
+<h3>上分思路</h3>
+<p>先固定一套顺手配装，把卸势反应练稳，再谈流派克制。PvP 里红光弹反的收益远比堆数值高。</p>`},
+
+{id:"pitfalls",num:"拾捌",en:"Pitfalls",title:"避坑 20 条",lead:"速查版，踩过的坑都在这儿。",body:`
+<ol>
+  <li>别把体力砸弓具射玦，前期做药和食物更赚。</li>
+  <li>心法只练 4 本，别铺太薄。</li>
+  <li>主武学优先升满，其余靠后。</li>
+  <li>奇术至少带 1 个功能型（解控/位移/回血）。</li>
+  <li>精准率补到 100% 就停，溢出浪费。</li>
+  <li>会心 80%、会意 40% 是黄字上限，别盲目堆。</li>
+  <li>叠音先环佩，再次武器，最后防具。</li>
+  <li>过渡装备别烧高级调律材料。</li>
+  <li>新区域先找天涯客，别瞎跑。</li>
+  <li>宝箱/奇遇卡住，多半是时辰天气不对。</li>
+  <li>清河 30 级前把蹊跷见闻清一轮。</li>
+  <li>首领初见先观察，别一上来贪刀。</li>
+  <li>红光卸势、金光闪避、白光格挡，别按错。</li>
+  <li>金剑剑气左右闪，别后撤。</li>
+  <li>二阶段首领招式会变，重新观察。</li>
+  <li>结义货币周上限约 2000，先换 Buff 再换外观。</li>
+  <li>长期不上线，结义增益会冻结。</li>
+  <li>销金窟先换战力向，外观最后。</li>
+  <li>门派不锁内容，纠结就先当散人。</li>
+  <li>勾选清单与书签只存本机，换设备不共享。</li>
+</ol>`},
+
+{id:"cheatsheet",num:"拾玖",en:"Cheatsheet",title:"一页速查 · 术语",lead:"临阵查一查，够用。",body:`
+<h3>每日/每周</h3>
+<p>每日：体力 450 用满、药与食物制作出售、镇守清一轮、天涯客传送点。<br>每周：结义货币（约 2000 上限）、百业货运 3 次、周常副本兑换。</p>
+<h3>硬指标</h3>
+<p>精准 100% ｜ 会心 80% ｜ 会意 40% ｜ 体力上限 2500 ｜ 心法 4 本</p>
+<h3>术语表</h3>
+<table><tr><th>术语</th><th>含义</th></tr>
+<tr><td>卸势</td><td>对红光的完美弹反，削气最多</td></tr>
+<tr><td>气竭</td><td>气条清空，敌人僵直受伤加成</td></tr>
+<tr><td>易武</td><td>切换武器，带无敌帧</td></tr>
+<tr><td>叠音</td><td>装备强化系统，顺序环佩→武器→防具</td></tr>
+<tr><td>调律</td><td>洗词条，别在过渡装烧高级材料</td></tr>
+<tr><td>蹊跷</td><td>地图上的收集/解谜点位</td></tr>
+<tr><td>天涯客</td><td>区域解锁与导航 NPC</td></tr>
+</table>
+<h3>FAQ</h3>
+<p><b>Q：门派选错能改吗？</b> 门派不锁内容，可重新选择，先散人体验。<br>
+<b>Q：零氪能玩吗？</b> 能，采集—加工—出售—兑换闭环成立。<br>
+<b>Q：卡首领怎么办？</b> 回看机制七型，确认带了解控奇术，再练卸势节奏。</p>`},
+
+{id:"tools",num:"工具",en:"Interactive Tools",title:"交互工具",lead:"三个能动手的小工具：配装模拟器、词条计算器、每日打卡清单。结果都存在本机。",body:`
+<div class="tool" id="buildTool">
+  <h3>⚔ 配装模拟器</h3>
+  <div class="row"><label>主武器</label><select id="wMain"><option value="扇">扇 · 明川药典</option><option value="剑" selected>剑 · 无名剑法</option><option value="枪">枪 · 天泉</option><option value="唐刀">唐刀 · 裂石钧</option><option value="陌刀">陌刀 · 裂石威</option><option value="绳镖">绳镖 · 九流</option></select></div>
+  <div class="row"><label>副武器</label><select id="wSub"><option value="无" selected>无 / 缺</option><option value="扇">扇 · 治疗</option><option value="剑">剑 · 剑气</option><option value="枪">枪 · 突进</option><option value="绳镖">绳镖 · 牵制</option></select></div>
+  <div class="row"><label>门派</label><select id="wSect"><option value="散人" selected>散人</option><option value="天泉">天泉</option><option value="青溪">青溪</option><option value="九流门">九流门</option><option value="三更天">三更天</option><option value="孤云">孤云</option></select></div>
+  <div class="row"><label>心法数</label><select id="wMind"><option value="2">2 本（初期）</option><option value="4" selected>4 本（推荐）</option><option value="6">6 本（分散）</option></select></div>
+  <div class="row"><button class="btn" id="calcBuild">计算定位</button></div>
+  <div class="result" id="buildResult">选好后点「计算定位」，看这套配装的定位与评分。</div>
+</div>
+
+<div class="tool" id="statTool">
+  <h3>📊 词条上限计算器</h3>
+  <div class="row"><label>精准率</label><input type="number" id="sAcc" min="0" max="200" value="100"> %</div>
+  <div class="bar"><i id="bAcc"></i></div>
+  <div class="row"><label>会心率</label><input type="number" id="sCrit" min="0" max="200" value="65"> %</div>
+  <div class="bar"><i id="bCrit"></i></div>
+  <div class="row"><label>会意率</label><input type="number" id="sHui" min="0" max="200" value="25"> %</div>
+  <div class="bar"><i id="bHui"></i></div>
+  <div class="row"><button class="btn" id="calcStats">检查达标</button></div>
+  <div class="result" id="statResult">输入当前三率，点「检查达标」。</div>
+</div>
+
+<div class="tool" id="dailyTool">
+  <h3>✅ 每日打卡清单</h3>
+  <div class="row"><button class="btn ghost" id="resetDaily">重置今日</button></div>
+  <div id="dailyList"></div>
+  <div class="prog" id="dailyProg"></div>
+</div>
+`}
+];
+
+/* ================= 渲染 ================= */
+const chaptersEl = document.getElementById('chapters');
+chapters.forEach(c=>{
+  const sec=document.createElement('section');
+  sec.className='chapter'; sec.id=c.id;
+  sec.innerHTML=`<div class="chead"><div class="num">${c.num}</div><h2>${c.title}</h2><div class="en">${c.en}</div></div>
+    <p class="lead">${c.lead}</p>${c.body}`;
+  chaptersEl.appendChild(sec);
+});
+
+// 目录（两处）
+const tocHTML = chapters.map(c=>`<a href="#${c.id}"><span><span class="t">${c.num}</span>${c.title}</span><span class="d">${c.en}</span></a>`).join('');
+document.getElementById('tocgrid').innerHTML = tocHTML;
+document.getElementById('drawerList').innerHTML = tocHTML;
+
+/* ================= 主题 ================= */
+const htmlEl=document.documentElement, themeBtn=document.getElementById('themeBtn');
+function applyTheme(t){htmlEl.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'日':'夜';localStorage.setItem('yy-theme',t)}
+applyTheme(localStorage.getItem('yy-theme')||'light');
+themeBtn.onclick=()=>applyTheme(htmlEl.getAttribute('data-theme')==='dark'?'light':'dark');
+
+/* ================= 抽屉 ================= */
+const drawer=document.getElementById('drawer');
+function toggleDrawer(open){drawer.classList.toggle('open',open)}
+document.getElementById('tocBtn').onclick=()=>toggleDrawer(true);
+document.getElementById('fabToc').onclick=()=>toggleDrawer(true);
+document.getElementById('drawerClose').onclick=()=>toggleDrawer(false);
+drawer.onclick=e=>{if(e.target===drawer)toggleDrawer(false)};
+drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>toggleDrawer(false));
+
+/* ================= 快捷入口 ================= */
+document.getElementById('quick').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const id=b.dataset.go;
+  if(id==='tools'){document.getElementById('tools').scrollIntoView({behavior:'smooth'});}
+  else document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+});
+
+/* ================= 书签（记住进度） ================= */
+const starBtn=document.getElementById('starBtn');
+function savedProgress(){return Number(localStorage.getItem('yy-progress')||0)}
+starBtn.onclick=()=>{
+  localStorage.setItem('yy-progress',String(window.scrollY));
+  starBtn.classList.add('on'); starBtn.textContent='★';
+  setTimeout(()=>{starBtn.classList.remove('on');starBtn.textContent='☆'},900);
+};
+window.addEventListener('load',()=>{
+  const y=savedProgress(); if(y>100){setTimeout(()=>window.scrollTo(0,y),300)}
+});
+
+/* ================= 首领展开/收起 ================= */
+const bossDetails=[...document.querySelectorAll('details.boss')];
+document.getElementById('bossExpand').onclick=()=>bossDetails.forEach(d=>d.open=true);
+document.getElementById('bossCollapse').onclick=()=>bossDetails.forEach(d=>d.open=false);
+// 带 #boss-xxx 锚点打开时，自动展开对应卡片
+function openBossHash(){const h=location.hash.replace('#','');const d=document.getElementById(h);if(d&&d.matches('details.boss'))d.open=true}
+openBossHash();
+window.addEventListener('hashchange',openBossHash);
+
+/* ================= 搜索 ================= */
+const searchInput=document.getElementById('search'), searchPanel=document.getElementById('searchPanel');
+function doSearch(q){
+  q=q.trim();
+  if(!q){searchPanel.classList.remove('show');searchPanel.innerHTML='';return}
+  document.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;p.textContent=p.textContent;p.normalize()});
+  const hits=[];
+  chapters.forEach(c=>{
+    const text=c.lead+' '+c.body.replace(/<[^>]+>/g,' ');
+    if(text.toLowerCase().includes(q.toLowerCase())) hits.push({id:c.id,num:c.num,title:c.title});
+  });
+  if(!hits.length){searchPanel.innerHTML='<div class="hit">没有匹配的章节，换个关键词试试。</div>';searchPanel.classList.add('show');return}
+  searchPanel.innerHTML=hits.map(h=>`<a class="hit" href="#${h.id}"><b>${h.num} ${h.title}</b> —— 点此跳转</a>`).join('');
+  searchPanel.classList.add('show');
+}
+searchInput.addEventListener('input',e=>doSearch(e.target.value));
+searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=searchPanel.querySelector('.hit');if(first)first.click()}});
+
+/* ================= 上一章 / 下一章 ================= */
+let cur=0;
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){cur=chapters.findIndex(c=>c.id===en.target.id)}});
+},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.chapter').forEach(s=>observer.observe(s));
+function goDelta(d){const n=cur+d;if(n>=0&&n<chapters.length)document.getElementById(chapters[n].id).scrollIntoView({behavior:'smooth'})}
+document.getElementById('fabPrev').onclick=()=>goDelta(-1);
+document.getElementById('fabNext').onclick=()=>goDelta(1);
+document.getElementById('fabTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* ================= 工具1：配装模拟器 ================= */
+document.getElementById('calcBuild').onclick=()=>{
+  const main=document.getElementById('wMain').value, sub=document.getElementById('wSub').value;
+  const sect=document.getElementById('wSect').value, mind=Number(document.getElementById('wMind').value);
+  let score=60, tags=[], role='均衡型';
+  const ranged={扇:1,绳镖:1};
+  if(ranged[main]){score+=10;tags.push('远程消耗')}else{score+=8;tags.push('近战输出')}
+  if(sub!=='无')score+=12; else tags.push('缺副手：建议补治疗或剑气');
+  if(mind===4)score+=14; else if(mind===2)score+=4; else score-=6;
+  if(sect==='天泉'){score+=6;tags.push('正面硬刚')}
+  if(sect==='青溪'){score+=6;tags.push('治疗辅助·组队抢手')}
+  if(sect==='九流门'&&main==='绳镖'){score+=8;tags.push('放风筝专精')}
+  if(sect==='散人')tags.push('自由度高');
+  if(main==='扇')role='治疗/续航型';
+  else if(main==='唐刀'||main==='陌刀')role='重击爆发型';
+  else if(main==='绳镖')role='远程牵制型';
+  else role='近战输出型';
+  score=Math.max(0,Math.min(100,score));
+  const grade=score>=85?'毕业向':score>=70?'成型向':score>=55?'过渡向':'需重配';
+  document.getElementById('buildResult').innerHTML=`<b>定位：${role} ｜ 评分 ${score}（${grade}）</b><br>特点：${tags.join('、')}<br>建议：${mind<4?'把心法收敛到 4 本再升境界，别铺太薄。':sub==='无'?'补一个副武器（扇治疗或剑气）打出易武衔接。':'维持当前结构，优先把主武学与环佩叠音拉满。'}`;
+};
+
+/* ================= 工具2：词条计算器 ================= */
+function updBar(id,val,cap){const b=document.getElementById(id);b.style.width=Math.min(100,val/cap*100)+'%';b.classList.toggle('over',val>cap)}
+function checkStats(){
+  const acc=Number(document.getElementById('sAcc').value)||0;
+  const crit=Number(document.getElementById('sCrit').value)||0;
+  const hui=Number(document.getElementById('sHui').value)||0;
+  updBar('bAcc',acc,100);updBar('bCrit',crit,80);updBar('bHui',hui,40);
+  const rows=[['精准率',acc,100],['会心率',crit,80],['会意率',hui,40]];
+  const msg=rows.map(([n,v,c])=>`${n} ${v}% ${v>=c?(v>c?'（溢出，浪费）':'（达标）'):`（差 ${c-v}%）`}`).join('<br>');
+  const ok=acc>=100&&crit>=80&&hui>=40;
+  document.getElementById('statResult').innerHTML=`<b>${ok?'三条全达标 ✓':'还有缺口'}</b><br>${msg}<br>建议：先把精准补满，再堆会心到 80%，最后冲会意 40%。溢出部分不如调平其他词条。`;
+}
+document.getElementById('calcStats').onclick=checkStats;
+['sAcc','sCrit','sHui'].forEach(id=>document.getElementById(id).addEventListener('input',checkStats));
+checkStats();
+
+/* ================= 工具3：每日打卡 ================= */
+const dailyItems=[
+  '体力 450 用满（优先药/食物）','制作并出售药与食物','清一轮镇守据点',
+  '心法 4 本确认无误','部落/百业货运 3 次','结义货币周上限检查',
+  '天涯客传送点更新','面板三率复查一次'
+];
+let dailyState=JSON.parse(localStorage.getItem('yy-daily')||'{}');
+const _d=new Date();const today=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
+if(dailyState.date!==today){dailyState={date:today,done:{}}}
+function renderDaily(){
+  const list=document.getElementById('dailyList');list.innerHTML='';
+  dailyItems.forEach((t,i)=>{
+    const lab=document.createElement('label');lab.className='chk'+(dailyState.done[i]?' done':'');
+    lab.innerHTML=`<input type="checkbox" ${dailyState.done[i]?'checked':''} data-i="${i}"><span>${t}</span>`;
+    list.appendChild(lab);
+  });
+  list.querySelectorAll('input').forEach(cb=>cb.onchange=e=>{
+    const i=e.target.dataset.i; dailyState.done[i]=e.target.checked;
+    localStorage.setItem('yy-daily',JSON.stringify(dailyState));renderDaily();
+  });
+  const done=Object.values(dailyState.done).filter(Boolean).length;
+  document.getElementById('dailyProg').innerHTML=`今日进度：${done} / ${dailyItems.length}${done===dailyItems.length?' —— 全部完成 🎉':''}`;
+}
+renderDaily();
+document.getElementById('resetDaily').onclick=()=>{dailyState={date:today,done:{}};localStorage.setItem('yy-daily',JSON.stringify(dailyState));renderDaily()};
+</script>
+</body>
+</html>
